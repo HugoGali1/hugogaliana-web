@@ -1,17 +1,19 @@
 # Contexto de trabajo — hugogaliana.com
 
 Ultima sesion: **15 de diciembre de 2026**.
-Estado: **spec 004 en curso (rediseño completo + migracion a Astro).** T1
-(andamiaje de Astro sirviendo el sitio actual) y T2 (pruebas `rutas`, `seo`
-y `terceros` sobre `dist/`; `npm test` construye antes) hechas y validadas
-por el Inspector; en `nueva-base`, sin fusionar. Siguiente: T3
-(documentacion del cambio de base). Excepciones vigentes en las pruebas:
+Estado: **spec 004 en curso (rediseño completo + migracion a Astro).** T1 a T3
+(andamiaje de Astro, pruebas `rutas`/`seo`/`terceros` sobre `dist/` y
+documentacion del cambio de base) hechas y validadas por el Inspector.
+**Fusionado en `main` el 15/12/2026 (`0dcccad`)**: produccion ya se
+construye con Astro y se comprobo con las rutas de la T1 (200, redirecciones,
+404, `/_vercel/`, RF-72 en 404 y la API respondiendo). Siguiente: T4 (tokens,
+fuentes y plantilla base con la 404). No se vuelve a fusionar en `main` hasta
+el cierre de la spec (D5). Excepciones vigentes en las pruebas:
 `SOCIAL_PENDING` (`/privacidad`, sale en la T6), `NO_STATIC_H1`
 (`/topnote`, fija), `MIGRADAS` vacia y `CHECK_HERO_ASSETS=false` (T11). En
 la T4, al activar `terceros`, afinar su detector de colores: admitir mezclas
 de la paleta (`rgb(from ...)`, `color-mix`) y no tomar anclas como `#add`
-por colores. Produccion (`main`) sin cambios; se fusiona tras la
-T3 (decision D5). Direccion visual elegida: maqueta B5, paleta Tinta y papel
+por colores. Direccion visual elegida: maqueta B5, paleta Tinta y papel
 (`specs/004-rediseno-y-astro/referencia/`); textos nuevos en
 `specs/004-rediseno-y-astro/textos.md`. La CLI de Vercel ya tiene sesion
 (`npx vercel curl --deployment <url>` para el preview).
