@@ -54,7 +54,7 @@ mostrar la portada a medias.
 
 ## Sistema visual
 
-- [ ] T4 · Tokens, fuentes y plantilla base con la 404: woff2
+- [x] T4 · Tokens, fuentes y plantilla base con la 404: woff2
       autohospedados de Big Shoulders Display 900 y Hanken Grotesk 400 y 700
       (D4) con su licencia y su peso en el commit; `src/styles/` con la
       paleta, los tipos y el espaciado de la referencia; `Base.astro` con

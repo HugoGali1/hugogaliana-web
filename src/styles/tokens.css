@@ -1,0 +1,71 @@
+/* Tokens del sistema visual «Tinta y papel» (spec 004, RF-1 a RF-5).
+   Solo hay cuatro colores de interfaz; todo lo demás se mezcla a partir de
+   ellos con color-mix. Valores sacados de referencia/portada-b5.html. */
+
+/* Fuentes autohospedadas (RF-4, D4). Subconjunto latino de Google Fonts, con
+   las tildes, la eñe, ¿¡ y las comillas «». Hanken Grotesk es una fuente
+   variable; solo se usan sus pesos 400 y 700. */
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('/fonts/big-shoulders-display-900.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/hanken-grotesk.woff2') format('woff2');
+}
+
+:root {
+  /* Paleta (RF-1). Texto sobre acento: solo tinta. */
+  --bg: #E9E6DF;
+  --accent: #CB6F4E;
+  --ink: #171A22;
+  --paper: #F6F4EF;
+
+  /* Tipos (RF-2, RF-3) */
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --weight-regular: 400;
+  --weight-bold: 700;
+  --weight-display: 900;
+
+  /* Escala de texto */
+  --fs-body: 18px;
+  --fs-small: 15px;
+  --fs-lead: clamp(22px, 2.4vw, 36px);
+  --fs-sub: clamp(24px, 3vw, 44px);
+  --fs-h1: clamp(56px, 11.4vw, 200px);
+  --fs-h2: clamp(40px, 9vw, 160px);
+  --fs-footer-name: 15.6vw;
+  --lh-body: 1.55;
+  --lh-display: .84;
+
+  /* Espaciado */
+  --gutter: clamp(16px, 2.4vw, 32px);
+  --space-xs: 8px;
+  --space-s: clamp(16px, 2vw, 24px);
+  --space-m: clamp(24px, 3.4vw, 48px);
+  --space-l: clamp(40px, 6vw, 88px);
+  --space-xl: clamp(64px, 9vw, 140px);
+
+  /* Barra superior y objetivos táctiles */
+  --bar: 56px;
+  --touch: 44px;
+  --z-bar: 20;
+
+  /* Foco: tinta sobre fondos claros, fondo sobre tinta (cambia en .on-ink) */
+  --focus: var(--ink);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --fs-h1: clamp(52px, 14vw, 120px);
+    --fs-h2: clamp(40px, 14vw, 120px);
+    --fs-footer-name: 17vw;
+  }
+}

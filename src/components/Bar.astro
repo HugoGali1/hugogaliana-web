@@ -1,0 +1,43 @@
+---
+/* Barra superior fija (RF-6 a RF-9). Los enlaces apuntan a la portada para
+   que valgan igual desde cualquier página. */
+---
+<nav class="bar on-ink" aria-label="Principal">
+  <a class="brand" href="/"><img src="/assets/logo-hg.png" alt="" width="26" height="26" decoding="async">Hugo Galiana</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <ul id="menu">
+    <li><a href="/#proyectos">Proyectos</a></li>
+    <li><a href="/#sobre-mi">Quién soy</a></li>
+    <li><a href="/#como-trabajo">Cómo trabajo</a></li>
+    <li><a href="/#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<script>
+  const bar = document.querySelector('.bar');
+  const button = bar?.querySelector<HTMLButtonElement>('.menu');
+  const list = bar?.querySelector<HTMLElement>('#menu');
+
+  if (bar && button && list) {
+    const setOpen = (open: boolean) => {
+      list.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', String(open));
+    };
+    button.addEventListener('click', () => setOpen(!list.classList.contains('open')));
+    /* RF-8: al pulsar un enlace se cierra */
+    list.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) setOpen(false);
+    });
+    /* RF-9: Escape cierra y devuelve el foco al botón */
+    bar.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && list.classList.contains('open')) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    /* Al ensanchar la ventana el menú deja de ser desplegable */
+    matchMedia('(min-width: 721px)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+</script>

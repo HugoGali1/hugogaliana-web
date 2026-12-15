@@ -1,0 +1,190 @@
+/* Base: reinicio, tipografía, foco, barra, pie y botones comunes.
+   Texto sobre acento: solo tinta (contraste 4,91). Papel o fondo sobre acento
+   no pasan AA y no se usan. */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--bar); }
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--weight-regular) var(--fs-body) / var(--lh-body) var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+main { flex: 1; display: flex; flex-direction: column; }
+main:focus { outline: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+b, strong { font-weight: var(--weight-bold); }
+
+/* Titulares: Big Shoulders 900 en mayúsculas aplicadas con CSS (RF-2) */
+h1, h2, .display {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  text-transform: uppercase;
+  letter-spacing: .004em;
+  line-height: var(--lh-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+
+/* Foco visible (RF no funcionales): tinta sobre claro, fondo sobre tinta */
+:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
+.on-ink { --focus: var(--bg); }
+::selection { background: var(--ink); color: var(--bg); }
+
+/* Saltar al contenido (RF-11) */
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: 0;
+  z-index: calc(var(--z-bar) + 1);
+  min-height: var(--touch);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+  transform: translateY(-120%);
+}
+.skip:focus-visible { transform: none; outline-offset: -6px; }
+
+/* Barra superior (RF-6 a RF-9) */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-bar);
+  height: var(--bar);
+  background: var(--ink);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--gutter);
+  gap: 16px;
+}
+.bar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch);
+  text-decoration: none;
+  font-weight: var(--weight-bold);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.bar .brand img { width: 26px; height: 26px; }
+.bar ul { display: flex; list-style: none; padding: 0; }
+.bar ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 clamp(8px, 1.4vw, 18px);
+  text-decoration: none;
+  font-weight: var(--weight-bold);
+  font-size: 16px;
+  transition: background .2s, color .2s;
+}
+.bar ul a:hover { background: var(--bg); color: var(--ink); }
+.bar .menu { display: none; }
+
+@media (max-width: 720px) {
+  /* Sin JS los enlaces siguen a la vista, en una fila que se parte */
+  .bar { height: auto; min-height: var(--bar); flex-wrap: wrap; padding-block: 6px; }
+  .bar ul { flex-wrap: wrap; }
+  .js .bar { height: var(--bar); flex-wrap: nowrap; padding-block: 0; }
+  .js .bar .menu {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch);
+    padding: 0 16px;
+    background: var(--bg);
+    color: var(--ink);
+    border: 0;
+    font: var(--weight-bold) 15px / 1 var(--font-body);
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .js .bar ul {
+    display: none;
+    position: absolute;
+    top: var(--bar);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--ink);
+    padding: 8px var(--gutter) 20px;
+  }
+  .js .bar ul.open { display: flex; }
+  .js .bar ul a { font-size: 22px; min-height: 52px; padding: 0; }
+}
+
+/* Botones (RF-3: Hanken Grotesk, pesos 400 y 700) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 30px;
+  background: var(--ink);
+  color: var(--bg);
+  border: 0;
+  font: var(--weight-bold) 16px / 1 var(--font-body);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s, background .2s, color .2s, box-shadow .15s;
+}
+.btn:hover { transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--accent); }
+.btn:active { transform: none; box-shadow: none; }
+.btn.line { background: transparent; color: inherit; box-shadow: inset 0 0 0 3px currentColor; }
+.btn.line:hover { background: var(--ink); color: var(--bg); box-shadow: 6px 6px 0 var(--bg); }
+.on-accent .btn:hover { box-shadow: 6px 6px 0 var(--bg); }
+
+/* Pie (RF-10) */
+.site-footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--space-m) var(--gutter) 28px;
+  overflow: hidden;
+}
+.site-footer .big {
+  font-size: var(--fs-footer-name);
+  line-height: .8;
+  color: var(--bg);
+  white-space: nowrap;
+}
+.site-footer .row2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: 28px;
+  font-size: var(--fs-small);
+}
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  margin-right: 16px;
+  text-underline-offset: .2em;
+}
+.site-footer p:first-child { display: flex; align-items: center; min-height: var(--touch); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .bar ul a { transition: none; }
+  .btn:hover { transform: none; }
+}

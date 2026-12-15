@@ -1,0 +1,83 @@
+---
+/* Plantilla base: <head> (RF-63), analítica (RF-69), «Saltar al contenido»
+   (RF-11), barra (RF-6 a RF-9) y pie (RF-10). Las páginas pasan sus textos
+   por props; los textos salen de specs/004-rediseno-y-astro/textos.md. */
+import Bar from '../components/Bar.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Ruta pública sin barra final ('/' para la portada). */
+  path?: string;
+  /** Páginas no indexables (la 404): noindex,follow y sin canónica ni redes. */
+  noindex?: boolean;
+  ogType?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+}
+
+const SITE = 'https://hugogaliana.com';
+const {
+  title,
+  description,
+  path = '/',
+  noindex = false,
+  ogType = 'website',
+  ogImage = `${SITE}/assets/og.jpg`,
+  ogImageAlt = '',
+} = Astro.props;
+const canonical = path === '/' ? `${SITE}/` : `${SITE}${path}`;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="theme-color" content="#171A22">
+  {noindex && <meta name="robots" content="noindex,follow">}
+  {!noindex && (
+    <>
+      <link rel="canonical" href={canonical}>
+      <meta property="og:type" content={ogType}>
+      <meta property="og:title" content={title}>
+      <meta property="og:description" content={description}>
+      <meta property="og:url" content={canonical}>
+      <meta property="og:site_name" content="Hugo Galiana">
+      <meta property="og:locale" content="es_ES">
+      <meta property="og:image" content={ogImage}>
+      <meta property="og:image:type" content="image/jpeg">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content={ogImageAlt}>
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content={title}>
+      <meta name="twitter:description" content={description}>
+      <meta name="twitter:image" content={ogImage}>
+    </>
+  )}
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/big-shoulders-display-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script is:inline>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <Bar />
+  <main id="contenido" tabindex="-1">
+    <slot />
+  </main>
+  <Footer />
+
+  <!-- Vercel Web Analytics y Speed Insights: las rutas /_vercel/* las sirve la
+       plataforma, así que en local devuelven 404 sin consecuencias. -->
+  <script is:inline defer src="/_vercel/insights/script.js"></script>
+  <script is:inline defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>

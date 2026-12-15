@@ -1,0 +1,22 @@
+---
+/* Pie (RF-10). De momento los proyectos van a mano, en el orden de la
+   portada; la T5 los leerá de la colección. */
+const projects = [
+  { slug: 'brasa-y-ascuas', name: 'Brasa y Ascuas' },
+  { slug: 'piezaxpieza', name: 'PiezaxPieza' },
+  { slug: 'aperture', name: 'Aperture' },
+  { slug: 'top-note', name: 'Top Note' },
+];
+---
+<footer class="site-footer on-ink">
+  <p class="big display" aria-hidden="true">Hugo Galiana</p>
+  <div class="row2">
+    <p>© 2026 Hugo Galiana Real · Valencia</p>
+    <p>
+      <a href="https://github.com/HugoGali1">GitHub</a><a href="https://www.linkedin.com/in/hugo-galiana-real-8a1831329/">LinkedIn</a>
+    </p>
+    <p>
+      {projects.map((p) => <a href={`/proyectos/${p.slug}`}>{p.name}</a>)}<a href="/privacidad">Privacidad</a>
+    </p>
+  </div>
+</footer>
