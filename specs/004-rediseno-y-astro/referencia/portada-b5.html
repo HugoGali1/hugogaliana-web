@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hugo Galiana · Desarrollador full-stack (referencia B5 · paleta Tinta y papel)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lime:#E9E6DF; --tomato:#CB6F4E; --ink:#171A22; --paper:#F6F4EF;
+  --f:'Hanken Grotesk',system-ui,sans-serif; --d:'Big Shoulders Display','Arial Narrow',sans-serif; --m:clamp(16px,2.4vw,32px); --bar:56px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--f);font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.on-ink :focus-visible{outline-color:var(--lime)}
+::selection{background:var(--ink);color:var(--lime)}
+.wide{font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.025em}
+
+/* barra */
+.bar{position:sticky;top:0;z-index:20;height:var(--bar);background:var(--ink);color:var(--lime);display:flex;align-items:center;justify-content:space-between;padding-inline:var(--m);gap:16px}
+.bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:15px;white-space:nowrap}
+.bar .brand img{width:26px;height:26px}
+.bar ul{display:flex;list-style:none;padding:0;gap:0}
+.bar ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 clamp(8px,1.4vw,18px);text-decoration:none;font-weight:700;font-size:15px;transition:background .2s,color .2s}
+.bar ul a:hover{background:var(--lime);color:var(--ink)}
+.bar .menu{display:none}
+
+/* hero */
+.hero{background:var(--lime);padding:clamp(24px,3.4vw,48px) var(--m) clamp(28px,4vw,56px)}
+.hero h1{font-size:8.1vw;line-height:.88;max-width:100%}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.08s}.hero h1 span:nth-child(3) i{animation-delay:.16s}.hero h1 span:nth-child(4) i{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero-grid{display:grid;grid-template-columns:1fr minmax(240px,24vw);gap:var(--m);margin-top:clamp(24px,3vw,44px);align-items:start}
+.hero p.sub{font-size:clamp(24px,3vw,44px);line-height:1.08;font-weight:700;font-stretch:100%;letter-spacing:-.02em;max-width:22ch}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 30px;background:var(--ink);color:var(--lime);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:16px;text-decoration:none;margin-top:28px;transition:transform .15s,background .2s,color .2s;border:0;cursor:pointer;font-family:var(--f)}
+.btn:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--tomato)}
+.btn:active{transform:none;box-shadow:none}
+.btn.alt{background:var(--lime);color:var(--ink)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 3px currentColor;margin-top:0}
+.btn.line:hover{background:var(--ink);color:var(--lime);box-shadow:6px 6px 0 var(--tomato)}
+.portrait{background:var(--lime);position:relative;max-width:360px;justify-self:end;width:100%}
+.portrait img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.2);mix-blend-mode:multiply}
+
+/* cinta */
+.band{background:var(--ink);color:var(--lime);overflow:hidden;white-space:nowrap}
+.band div{display:inline-flex;animation:rail 30s linear infinite}
+.band span{font-size:clamp(28px,5vw,64px);padding:14px 22px}
+.band span:nth-child(even){color:var(--tomato)}
+@keyframes rail{to{transform:translateX(-50%)}}
+
+/* capas */
+.layer{display:grid;grid-template-columns:8fr 4fr;gap:var(--m);padding:clamp(40px,6vw,88px) var(--m);align-items:end;transition:padding .4s}
+.layer h2{font-size:clamp(40px,8.4vw,170px);line-height:.85}
+.layer h2 small{display:block;font-size:.32em;line-height:1;margin-top:.4em;text-transform:none;font-stretch:100%;font-weight:700;letter-spacing:-.01em}
+.layer p{font-size:clamp(19px,1.8vw,26px);line-height:1.3;max-width:34ch;font-weight:500}
+.layer p b{display:block;font-size:clamp(26px,3vw,48px);line-height:1;letter-spacing:-.02em;margin-bottom:14px;font-weight:800}
+.l1{background:var(--paper)}.l2{background:var(--tomato)}.l3{background:var(--ink);color:var(--paper)}
+.l3 p b{color:var(--lime)}
+.closing{background:var(--lime);padding:clamp(40px,6vw,88px) var(--m);display:grid;grid-template-columns:7fr 5fr;gap:var(--m);align-items:end}
+.closing h2{font-size:clamp(30px,5.6vw,100px);line-height:.9}
+.closing p{font-size:clamp(20px,2vw,30px);line-height:1.25;font-weight:600}
+
+/* proyectos */
+.proj-head{padding:clamp(56px,8vw,120px) var(--m) clamp(32px,4vw,56px);display:grid;grid-template-columns:8fr 4fr;gap:var(--m);align-items:end}
+.proj-head h2{font-size:clamp(30px,5.6vw,110px);line-height:.88}
+.proj-head p{font-weight:500;max-width:40ch}
+.stack{position:relative}
+.pj{position:sticky;top:var(--bar);min-height:calc(100svh - var(--bar));padding:clamp(24px,4vw,56px) var(--m);display:grid;grid-template-columns:6fr 6fr;gap:var(--m);align-content:center;align-items:center}
+.pj.brasa{background:var(--tomato)}.pj.pieza{background:var(--ink);color:var(--lime)}.pj.aper{background:var(--paper)}.pj.tn{background:var(--lime)}
+.pj.tn{box-shadow:0 -20px 0 -0px transparent}
+.pj h3{font-size:clamp(30px,3.7vw,72px);line-height:.88;margin:14px 0 20px;overflow-wrap:anywhere}
+.pj h3 a{text-decoration:none}
+.pj h3 a:hover{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.08em}
+.pj .tag{display:inline-block;background:var(--ink);color:var(--lime);padding:6px 12px;font-weight:700;font-size:15px}
+.pj.pieza .tag{background:var(--lime);color:var(--ink)}
+.pj p.d{max-width:44ch;font-weight:500}
+.pj .chips{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.pj .chips li{font-weight:700;font-size:15px;padding:6px 14px;background:var(--ink);color:var(--paper)}
+.pj.pieza .chips li{background:var(--lime);color:var(--ink)}
+.pj .links{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-top:24px}
+.pj .links a:not(.btn){font-weight:800;display:inline-flex;min-height:44px;align-items:center;text-underline-offset:.2em}
+.pj .btn{margin-top:0;min-height:52px;padding:0 22px;font-size:14px}
+.pj.pieza .btn.line:hover{background:var(--lime);color:var(--ink)}
+.media{position:relative}
+.media .shot{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border:4px solid var(--ink);background:var(--ink);transition:transform .5s}
+.pj.pieza .media .shot{border-color:var(--lime)}
+.pj:hover .media .shot{transform:rotate(-1deg) scale(1.01)}
+.media .ph{position:absolute;right:-8px;bottom:-24px;width:clamp(70px,16%,170px);border:4px solid var(--ink);background:var(--ink);transform:rotate(4deg)}
+.pj.pieza .media .ph{border-color:var(--lime)}
+.pj .mark{height:.8em;width:.8em;display:inline-block;margin-right:.15em}
+
+/* about */
+.about{background:var(--paper);padding:clamp(64px,9vw,140px) var(--m)}
+.about h2{font-size:clamp(46px,12vw,230px);line-height:.84;margin-bottom:clamp(28px,4vw,64px)}
+.about .cols{display:grid;grid-template-columns:5fr 7fr;gap:var(--m)}
+.about .lead{font-size:clamp(26px,3vw,46px);line-height:1.08;font-weight:700;letter-spacing:-.02em}
+.about .rest p+p{margin-top:1em}
+.about .rest{columns:2;column-gap:var(--m)}
+.about .rest p{break-inside:avoid}
+
+/* metodo */
+.method{background:var(--ink);color:var(--paper);padding:clamp(64px,9vw,140px) 0 clamp(56px,7vw,100px)}
+.method .hd{padding-inline:var(--m);display:grid;grid-template-columns:8fr 4fr;gap:var(--m);align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.method h2{font-size:clamp(30px,6vw,110px);line-height:.88;color:var(--lime)}
+.method .hd p{font-weight:500}
+.rail{display:flex;gap:var(--m);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--m) 24px;scrollbar-color:var(--lime) var(--ink)}
+.rail li{list-style:none;flex:0 0 min(84vw,440px);scroll-snap-align:start;padding:28px;min-height:420px;display:flex;flex-direction:column;justify-content:space-between}
+.rail li:nth-child(5n+1){background:var(--lime);color:var(--ink)}
+.rail li:nth-child(5n+2){background:var(--tomato);color:var(--ink)}
+.rail li:nth-child(5n+3){background:var(--paper);color:var(--ink)}
+.rail li:nth-child(5n+4){background:var(--lime);color:var(--ink)}
+.rail li:nth-child(5n+5){background:var(--tomato);color:var(--ink)}
+.rail .n{font-size:clamp(90px,11vw,170px);line-height:.8}
+.rail h3{font-size:clamp(24px,2.4vw,34px);line-height:1;margin-bottom:12px;font-weight:800;font-stretch:112%;letter-spacing:-.02em}
+.rail p{font-weight:500;font-size:17px}
+.method .foot{padding:20px var(--m) 0;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.method .foot a:not(.btn){font-weight:800;display:inline-flex;min-height:44px;align-items:center}
+
+/* contacto */
+.contact{background:var(--tomato);padding:clamp(64px,9vw,140px) var(--m) clamp(56px,7vw,96px)}
+.contact h2{font-size:clamp(36px,10vw,220px);line-height:.84}
+.contact .lede{font-size:clamp(22px,2.4vw,36px);line-height:1.15;font-weight:700;max-width:30ch;margin:clamp(20px,3vw,40px) 0 clamp(28px,4vw,56px);letter-spacing:-.015em}
+form{max-width:1100px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 var(--m)}
+.fld{display:block;margin-bottom:24px}
+.fld span{display:block;font-weight:800;font-size:15px;margin-bottom:2px}
+.fld .opt{display:inline;font-weight:500}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;background:transparent;border:0;border-bottom:4px solid var(--ink);color:var(--ink);font:600 clamp(22px,2.4vw,32px)/1.2 var(--f);padding:8px 0;min-height:52px;border-radius:0}
+input::placeholder,textarea::placeholder{color:rgba(42,43,26,.94)}
+input:focus,textarea:focus{outline:0;background:var(--lime)}
+.consent{display:flex;gap:14px;align-items:flex-start;font-weight:500;margin:4px 0 24px;max-width:60ch}
+.consent input{width:28px;height:28px;accent-color:var(--ink);flex:none}
+.contact .btn{margin-top:0}
+.contact .btn:hover{box-shadow:6px 6px 0 var(--lime)}
+.ok{margin-top:20px;font-size:24px;font-weight:700}
+footer{background:var(--ink);color:var(--paper);padding:clamp(28px,4vw,56px) var(--m) 28px;overflow:hidden}
+footer .big{font-size:8.9vw;line-height:.82;color:var(--lime);white-space:nowrap}
+footer .row2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:28px;font-size:15px}
+footer a{display:inline-flex;min-height:44px;align-items:center;margin-right:16px}
+
+/* revelado */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.band div{animation:none}.hero h1 span i{transform:none;animation:none}.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.pj{position:relative}}
+
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr}.layer,.closing,.proj-head,.about .cols,.method .hd{grid-template-columns:1fr}
+  .portrait{justify-self:start;max-width:300px}
+  .pj{position:relative;min-height:0;grid-template-columns:1fr;padding-block:clamp(40px,8vw,72px)}
+  .media{margin-bottom:28px}
+  .row{grid-template-columns:1fr}
+  .about .rest{columns:1}
+}
+@media (max-width:720px){
+  .bar ul{display:none;position:absolute;top:var(--bar);left:0;right:0;background:var(--ink);flex-direction:column;padding:8px var(--m) 20px}
+  .bar ul.open{display:flex}
+  .bar ul a{font-size:22px;min-height:52px;padding:0}
+  .bar .menu{display:inline-flex;align-items:center;min-height:44px;background:var(--lime);color:var(--ink);border:0;font:800 14px var(--f);font-stretch:125%;text-transform:uppercase;padding:0 14px;cursor:pointer}
+  .hero h1{font-size:7.4vw}
+}
+
+/* ===== B2: otra letra (condensada, pesos extremos) y otro trío de color ===== */
+.wide{font-family:var(--d);font-stretch:100%;font-weight:900;letter-spacing:.004em;text-transform:uppercase}
+.btn,.bar .brand,.menu,.bar .menu{font-family:var(--d);font-stretch:100%;font-weight:800;letter-spacing:.05em;font-size:18px}
+.bar ul a{font-size:16px}
+.rail h3{font-family:var(--d);font-stretch:100%;font-weight:800;font-size:clamp(30px,2.8vw,42px);text-transform:uppercase;line-height:.95;letter-spacing:.01em}
+.hero h1{font-size:11.4vw;line-height:.84}
+.hero p.sub{font-family:var(--f)}
+.layer h2{font-size:15vw;line-height:.8}
+.layer h2 small{font-family:var(--f);font-size:.12em;letter-spacing:0}
+.closing h2{font-size:9.4vw;line-height:.86}
+.proj-head h2{font-size:10vw;line-height:.84}
+.pj h3{font-size:clamp(46px,7vw,132px);line-height:.84}
+.about h2{font-size:17vw;line-height:.8}
+.method h2{font-size:9.4vw;line-height:.84}
+.contact h2{font-size:19vw;line-height:.8}
+footer .big{font-size:15.6vw;line-height:.8}
+.rail .n{font-size:clamp(110px,13vw,200px);line-height:.78}
+.band span{font-size:clamp(34px,5.6vw,76px)}
+.about .lead{font-family:var(--f)}
+.pj .tag,.pj .chips li{font-family:var(--f)}
+@media (max-width:720px){.hero h1{font-size:13.8vw}.layer h2{font-size:21vw}.closing h2{font-size:13vw}.proj-head h2{font-size:15vw}.method h2{font-size:14vw}.about h2{font-size:22vw}.contact h2{font-size:19vw}footer .big{font-size:17vw}}
+
+/* ===== B5 con la paleta Tinta y papel, fija (definida en :root) ===== */
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--ink) 94%,transparent)}
+/* retrato natural: foto a color, sin filtro ni mezcla; un marco plano alrededor */
+.portrait{background:var(--tomato);padding:clamp(10px,1.4vw,18px)}
+.portrait img{filter:none;mix-blend-mode:normal;object-position:50% 20%}
+</style>
+</head>
+<body>
+<nav class="bar on-ink" aria-label="Principal">
+  <a class="brand" href="#top"><img src="../../../assets/logo-hg.png" alt="" width="26" height="26">Hugo Galiana</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <ul id="menu">
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#sobre-mi">Quién soy</a></li>
+    <li><a href="#como-trabajo">Cómo trabajo</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <h1 class="wide" aria-label="Soy Hugo Galiana, desarrollador full-stack.">
+    <span aria-hidden="true"><i>Soy Hugo</i></span><span aria-hidden="true"><i>Galiana,</i></span><span aria-hidden="true"><i>desarrollador</i></span><span aria-hidden="true"><i>full-stack.</i></span>
+  </h1>
+  <div class="hero-grid">
+    <div>
+      <p class="sub">Creo aplicaciones completas, desde la base de datos hasta la interfaz.</p>
+      <a class="btn" href="#proyectos">Ver proyectos <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="portrait"><img src="../../../assets/hugo-retrato.jpg" width="1000" height="1000" alt="Retrato de Hugo Galiana Real"></figure>
+  </div>
+</header>
+
+<div class="band wide" aria-hidden="true"><div>
+  <span>Angular</span><span>Ionic</span><span>React</span><span>NestJS</span><span>Socket.io</span><span>Stripe</span><span>MongoDB</span><span>PostgreSQL</span>
+  <span>Angular</span><span>Ionic</span><span>React</span><span>NestJS</span><span>Socket.io</span><span>Stripe</span><span>MongoDB</span><span>PostgreSQL</span>
+</div></div>
+
+<section aria-label="Las tres capas">
+  <div class="layer l1 rv"><h2 class="wide">Interfaz<small>Capa 01</small></h2><p><b>Lo que ves y utilizas.</b>Interfaces con Angular, Ionic y React, pensadas para web y móvil.</p></div>
+  <div class="layer l2 rv"><h2 class="wide">Lógica<small>Capa 02</small></h2><p><b>Lo que hace que todo funcione.</b>APIs con NestJS, tiempo real con Socket.io y pagos con Stripe.</p></div>
+  <div class="layer l3 rv on-ink"><h2 class="wide">Datos<small>Capa 03</small></h2><p><b>Donde vive la información.</b>MongoDB y PostgreSQL, con los datos bien estructurados y bajo control.</p></div>
+  <div class="closing rv"><h2 class="wide">Las tres capas, conectadas de principio a fin.</h2><div><p>Desde los datos hasta la interfaz, listo para publicar.</p><a class="btn" href="#proyectos">Ver proyectos <span aria-hidden="true">↓</span></a></div></div>
+</section>
+
+<main id="main">
+<section id="proyectos" aria-labelledby="h-proy">
+  <div class="proj-head">
+    <h2 id="h-proy" class="wide rv">Construido, publicado, funcionando.</h2>
+    <p class="rv">Proyectos reales, en línea y abiertos para que los pruebes. Cada uno tiene su página, donde cuento qué problema resuelve, cómo lo construí y qué hay por dentro.</p>
+  </div>
+  <div class="stack">
+    <article class="pj brasa">
+      <div>
+        <span class="tag">Mi TFG · Proyecto principal</span>
+        <h3 class="wide"><a href="#proyectos">Brasa y Ascuas</a></h3>
+        <p class="d">Un sistema de pedidos completo para un restaurante de buffet, construido de cero: se escanea el QR de la mesa, se pide y se paga desde el móvil, y la comanda aparece al instante en la cocina.</p>
+        <ul class="chips" aria-label="Qué incluye"><li>Pedidos por QR</li><li>Pagos con Stripe</li><li>Cocina en tiempo real</li><li>Panel de administración</li></ul>
+        <p class="links"><a class="btn" href="#proyectos">Ver el proyecto →</a><a href="https://buffet.hugogaliana.com">Probar la demo ↗</a><a href="https://github.com/HugoGali1/TFG">Ver el código ↗</a></p>
+      </div>
+      <div class="media"><img class="shot" src="../../../assets/shot-buffet-panel.jpg" width="1400" height="689" alt=""><img class="ph" src="../../../assets/shot-buffet-movil.jpg" width="393" height="859" alt=""></div>
+    </article>
+    <article class="pj pieza on-ink">
+      <div>
+        <span class="tag">Proyecto personal</span>
+        <h3 class="wide"><a href="#proyectos">PiezaxPieza</a></h3>
+        <p class="d">Comparativas y guías de compra de componentes de PC, pensadas para el programa de afiliados de Amazon.es. Cada componente tiene su ficha con las fuentes citadas y un comparador los enfrenta cara a cara. Todas las páginas salen de un único catálogo.</p>
+        <ul class="chips" aria-label="Qué incluye"><li>Comparador cara a cara</li><li>Datos con fuente</li><li>Web generada desde datos</li><li>Pruebas en navegador</li></ul>
+        <p class="links"><a class="btn alt" href="#proyectos">Ver el proyecto →</a><a href="https://piezaxpieza.hugogaliana.com">Probar la demo ↗</a></p>
+      </div>
+      <div class="media"><img class="shot" src="../../../assets/shot-piezaxpieza.jpg" width="1400" height="689" alt=""><img class="ph" src="../../../assets/shot-piezaxpieza-movil.jpg" width="393" height="859" alt=""></div>
+    </article>
+    <article class="pj aper">
+      <div>
+        <span class="tag">En producción · Cliente real</span>
+        <h3 class="wide"><a href="#proyectos">Aperture Technologies</a></h3>
+        <p class="d">La web corporativa de una empresa de software para la gestión de residuos. La diseñé, la construí y la publiqué durante mis prácticas. Hoy es su cara en internet.</p>
+        <p class="links" style="margin-top:32px"><a class="btn" href="#proyectos">Ver el proyecto →</a></p>
+      </div>
+      <div class="media"><img class="shot" src="../../../assets/shot-aperture.jpg" width="1400" height="700" alt="Web corporativa de Aperture Technologies"></div>
+    </article>
+    <article class="pj tn">
+      <div>
+        <span class="tag">Con IA</span>
+        <h3 class="wide"><a href="#proyectos">Top Note</a></h3>
+        <p class="d">Un buscador de perfumes que entiende lo que le pides con tus palabras y te recomienda con razones. La misma idea sirve para cualquier catálogo de productos.</p>
+        <p class="links" style="margin-top:32px"><a class="btn" href="#proyectos">Ver el proyecto →</a><a href="https://github.com/HugoGali1/topnote">Ver el código ↗</a></p>
+      </div>
+      <div class="media"><img class="shot" src="../../../assets/shot-topnote.jpg" width="1600" height="800" alt="Buscador de fragancias Top Note"></div>
+    </article>
+  </div>
+</section>
+
+<section class="about" id="sobre-mi" aria-labelledby="h-about">
+  <h2 id="h-about" class="wide rv">Hugo Galiana Real.</h2>
+  <div class="cols">
+    <p class="lead rv">Soy desarrollador full-stack en Valencia, orientado al desarrollo de aplicaciones web y soluciones digitales.</p>
+    <div class="rest rv">
+      <p>He completado el Grado Superior en Desarrollo de Aplicaciones Multiplataforma, desarrollando proyectos completos con tecnologías como Angular, Ionic, NestJS, TypeScript, Spring Boot y bases de datos SQL y NoSQL.</p>
+      <p>Mi experiencia incluye el desarrollo de un sistema de pedidos y pagos, la creación y puesta en producción de la web corporativa de Aperture Technologies y el desarrollo de un buscador integrado con inteligencia artificial.</p>
+      <p>Me involucro en todas las fases del desarrollo, desde la definición de la solución y la arquitectura hasta la implementación, integración y despliegue.</p>
+    </div>
+  </div>
+</section>
+
+<section class="method on-ink" id="como-trabajo" aria-labelledby="h-metodo">
+  <div class="hd"><h2 id="h-metodo" class="wide rv">Un método que se puede comprobar.</h2><p class="rv">Esta web está hecha así y su repositorio es público: cada paso queda en el historial.</p></div>
+  <ol class="rail" tabindex="0" aria-label="Pasos del método">
+    <li><span class="n wide">1</span><div><h3>Primero, la spec.</h3><p>Cada cambio empieza por una especificación con requisitos verificables. No se escribe código hasta que está aprobada.</p></div></li>
+    <li><span class="n wide">2</span><div><h3>Agentes con papeles separados.</h3><p>Trabajo con agentes de IA, Claude y Codex: uno implementa la tarea y otro distinto valida el resultado contra la spec.</p></div></li>
+    <li><span class="n wide">3</span><div><h3>La decisión es mía.</h3><p>Los agentes ejecutan tareas acotadas. Qué se construye, cómo se cuenta y cuándo se publica lo decido yo.</p></div></li>
+    <li><span class="n wide">4</span><div><h3>Un commit por tarea.</h3><p>Cada tarea va en su propio commit, con su casilla marcada en la spec, así que el historial cuenta qué se hizo y por qué.</p></div></li>
+    <li><span class="n wide">5</span><div><h3>Preview antes de publicar.</h3><p>Cada rama genera un despliegue de prueba en Vercel. Nada llega a producción sin verse antes ahí.</p></div></li>
+  </ol>
+  <div class="foot"><a class="btn alt" href="https://github.com/HugoGali1/hugogaliana-web">Ver el repositorio ↗</a><a href="https://github.com/HugoGali1/hugogaliana-web/tree/main/specs">Leer las specs ↗</a></div>
+</section>
+
+<section class="contact" id="contacto" aria-labelledby="h-cont">
+  <h2 id="h-cont" class="wide rv">Escríbeme.</h2>
+  <p class="lede rv">Para un proyecto, una oferta de trabajo o simplemente para hablar. Te contesto yo.</p>
+  <form class="rv" id="cform" novalidate>
+    <div class="row">
+      <label class="fld"><span>Tu nombre</span><input type="text" name="name" autocomplete="name" placeholder="María López"></label>
+      <label class="fld"><span>Tu correo</span><input type="email" name="email" autocomplete="email" placeholder="maria@ejemplo.com"></label>
+      <label class="fld"><span>Tu teléfono <span class="opt">(opcional)</span></span><input type="tel" name="phone" autocomplete="tel" placeholder="600 12 34 56"></label>
+    </div>
+    <label class="fld"><span>Tu mensaje</span><textarea name="message" rows="3" placeholder="Hola, Hugo. Te escribo porque..."></textarea></label>
+    <label class="consent"><input type="checkbox" name="privacidad"><span>He leído y acepto la <a href="#">política de privacidad</a>. Tus datos se usan solo para responderte a este mensaje.</span></label>
+    <button class="btn" type="submit">Enviar mensaje</button>
+    <p class="ok" role="status" hidden>Recibido. Tu mensaje ya está en mi correo. Te escribo en menos de 24 h.</p>
+  </form>
+</section>
+</main>
+<footer class="on-ink">
+  <p class="big wide" aria-hidden="true">Hugo Galiana</p>
+  <div class="row2">
+    <p>© 2026 Hugo Galiana Real · Valencia</p>
+    <p><a href="https://github.com/HugoGali1">GitHub</a><a href="https://www.linkedin.com/in/hugo-galiana-real-8a1831329/">LinkedIn</a></p>
+    <p><a href="#">Brasa y Ascuas</a><a href="#">PiezaxPieza</a><a href="#">Aperture</a><a href="#">Top Note</a><a href="#">Privacidad</a></p>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const mb=document.querySelector('.menu'),ul=document.getElementById('menu');
+mb.addEventListener('click',()=>{const o=ul.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+ul.addEventListener('click',e=>{if(e.target.closest('a')){ul.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('.ok').hidden=false});
+</script>
+
+</body>
+</html>
