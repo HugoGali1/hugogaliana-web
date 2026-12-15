@@ -6,14 +6,17 @@ Estado: **spec 004 en curso (rediseño completo + migracion a Astro).** T1 a T3
 documentacion del cambio de base) hechas y validadas por el Inspector.
 **Fusionado en `main` el 15/12/2026 (`0dcccad`)**: produccion ya se
 construye con Astro y se comprobo con las rutas de la T1 (200, redirecciones,
-404, `/_vercel/`, RF-72 en 404 y la API respondiendo). Siguiente: T4 (tokens,
-fuentes y plantilla base con la 404). No se vuelve a fusionar en `main` hasta
-el cierre de la spec (D5). Excepciones vigentes en las pruebas:
-`SOCIAL_PENDING` (`/privacidad`, sale en la T6), `NO_STATIC_H1`
-(`/topnote`, fija), `MIGRADAS` vacia y `CHECK_HERO_ASSETS=false` (T11). En
-la T4, al activar `terceros`, afinar su detector de colores: admitir mezclas
-de la paleta (`rgb(from ...)`, `color-mix`) y no tomar anclas como `#add`
-por colores. Direccion visual elegida: maqueta B5, paleta Tinta y papel
+404, `/_vercel/`, RF-72 en 404 y la API respondiendo). T4 (tokens en
+`src/styles/`, fuentes en `public/fonts/` 48,6 KB, `Base.astro` con barra y
+pie, 404 nueva) hecha y validada el 16/12 (`a5fbd60`, solo en `nueva-base`;
+preview https://hugogaliana-qnx38f2wh-hugo-gali1-s-projects.vercel.app).
+Pendiente de Hugo: aprobar en el preview el rotulo «Menu» del boton movil (no
+esta en `textos.md`; sale de RF-7 y la maqueta) y el logo cian sobre la barra
+tinta (D7). Siguiente: T5 (coleccion de proyectos y su pagina). No se vuelve
+a fusionar en `main` hasta el cierre de la spec (D5). Excepciones vigentes en
+las pruebas: `SOCIAL_PENDING` (`/privacidad`, sale en la T6), `NO_STATIC_H1`
+(`/topnote`, fija), `MIGRADAS = ['404.html']` (crece en cada tarea) y
+`CHECK_HERO_ASSETS=false` (T11). Direccion visual elegida: maqueta B5, paleta Tinta y papel
 (`specs/004-rediseno-y-astro/referencia/`); textos nuevos en
 `specs/004-rediseno-y-astro/textos.md`. La CLI de Vercel ya tiene sesion
 (`npx vercel curl --deployment <url>` para el preview).
