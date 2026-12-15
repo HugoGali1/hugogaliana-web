@@ -1,9 +1,14 @@
 # Contexto de trabajo — hugogaliana.com
 
-Ultima sesion: **29 de septiembre de 2026**.
-Estado: **`main` en produccion y al dia con la rama `nueva-base`.** Spec 003
-(PiezaxPieza en el portfolio) cerrada y publicada: T1 a T4 y los cuatro
-criterios de cierre. Sin trabajo a medias.
+Ultima sesion: **15 de diciembre de 2026**.
+Estado: **spec 004 en curso (rediseño completo + migracion a Astro).** T1
+(andamiaje de Astro sirviendo el sitio actual) hecha y validada por el
+Inspector en el preview; en `nueva-base`, sin fusionar. Siguiente: T2
+(pruebas sobre `dist/`). Produccion (`main`) sin cambios; se fusiona tras la
+T3 (decision D5). Direccion visual elegida: maqueta B5, paleta Tinta y papel
+(`specs/004-rediseno-y-astro/referencia/`); textos nuevos en
+`specs/004-rediseno-y-astro/textos.md`. La CLI de Vercel ya tiene sesion
+(`npx vercel curl --deployment <url>` para el preview).
 
 > Este fichero es una nota de trabajo, no forma parte del sitio.
 > Esta excluido en `.vercelignore`. Es el punto de retomada para cualquier
