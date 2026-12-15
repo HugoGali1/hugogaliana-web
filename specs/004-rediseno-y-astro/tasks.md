@@ -34,7 +34,7 @@ mostrar la portada a medias.
       scripts de `/_vercel/` responden y `/specs/004-rediseno-y-astro/spec.md`,
       `/CONTEXTO.md` y `/package.json` no dan 200 (RF-72). Captura de la
       portada idéntica a producción.
-- [ ] T2 · Pruebas sobre `dist/`: `test` construye antes; `rutas`, `seo` y
+- [x] T2 · Pruebas sobre `dist/`: `test` construye antes; `rutas`, `seo` y
       `terceros` en verde contra el sitio actual migrado. Las reglas que el
       sitio viejo incumple (Google Fonts, colores fuera de la paleta, recursos
       `hero-*` de RF-73) se aplican solo a las páginas ya migradas, con una

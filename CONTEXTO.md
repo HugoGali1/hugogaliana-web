@@ -2,9 +2,15 @@
 
 Ultima sesion: **15 de diciembre de 2026**.
 Estado: **spec 004 en curso (rediseño completo + migracion a Astro).** T1
-(andamiaje de Astro sirviendo el sitio actual) hecha y validada por el
-Inspector en el preview; en `nueva-base`, sin fusionar. Siguiente: T2
-(pruebas sobre `dist/`). Produccion (`main`) sin cambios; se fusiona tras la
+(andamiaje de Astro sirviendo el sitio actual) y T2 (pruebas `rutas`, `seo`
+y `terceros` sobre `dist/`; `npm test` construye antes) hechas y validadas
+por el Inspector; en `nueva-base`, sin fusionar. Siguiente: T3
+(documentacion del cambio de base). Excepciones vigentes en las pruebas:
+`SOCIAL_PENDING` (`/privacidad`, sale en la T6), `NO_STATIC_H1`
+(`/topnote`, fija), `MIGRADAS` vacia y `CHECK_HERO_ASSETS=false` (T11). En
+la T4, al activar `terceros`, afinar su detector de colores: admitir mezclas
+de la paleta (`rgb(from ...)`, `color-mix`) y no tomar anclas como `#add`
+por colores. Produccion (`main`) sin cambios; se fusiona tras la
 T3 (decision D5). Direccion visual elegida: maqueta B5, paleta Tinta y papel
 (`specs/004-rediseno-y-astro/referencia/`); textos nuevos en
 `specs/004-rediseno-y-astro/textos.md`. La CLI de Vercel ya tiene sesion
