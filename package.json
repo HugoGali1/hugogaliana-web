@@ -2,7 +2,7 @@
   "name": "hugo-galiana-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Sitio estatico. Sitio estatico generado con Astro. La demo de Top Note se compila en local (build:topnote) y se commitea.",
+  "description": "Sitio estatico generado con Astro. La demo de Top Note se compila en local (build:topnote) y se commitea.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

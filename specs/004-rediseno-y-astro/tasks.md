@@ -17,7 +17,7 @@ mostrar la portada a medias.
 
 ## Base, sin cambio visible
 
-- [ ] T1 · **Delicada (despliegue).** Andamiaje de Astro con el sitio actual
+- [x] T1 · **Delicada (despliegue).** Andamiaje de Astro con el sitio actual
       servido tal cual: instalar `astro`, `astro.config.mjs` (plan), mover a
       `public/` los HTML actuales, `assets/`, la parte servida de `topnote/`
       a `public/topnote/` (D6), `robots.txt` y `sitemap.xml`;
