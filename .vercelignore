@@ -4,10 +4,9 @@ node_modules
 *.exe
 *.winmd
 
-# el sitio se despliega estatico: la cadena de construccion de topnote/app.js
-# es solo local y no debe hacer que Vercel se crea un proyecto de Node
-package.json
-package-lock.json
+# Vercel construye con Astro (package.json, package-lock.json, src/ y
+# astro.config.mjs deben subirse). topnote/src es la fuente de la demo, que se
+# compila en local, y scripts/ solo sirve para eso.
 scripts
 topnote/src
 

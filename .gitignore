@@ -11,3 +11,7 @@ graphify-out
 # copias de trabajo de la portada
 index-original.html
 index-movil.html
+
+# salida de Astro y su cache
+dist
+.astro
