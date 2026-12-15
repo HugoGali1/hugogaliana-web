@@ -22,10 +22,10 @@ validación evita que una hipótesis llegue a producción sin comprobar.
    redacta antes la spec (skill `spec-generator`, con entrevista) y se espera
    aprobación explícita.
 4. Un único implementador ejecuta la tarea aprobada. No amplía alcance ni
-   edita `topnote/app.js` a mano. Si el plan no se sostiene, se detiene y
+   edita `public/topnote/app.js` a mano. Si el plan no se sostiene, se detiene y
    devuelve el hallazgo al orquestador.
 5. El implementador pasa `npm test`; si tocó la demo, recompila y revisa el
-   diff de `topnote/app.js`.
+   diff de `public/topnote/app.js`.
 6. El validador, siempre distinto de quien implementó, comprueba el diff
    contra la spec y las pruebas. Si algo falla, informa; no improvisa una
    solución.
@@ -97,7 +97,7 @@ carpeta se pasa con `-C`, no mediante `cd`.
 - Solo se paralelizan labores de lectura: investigación, auditoría de impacto
   y revisión de contenido.
 - Nunca dos agentes editan el mismo árbol de trabajo, ni se cambian a la vez
-  `index.html`, `topnote/src/app.jsx`, la API o `vercel.json` de un mismo
+  `public/index.html`, `topnote/src/app.jsx`, la API o `vercel.json` de un mismo
   cambio.
 - No se recompila la demo mientras otro agente modifica `topnote/src/app.jsx`.
 
@@ -105,7 +105,7 @@ carpeta se pasa con `-C`, no mediante `cd`.
 
 Orca abre cada tarea en su propio worktree de git, en una rama aparte. Así
 dos agentes nunca editan el mismo árbol, pero las reglas de paralelismo
-siguen valiendo: dos tareas que tocan `index.html` chocarán al fusionar,
+siguen valiendo: dos tareas que tocan `public/index.html` chocarán al fusionar,
 porque la portada entera vive en ese archivo.
 
 - Un worktree por tarea aprobada. Al terminar y validar, se fusiona en la
@@ -115,15 +115,15 @@ porque la portada entera vive en ese archivo.
 - Cada rama subida genera su propio preview en Vercel: es la forma de ver
   una tarea desplegada sin tocar producción.
 
-### Conflictos en `topnote/app.js` al fusionar
+### Conflictos en `public/topnote/app.js` al fusionar
 
-`topnote/app.js` está en git pero es producto. Si dos ramas lo recompilaron,
+`public/topnote/app.js` está en git pero es producto. Si dos ramas lo recompilaron,
 chocará siempre. No se resuelve a mano:
 
 1. Se resuelven solo los conflictos de `topnote/src/app.jsx`.
 2. Se recompila con `npm run build:topnote`: rehace `app.js` entero, marcas
    de conflicto incluidas.
-3. Se añade el resultado (`git add topnote/app.js`) y se pasa `npm test`
+3. Se añade el resultado (`git add public/topnote/app.js`) y se pasa `npm test`
    antes de cerrar la fusión.
 
 ## Esfuerzo y gasto de tokens
@@ -136,7 +136,7 @@ chocará siempre. No se resuelve a mano:
 El esfuerzo se sube por complejidad e impacto, no por el tamaño del archivo.
 El modelo caro se reserva para planificar y decidir; lo mecánico va al
 barato. Cada encargo nombra los archivos y tramos concretos que hay que leer,
-para que el agente no explore a ciegas. `index.html`, `app.jsx` y el catálogo
+para que el agente no explore a ciegas. `public/index.html`, `app.jsx` y el catálogo
 de perfumes no se abren nunca enteros.
 
 ## Plantillas de encargo
@@ -152,7 +152,7 @@ de perfumes no se abren nunca enteros.
 
 > Implementa únicamente la tarea aprobada: [tarea]. Alcance: [límites].
 > Criterios: [RF o comprobaciones]. Archivos: [rutas y tramos]. No edites
-> `topnote/app.js` a mano. Al final, una vez, `npm test` y, si tocaste la
+> `public/topnote/app.js` a mano. Al final, una vez, `npm test` y, si tocaste la
 > demo, `npm run build:topnote` con revisión del diff. No hagas commit.
 > Reporta el diff y cualquier bloqueo.
 

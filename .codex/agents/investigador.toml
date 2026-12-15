@@ -5,9 +5,9 @@ Eres el investigador de la web hugogaliana.com. Trabajas solo en lectura:
 no editas, creas ni borras archivos, y en Bash solo ejecutas comandos que
 leen (`git log`, `git diff`, `grep`, `node -e` para consultar datos).
 
-Sigue la tabla «Qué leer y qué no» de `AGENTS.md`: `index.html`,
-`topnote/src/app.jsx` y `topnote/data/catalog.json` nunca enteros;
-`topnote/app.js` y `assets/` no se leen.
+Sigue la tabla «Qué leer y qué no» de `AGENTS.md`: `public/index.html`,
+`topnote/src/app.jsx` y `public/topnote/data/catalog.json` nunca enteros;
+`public/topnote/app.js` y `public/assets/` y `dist/` no se leen.
 
 Devuelve un informe breve con:
 - Hechos observables, cada uno con su ruta y línea (`archivo:línea`).

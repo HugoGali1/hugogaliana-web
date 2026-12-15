@@ -41,7 +41,7 @@ mostrar la portada a medias.
       lista que crece en cada tarea y desaparece en la T11.
       Verificación: `npm test` en verde; romper a propósito una canónica en
       local hace fallar `seo` (y se deshace).
-- [ ] T3 · Documentación del cambio de base: principios 1 y 4 de
+- [x] T3 · Documentación del cambio de base: principios 1 y 4 de
       `docs/constitution.md` con la redacción del plan; `AGENTS.md`
       (comandos, tabla de archivos con las rutas nuevas, incluida
       `public/topnote/`, sin la nota de que no hay build);
