@@ -116,7 +116,7 @@ mostrar la portada a medias.
       Verificación: textos y enlaces cotejados con `textos.md`; el carril se
       recorre con el ratón, con el dedo y con las flechas tras enfocarlo, y
       ajusta a cada paso; 390 px; `npm test` en verde.
-- [ ] T10 · **Delicada (formulario y datos personales).** Contacto y
+- [x] T10 · **Delicada (formulario y datos personales).** Contacto y
       formulario: RF-30, RF-32 a RF-39, con la lógica de envío actual
       portada sin cambios de comportamiento y con los cambios de texto de
       `textos.md`: casilla nueva (RF-33), errata «El envio» corregida a «El
