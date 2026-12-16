@@ -89,7 +89,7 @@ mostrar la portada a medias.
 
 ## Portada
 
-- [ ] T7 · Portada, primera mitad: `index.astro` sustituye a
+- [x] T7 · Portada, primera mitad: `index.astro` sustituye a
       `public/index.html` con hero (RF-14 a RF-17), cinta (RF-18, RF-19),
       capas y cierre (RF-20, RF-21), metadatos y datos estructurados de la
       portada (RF-63, RF-65), sin vídeo ni ensamblado (RF-31), apariciones y

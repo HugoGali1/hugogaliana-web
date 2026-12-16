@@ -1,0 +1,175 @@
+/* Portada, primera mitad (RF-14 a RF-21, RF-54 a RF-56). Composición de
+   referencia/portada-b5.html con los tokens del sistema y los pesos de D4.
+   Nada queda oculto en el CSS de partida: la clase .pre (oculto a la espera de
+   la aparición) la pone el script, y solo si el movimiento está permitido. */
+
+/* ---------- Hero (RF-14 a RF-17) ---------- */
+.hero {
+  background: var(--bg);
+  padding: var(--space-m) var(--gutter) var(--space-l);
+}
+.hero .strip {
+  display: inline-block;
+  margin-bottom: var(--space-s);
+  padding: 6px 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: var(--weight-bold);
+  font-size: var(--fs-small);
+  line-height: 1.3;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  --fs-hero: clamp(48px, 11.4vw, 200px);
+  font-size: var(--fs-hero);
+  line-height: .84;
+  text-wrap: nowrap;
+}
+/* Cada línea es un bloque con su recorte; el texto sigue siendo una frase */
+.hero h1 .ln { display: block; overflow: hidden; white-space: nowrap; }
+.hero h1 .ln > span {
+  display: block;
+  animation: up .7s cubic-bezier(.2, .8, .2, 1) both;
+}
+.hero h1 .ln:nth-child(2) > span { animation-delay: .08s; }
+.hero h1 .ln:nth-child(3) > span { animation-delay: .16s; }
+.hero h1 .ln:nth-child(4) > span { animation-delay: .24s; }
+@keyframes up { from { transform: translateY(105%); } }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 24vw);
+  gap: var(--space-m);
+  margin-top: var(--space-m);
+  align-items: start;
+}
+.hero .sub {
+  font-size: clamp(20px, 2.2vw, 32px);
+  line-height: 1.2;
+  max-width: 36ch;
+}
+.hero .sub b { display: block; margin-bottom: .35em; }
+.hero .btn { margin-top: var(--space-m); }
+
+/* Retrato a color natural (RF-17): marco plano de acento, sin filtro ni mezcla */
+.portrait {
+  background: var(--accent);
+  padding: clamp(10px, 1.4vw, 18px);
+  max-width: 360px;
+  width: 100%;
+  justify-self: end;
+}
+.portrait img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+/* ---------- Cinta (RF-18, RF-19) ---------- */
+.band {
+  background: var(--ink);
+  color: var(--bg);
+  overflow: hidden;
+  white-space: nowrap;
+  --focus: var(--bg);
+}
+.band .track { display: flex; width: max-content; animation: rail 32s linear infinite; }
+.band:hover .track { animation-play-state: paused; }
+.band .grp { display: flex; align-items: center; flex: none; }
+.band .lbl {
+  margin: 0 22px;
+  padding: 6px 12px;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: var(--weight-bold);
+  font-size: var(--fs-small);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.band ul { display: flex; list-style: none; padding: 0; }
+.band li {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: clamp(34px, 5.6vw, 76px);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .004em;
+  padding: 14px 22px;
+}
+.band li:nth-child(even) { color: var(--accent); }
+@keyframes rail { to { transform: translateX(-50%); } }
+
+/* ---------- Las tres capas (RF-20) ---------- */
+.layer {
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: var(--space-m);
+  padding: var(--space-xl) var(--gutter);
+  align-items: end;
+}
+.layer .n {
+  font-weight: var(--weight-bold);
+  font-size: var(--fs-small);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-xs);
+}
+.layer h2 { line-height: .85; }
+.layer h3 {
+  font-size: clamp(26px, 3vw, 48px);
+  line-height: 1.02;
+  letter-spacing: -.01em;
+  margin-bottom: 14px;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.layer p { font-size: clamp(19px, 1.8vw, 26px); line-height: 1.3; max-width: 34ch; }
+.layer .tools { margin-top: 18px; font-size: var(--fs-small); font-weight: var(--weight-bold); max-width: none; }
+.l1 { background: var(--paper); color: var(--ink); }
+.l2 { background: var(--accent); color: var(--ink); }
+.l3 { background: var(--ink); color: var(--paper); --focus: var(--bg); }
+.l3 h3 { color: var(--bg); }
+
+/* ---------- Cierre (RF-21) ---------- */
+.closing {
+  background: var(--bg);
+  padding: var(--space-xl) var(--gutter);
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--space-m);
+  align-items: end;
+}
+.closing h2 { font-size: clamp(34px, 7.4vw, 140px); line-height: .86; }
+.closing p { font-size: clamp(20px, 2vw, 30px); line-height: 1.25; font-weight: var(--weight-bold); max-width: 30ch; }
+.closing .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: var(--space-m); }
+
+/* ---------- Aparición de bloques (RF-54 a RF-56) ---------- */
+.rv.pre { opacity: 0; transform: translateY(40px); }
+.rv.pre.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity .7s, transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (max-width: 1000px) {
+  .hero-grid, .layer, .closing { grid-template-columns: 1fr; }
+  .portrait { justify-self: start; max-width: 300px; }
+}
+@media (max-width: 720px) {
+  .hero h1 { --fs-hero: min(14vw, 56px); }
+  .layer h2 { font-size: min(21vw, 110px); }
+  .closing h2 { font-size: 13vw; }
+}
+
+/* Movimiento reducido (RF-55): todo en su estado final, cinta quieta y completa */
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 .ln > span { animation: none; }
+  .band .track { animation: none; width: auto; }
+  .band { white-space: normal; }
+  .band .grp, .band ul { flex-wrap: wrap; }
+  .band .grp[aria-hidden="true"] { display: none; }
+  .rv.pre { opacity: 1; transform: none; }
+  .rv.pre.in { transition: none; }
+}

@@ -15,6 +15,7 @@ import { DIST, listFiles, pagesOutsideTopnote, read, tags } from './lib/dist.mjs
    una pagina y desaparece en la T11, cuando las reglas pasan a valer para
    todas las paginas salvo topnote/. */
 const MIGRADAS = [
+  'index.html',
   '404.html',
   'privacidad.html',
   'proyectos/brasa-y-ascuas.html',

@@ -1,6 +1,6 @@
 # Contexto de trabajo — hugogaliana.com
 
-Ultima sesion: **15 de diciembre de 2026**.
+Ultima sesion: **16 de diciembre de 2026**.
 Estado: **spec 004 en curso (rediseño completo + migracion a Astro).** T1 a T3
 (andamiaje de Astro, pruebas `rutas`/`seo`/`terceros` sobre `dist/` y
 documentacion del cambio de base) hechas y validadas por el Inspector.
@@ -19,17 +19,20 @@ https://hugogaliana-m1pscewg3-hugo-gali1-s-projects.vercel.app). Las pruebas
 sacan las paginas indexables de la coleccion. Fechas de portada, `/topnote` y
 `/privacidad` en `sitemap.xml.ts` escritas a mano. T6 (`privacidad.astro`, mismo texto salvo la
 linea de Google Fonts de RF-66, con metas sociales) hecha y validada por el
-Inspector con Opus el 16/12. **Aviso para la T7:** la linea de RF-66 dice que
-solo Top Note carga tipografias de Google, pero la portada sin migrar
-(`public/index.html`) aun carga Sora de Google Fonts: la T7 no se cierra sin
-quitarlo (la prueba `terceros` lo cazara al meter la portada en `MIGRADAS`).
-En la T13, el `og:image:alt` de privacidad (hoy escrito a mano, el de la
+Inspector con Opus el 16/12. T7 (`src/pages/index.astro` con hero, cinta,
+capas y cierre; `src/styles/portada.css`; retrato en 500 y 1000 px;
+`public/index.html` borrado, asi que ya no queda Sora de Google Fonts fuera de
+`/topnote`) hecha por la Estilista y validada por el Inspector el 16/12. No se
+pudo probar de verdad el movimiento reducido ni la pagina sin JS (solo
+simulado y revisando el codigo), ni hacer captura de escritorio: mirarlo en el
+preview. Los enlaces a `#proyectos` y `#contacto` no llevan a nada hasta la
+T8-T10. En la T13, el `og:image:alt` de privacidad (hoy escrito a mano, el de la
 portada de `textos.md`) debe salir de una fuente comun con la portada.
 Errata en `textos.md:235`: cita RF-61 por RF-66 (sin tocar; `specs/` solo
-con peticion). Siguiente: T7 (portada, primera mitad). No se vuelve
+con peticion). Siguiente: T8 (portada, proyectos). No se vuelve
 a fusionar en `main` hasta el cierre de la spec (D5). Excepciones vigentes en
 las pruebas: `NO_STATIC_H1`
-(`/topnote`, fija), `MIGRADAS` (404, proyectos y privacidad; crece en cada tarea) y
+(`/topnote`, fija), `MIGRADAS` (404, proyectos, privacidad y portada; crece en cada tarea) y
 `CHECK_HERO_ASSETS=false` (T11). Direccion visual elegida: maqueta B5, paleta Tinta y papel
 (`specs/004-rediseno-y-astro/referencia/`); textos nuevos en
 `specs/004-rediseno-y-astro/textos.md`. La CLI de Vercel ya tiene sesion
