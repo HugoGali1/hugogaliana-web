@@ -10,10 +10,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { INDEXABLE, NOT_FOUND, SITE, read, tags, meta } from './lib/dist.mjs';
 
-/* EXCEPCION TEMPORAL: a /privacidad le faltan og:image y twitter:card
-   (RF-63). La T6 se las anade y la saca de esta lista. Solo se dejan de
-   exigir esas dos metas; el resto de RF-63 se sigue comprobando. */
-const SOCIAL_PENDING = ['/privacidad'];
+/* Sin excepciones pendientes: la T6 dio a /privacidad og:image y twitter:card.
+   Si una pagina nueva llega sin ellos, anadirla aqui solo mientras se migra. */
+const SOCIAL_PENDING = [];
 
 /* EXCEPCION FIJA: /topnote no lleva H1 estatico porque lo pinta React en el
    cliente y RF-61 obliga a servir topnote/ byte a byte igual (RF-70: la demo

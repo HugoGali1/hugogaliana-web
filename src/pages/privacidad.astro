@@ -1,128 +1,88 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Política de privacidad · Hugo Galiana</title>
-<meta name="description" content="Qué datos trato cuando usas hugogaliana.com, para qué, durante cuánto tiempo y qué derechos tienes sobre ellos.">
-<meta name="theme-color" content="#0B141A">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Política de privacidad · Hugo Galiana">
-<meta property="og:description" content="Qué datos trato cuando usas hugogaliana.com, para qué y qué derechos tienes sobre ellos.">
-<meta property="og:url" content="https://hugogaliana.com/privacidad">
-<meta property="og:site_name" content="Hugo Galiana">
-<meta property="og:locale" content="es_ES">
-<link rel="canonical" href="https://hugogaliana.com/privacidad">
-<link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap"></noscript>
-<style>
-/* ============ tokens (mismos que la portada) ============ */
-:root{
-  --canvas:#0B141A;
-  --panel:#122029;
-  --panel-2:#0E1A21;
-  --accent:#8FD8DA;
-  --accent-hover:#B0E7E6;
-  --accent-muted:rgba(143,216,218,.16);
-  --line:rgba(150,168,180,.18);
-  --line-strong:rgba(150,168,180,.44);
-  --text-secondary:#96A8B3;
-  --text-primary:#EEF3F4;
-  --ease:cubic-bezier(.22,.75,.25,1);
-  --fd:'Sora',sans-serif;
-  --fb:'Instrument Sans',sans-serif;
-  --fm:'JetBrains Mono',monospace;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-html,body{background:var(--canvas)}
-body{font-family:var(--fb);font-weight:400;color:var(--text-primary);line-height:1.6;font-size:17px}
-h1,h2,h3{font-family:var(--fd);font-weight:700;line-height:1.14;letter-spacing:-.015em}
-a{color:var(--accent)}
-a:hover{color:var(--accent-hover)}
-::selection{background:var(--accent-muted);color:var(--text-primary)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.mono{font-family:var(--fm)}
-.wrap{width:min(100% - 40px,760px);margin-inline:auto}
+---
+/* Política de privacidad (RF-53, RF-63, RF-66). Los textos son los de
+   public/privacidad.html, palabra por palabra; solo cambia la línea de
+   Google Fonts (RF-66), porque el resto de la web ya no usa sus servidores. */
+import Base from '../layouts/Base.astro';
 
-/* barra superior: sin scroll-spy ni animaciones, solo la vuelta a casa */
-.nav{position:sticky;top:0;z-index:20;padding:14px 0;background:rgba(11,20,26,.88);
-     backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--fd);font-weight:600;font-size:15px;
-       color:var(--text-primary);text-decoration:none}
-.brand img{width:22px;height:22px;object-fit:contain;display:block}
-.back{font-family:var(--fm);font-size:13px;text-decoration:none;color:var(--text-secondary);
-      border-bottom:1px solid transparent;padding-bottom:2px;transition:color .3s var(--ease),border-color .3s var(--ease)}
-.back:hover{color:var(--accent);border-color:var(--accent-muted)}
-
-main{padding:clamp(46px,8vh,80px) 0 clamp(60px,10vh,100px)}
-.kicker{font-family:var(--fm);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-h1{font-size:clamp(30px,4.6vw,46px);margin:14px 0 0;max-width:20ch}
-.updated{margin-top:16px;font-family:var(--fm);font-size:13px;color:var(--text-secondary)}
-.lede{margin-top:26px;color:var(--text-secondary);max-width:62ch;font-size:18px}
-
-.doc section{padding-top:44px;scroll-margin-top:72px}
-.doc h2{font-size:clamp(20px,2.5vw,25px);margin-bottom:16px;display:flex;gap:14px;align-items:baseline}
-.doc h2 .n{font-family:var(--fm);font-weight:400;font-size:14px;color:var(--accent);flex:none}
-.doc h3{font-size:16.5px;margin:26px 0 8px;letter-spacing:0}
-.doc p{margin-bottom:14px;max-width:66ch}
-.doc p:last-child{margin-bottom:0}
-.doc ul{margin:0 0 14px;padding-left:0;list-style:none;max-width:66ch}
-.doc li{position:relative;padding-left:22px;margin-bottom:9px}
-.doc li::before{content:"";position:absolute;left:4px;top:12px;width:6px;height:1px;background:var(--accent);opacity:.75}
-.doc strong{color:var(--text-primary);font-weight:500}
-.doc a{text-decoration:none;border-bottom:1px solid var(--accent-muted);transition:border-color .3s var(--ease)}
-.doc a:hover{border-color:var(--accent)}
-
-.card{background:linear-gradient(180deg,var(--panel) 0%,var(--panel-2) 100%);border:1px solid var(--line);
-      border-radius:16px;padding:24px}
-.card dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;align-items:baseline}
-.card dt{font-family:var(--fm);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary)}
-.card dd{color:var(--text-primary)}
-@media (max-width:560px){
-  .card dl{grid-template-columns:1fr;gap:0}
-  .card dd{margin-bottom:12px}
-  .card dd:last-child{margin-bottom:0}
-}
-
-.note{border-left:2px solid var(--accent-muted);padding:2px 0 2px 18px;margin:20px 0 0;
-      color:var(--text-secondary);max-width:66ch}
-
-.foot{border-top:1px solid var(--line);padding:30px 0 42px;margin-top:clamp(56px,9vh,90px)}
-.foot-row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline;
-          color:var(--text-secondary);font-size:14px}
-.foot a{color:var(--text-secondary);text-decoration:none}
-.foot a:hover{color:var(--accent)}
-</style>
-</head>
-<body>
-
-<nav class="nav" aria-label="Principal">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Hugo Galiana, inicio">
-      <img src="assets/logo-hg.png" alt="" aria-hidden="true" width="22" height="22" decoding="async">
-      Hugo Galiana
-    </a>
-    <a class="back" href="/">&larr; Volver al inicio</a>
-  </div>
-</nav>
-
-<main>
-  <div class="wrap">
-    <span class="kicker">Legal</span>
+const sections = [
+  {
+    "id": "s1",
+    "n": "01",
+    "title": "Quién es el responsable"
+  },
+  {
+    "id": "s2",
+    "n": "02",
+    "title": "Qué datos trato y para qué"
+  },
+  {
+    "id": "s3",
+    "n": "03",
+    "title": "Cuánto tiempo los conservo"
+  },
+  {
+    "id": "s4",
+    "n": "04",
+    "title": "Con quién se comparten"
+  },
+  {
+    "id": "s5",
+    "n": "05",
+    "title": "Transferencias fuera de la Unión Europea"
+  },
+  {
+    "id": "s6",
+    "n": "06",
+    "title": "Cookies"
+  },
+  {
+    "id": "s7",
+    "n": "07",
+    "title": "Tus derechos"
+  },
+  {
+    "id": "s8",
+    "n": "08",
+    "title": "Seguridad"
+  },
+  {
+    "id": "s9",
+    "n": "09",
+    "title": "Menores de edad"
+  },
+  {
+    "id": "s10",
+    "n": "10",
+    "title": "Cambios en esta política"
+  }
+];
+---
+<Base
+  title="Política de privacidad · Hugo Galiana"
+  description="Qué datos trato cuando usas hugogaliana.com, para qué, durante cuánto tiempo y qué derechos tienes sobre ellos."
+  ogDescription="Qué datos trato cuando usas hugogaliana.com, para qué y qué derechos tienes sobre ellos."
+  ogImageAlt="Hugo Galiana, desarrollador full-stack en Valencia. Webs y aplicaciones completas."
+  path="/privacidad"
+>
+  <header class="head on-accent">
+    <p class="tag">Legal</p>
     <h1>Política de privacidad</h1>
     <p class="updated">Última actualización: 24 de septiembre de 2026</p>
     <p class="lede">Esta web recoge pocos datos y no te sigue por internet. Aquí tienes, sin rodeos, qué trato, para qué, cuánto tiempo lo guardo y qué puedes exigirme sobre ello.</p>
+  </header>
 
-    <div class="doc">
+  <nav class="toc" aria-labelledby="toc-title">
+    <p id="toc-title" class="toc-title">Apartados</p>
+    <ol>
+      {sections.map((s) => (
+        <li><a href={`#${s.id}`}><span class="n">{s.n}</span> {s.title}</a></li>
+      ))}
+    </ol>
+  </nav>
 
-      <section aria-labelledby="s1">
+  <div class="doc">
+    <div class="col">
+<section aria-labelledby="s1">
         <h2 id="s1"><span class="n">01</span> Quién es el responsable</h2>
         <p>El responsable del tratamiento de tus datos soy yo, a título personal.</p>
         <div class="card">
@@ -177,7 +137,7 @@ h1{font-size:clamp(30px,4.6vw,46px);margin:14px 0 0;max-width:20ch}
           <li><strong>Vercel Inc.</strong> — alojamiento de la web y medición de visitas. Trata los registros técnicos de conexión y los datos de analítica descritos arriba.</li>
           <li><strong>Web3Forms</strong> — recibe el envío del formulario y me lo reenvía a mi correo.</li>
           <li><strong>Google (Gmail)</strong> — es mi proveedor de correo, así que tu mensaje termina en mi buzón.</li>
-          <li><strong>Google Fonts</strong> — las tipografías de la web se sirven desde servidores de Google, que reciben tu dirección IP al cargarlas.</li>
+          <li><strong>Google Fonts</strong> — solo la demo de Top Note carga tipografías desde servidores de Google, que reciben tu dirección IP al cargarlas.</li>
           <li><strong>Google (API de Gemini)</strong> — solo si usas la demo de Top Note, y solo con el texto de tu búsqueda.</li>
         </ul>
         <p>También podría comunicar datos a las autoridades públicas cuando una norma me obligue a ello.</p>
@@ -225,22 +185,116 @@ h1{font-size:clamp(30px,4.6vw,46px);margin:14px 0 0;max-width:20ch}
         <h2 id="s10"><span class="n">10</span> Cambios en esta política</h2>
         <p>Si cambio las herramientas de la web o la forma en que trato los datos, actualizaré este texto y la fecha que aparece arriba. Te recomiendo revisarlo si vuelves a escribirme pasado un tiempo.</p>
       </section>
-
     </div>
   </div>
-</main>
+</Base>
 
-<footer class="foot">
-  <div class="wrap foot-row">
-    <p>© 2026 Hugo Galiana Real · Valencia</p>
-    <p class="mono"><a href="/">Inicio</a> · <a href="/#contacto">Contacto</a></p>
-  </div>
-</footer>
+<style>
+  /* Campo de color: titular sobre acento (solo tinta encima) */
+  .head {
+    background: var(--accent);
+    color: var(--ink);
+    padding: var(--space-l) var(--gutter) var(--space-m);
+  }
+  .tag {
+    display: inline-block;
+    margin-bottom: var(--space-s);
+    padding: 6px 12px;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: var(--weight-bold);
+    font-size: var(--fs-small);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .head h1 { font-size: clamp(52px, 10vw, 170px); max-width: 14ch; }
+  .updated { margin-top: var(--space-m); font-weight: var(--weight-bold); }
+  .lede {
+    margin-top: var(--space-s);
+    max-width: 40ch;
+    font-size: var(--fs-lead);
+    line-height: 1.25;
+    font-weight: var(--weight-bold);
+  }
 
-<!-- Vercel Web Analytics y Speed Insights: las rutas /_vercel/* las sirve la
-     plataforma, asi que en local devuelven 404 sin consecuencias. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
+  /* Índice sobre fondo */
+  .toc { background: var(--bg); color: var(--ink); padding: var(--space-m) var(--gutter) var(--space-l); }
+  .toc-title { font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: .05em; font-size: var(--fs-small); }
+  .toc ol {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-xs);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-m);
+  }
+  .toc a {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    min-height: var(--touch);
+    padding-block: 10px;
+    border-bottom: 2px solid var(--ink);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+    line-height: 1.25;
+  }
+  .toc a:hover { background: var(--ink); color: var(--bg); padding-inline: 10px; --focus: var(--bg); }
+  .toc .n { flex: none; min-width: 2ch; font-variant-numeric: tabular-nums; }
 
-</body>
-</html>
+  /* Cuerpo en una columna de lectura sobre papel */
+  .doc { background: var(--paper); padding: var(--space-l) var(--gutter) var(--space-xl); }
+  .col { max-width: 68ch; }
+  .doc section { padding-top: var(--space-l); }
+  .doc section:first-child { padding-top: 0; }
+  .doc h2 {
+    scroll-margin-top: 24px;
+    font-size: clamp(32px, 4.4vw, 56px);
+    line-height: .95;
+    margin-bottom: var(--space-s);
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+  }
+  .doc h2 .n {
+    flex: none;
+    font-family: var(--font-body);
+    font-weight: var(--weight-bold);
+    font-size: 16px;
+    letter-spacing: .05em;
+    padding: 4px 8px;
+    background: var(--ink);
+    color: var(--bg);
+    transform: translateY(-.15em);
+  }
+  .doc h3 {
+    font-size: 20px;
+    font-weight: var(--weight-bold);
+    line-height: 1.3;
+    margin: var(--space-m) 0 var(--space-xs);
+  }
+  .doc p { margin-bottom: 16px; }
+  .doc p:last-child { margin-bottom: 0; }
+  .doc ul { list-style: none; padding: 0; margin: 0 0 16px; }
+  .doc li { position: relative; padding-left: 24px; margin-bottom: 10px; }
+  .doc li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 10px; height: 4px; background: var(--ink); }
+  .doc a { text-underline-offset: .2em; text-decoration-thickness: 2px; overflow-wrap: anywhere; padding-block: 10px; margin-block: -10px; }
+  .doc a:hover { background: var(--ink); color: var(--paper); }
+  .mono { font-weight: var(--weight-bold); }
+
+  .card { background: var(--bg); border: 3px solid var(--ink); padding: var(--space-s); margin-bottom: 16px; }
+  .card dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; align-items: baseline; }
+  .card dt { font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: .05em; font-size: var(--fs-small); }
+  .card dd { overflow-wrap: anywhere; }
+  .note { border-left: 6px solid var(--ink); padding-left: 18px; }
+
+  @media (min-width: 1000px) {
+    .col { margin-left: 33.333%; }
+  }
+  @media (max-width: 720px) {
+    .toc ol { grid-template-columns: 1fr; }
+    .card dl { grid-template-columns: 1fr; gap: 0; }
+    .card dd { margin-bottom: 12px; }
+    .card dd:last-child { margin-bottom: 0; }
+  }
+</style>

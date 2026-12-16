@@ -81,7 +81,7 @@ mostrar la portada a medias.
       demás, con producción; una entrada con un color inválido rompe la
       construcción con un mensaje claro (y se deshace); cada página a 390 px
       y en escritorio; `npm test` en verde.
-- [ ] T6 · **Delicada (datos personales).** Privacidad: `privacidad.astro`
+- [x] T6 · **Delicada (datos personales).** Privacidad: `privacidad.astro`
       (RF-53) con los textos actuales y la línea de Google Fonts cambiada
       (RF-66); sustituye a `public/privacidad.html`.
       Verificación: diff del texto visible contra producción, con solo el

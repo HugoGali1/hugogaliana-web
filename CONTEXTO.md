@@ -17,11 +17,19 @@ con esquema, `proyectos/[slug].astro`, pie y `sitemap.xml.ts` desde la
 coleccion) hecha y validada el 16/12 (`cd55b9e`; preview
 https://hugogaliana-m1pscewg3-hugo-gali1-s-projects.vercel.app). Las pruebas
 sacan las paginas indexables de la coleccion. Fechas de portada, `/topnote` y
-`/privacidad` en `sitemap.xml.ts` escritas a mano. Siguiente: T6
-(privacidad, delicada: Inspector con Opus). No se vuelve
+`/privacidad` en `sitemap.xml.ts` escritas a mano. T6 (`privacidad.astro`, mismo texto salvo la
+linea de Google Fonts de RF-66, con metas sociales) hecha y validada por el
+Inspector con Opus el 16/12. **Aviso para la T7:** la linea de RF-66 dice que
+solo Top Note carga tipografias de Google, pero la portada sin migrar
+(`public/index.html`) aun carga Sora de Google Fonts: la T7 no se cierra sin
+quitarlo (la prueba `terceros` lo cazara al meter la portada en `MIGRADAS`).
+En la T13, el `og:image:alt` de privacidad (hoy escrito a mano, el de la
+portada de `textos.md`) debe salir de una fuente comun con la portada.
+Errata en `textos.md:235`: cita RF-61 por RF-66 (sin tocar; `specs/` solo
+con peticion). Siguiente: T7 (portada, primera mitad). No se vuelve
 a fusionar en `main` hasta el cierre de la spec (D5). Excepciones vigentes en
-las pruebas: `SOCIAL_PENDING` (`/privacidad`, sale en la T6), `NO_STATIC_H1`
-(`/topnote`, fija), `MIGRADAS` (404 y las cuatro de proyecto; crece en cada tarea) y
+las pruebas: `NO_STATIC_H1`
+(`/topnote`, fija), `MIGRADAS` (404, proyectos y privacidad; crece en cada tarea) y
 `CHECK_HERO_ASSETS=false` (T11). Direccion visual elegida: maqueta B5, paleta Tinta y papel
 (`specs/004-rediseno-y-astro/referencia/`); textos nuevos en
 `specs/004-rediseno-y-astro/textos.md`. La CLI de Vercel ya tiene sesion

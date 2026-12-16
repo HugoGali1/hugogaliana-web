@@ -16,6 +16,7 @@ import { DIST, listFiles, pagesOutsideTopnote, read, tags } from './lib/dist.mjs
    todas las paginas salvo topnote/. */
 const MIGRADAS = [
   '404.html',
+  'privacidad.html',
   'proyectos/brasa-y-ascuas.html',
   'proyectos/piezaxpieza.html',
   'proyectos/aperture.html',
