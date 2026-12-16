@@ -1,0 +1,35 @@
+---
+/* Portada, «Cómo trabajo» (RF-27 a RF-29). Textos literales de
+   specs/004-rediseno-y-astro/textos.md. El id lo usa el menú (#como-trabajo).
+   El carril es una lista ordenada con scroll-snap; recibe el foco y se
+   recorre con las flechas gracias a tabindex="0" y su nombre accesible. */
+const steps = [
+  { title: 'Primero, se escribe qué hay que hacer.', text: 'Antes de programar, dejo por escrito qué debe hacer cada cosa y cómo se comprobará que funciona (en el sector, una «spec»). Hasta que está aprobado, no se construye nada.' },
+  { title: 'Asistentes de IA, con papeles separados.', text: 'Trabajo con asistentes de inteligencia artificial: uno hace la tarea y otro distinto la revisa, como un segundo par de ojos.' },
+  { title: 'La última palabra, de una persona.', text: 'La IA ejecuta tareas concretas, nunca decide por su cuenta. Qué se construye, cómo se explica y cuándo se publica lo decido yo.' },
+  { title: 'Cada paso queda registrado.', text: 'Cada tarea se guarda por separado («commit») y se marca como hecha en el plan. Así el historial cuenta qué se hizo y por qué.' },
+  { title: 'Se ve antes de publicarse.', text: 'Cada cambio se publica primero en una copia de prueba (en Vercel) y se revisa ahí. Nada llega a la web real sin haberse visto antes.' },
+];
+const colors = ['accent', 'bg', 'paper', 'accent', 'bg'];
+---
+<section id="como-trabajo" class="method on-ink" aria-labelledby="h-metodo">
+  <div class="method-head">
+    <h2 id="h-metodo" class="rv">Así trabajo, y puedes comprobarlo.</h2>
+    <p class="rv">Esta web está hecha con este método y su código es público: cualquiera puede ver cada paso.</p>
+  </div>
+  <ol class="rail" role="list" tabindex="0" aria-label="Los cinco pasos del método. Desplázate con las flechas del teclado.">
+    {steps.map((s, i) => (
+      <li class={`step c-${colors[i]}`}>
+        <span class="num display" aria-hidden="true">{i + 1}</span>
+        <div>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="method-links">
+    <a href="https://github.com/HugoGali1/hugogaliana-web" target="_blank" rel="noopener">Ver el código de esta web ↗</a>
+    <a href="https://github.com/HugoGali1/hugogaliana-web/tree/main/specs" target="_blank" rel="noopener">Leer los planes (specs) ↗</a>
+  </p>
+</section>

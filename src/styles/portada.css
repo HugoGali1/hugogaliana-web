@@ -241,6 +241,68 @@
   .pj { position: sticky; top: var(--bar); }
 }
 
+/* ---------- Quién soy (RF-26) ---------- */
+.about { background: var(--paper); color: var(--ink); padding: var(--space-xl) var(--gutter); }
+.about h2 { font-size: clamp(46px, 12vw, 200px); line-height: .84; margin-bottom: var(--space-l); }
+.about-cols { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-m); }
+.about .lead { font-size: clamp(26px, 3vw, 46px); line-height: 1.12; font-weight: var(--weight-bold); letter-spacing: -.02em; text-wrap: balance; }
+.about-rest { columns: 2; column-gap: var(--space-m); }
+.about-rest p { break-inside: avoid; max-width: 60ch; }
+.about-rest p + p { margin-top: 1em; }
+
+/* ---------- Cómo trabajo (RF-27 a RF-29) ---------- */
+.method { background: var(--ink); color: var(--paper); padding: var(--space-xl) 0 var(--space-l); }
+.method-head {
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: var(--space-m);
+  align-items: end;
+  margin-bottom: var(--space-l);
+}
+.method h2 { font-size: clamp(34px, 6vw, 110px); line-height: .88; color: var(--accent); }
+.method-head p { font-weight: var(--weight-bold); max-width: 40ch; }
+
+/* Carril: el desbordo queda dentro de la lista; la página no se ensancha */
+.rail {
+  display: flex;
+  gap: var(--gutter);
+  list-style: none;
+  padding: 0 var(--gutter) 24px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-color: var(--accent) var(--ink);
+}
+.rail:focus-visible { outline-offset: -4px; }
+.step {
+  flex: 0 0 min(84vw, 440px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-m);
+  min-height: 420px;
+  padding: 28px;
+  color: var(--ink);
+}
+.step.c-accent { background: var(--accent); }
+.step.c-bg { background: var(--bg); }
+.step.c-paper { background: var(--paper); }
+.step .num { font-size: clamp(90px, 11vw, 170px); line-height: .8; }
+.step h3 { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.05; font-weight: var(--weight-bold); letter-spacing: -.02em; margin-bottom: 12px; text-wrap: balance; }
+.step p { font-size: 17px; line-height: 1.45; }
+
+.method-links { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: var(--space-s) var(--gutter) 0; }
+.method-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: var(--weight-bold);
+  text-underline-offset: .2em;
+}
+
 /* ---------- Aparición de bloques (RF-54 a RF-56) ---------- */
 .rv.pre { opacity: 0; transform: translateY(40px); }
 .rv.pre.in {
@@ -250,7 +312,7 @@
 }
 
 @media (max-width: 1000px) {
-  .hero-grid, .layer, .closing, .proj-head { grid-template-columns: 1fr; }
+  .hero-grid, .layer, .closing, .proj-head, .method-head { grid-template-columns: 1fr; }
   .portrait { justify-self: start; max-width: 300px; }
 }
 @media (max-width: 720px) {
@@ -260,6 +322,12 @@
   .hero h1 { --fs-hero: min(14vw, 56px); }
   .layer h2 { font-size: min(21vw, 110px); }
   .closing h2 { font-size: 13vw; }
+  .about-cols { grid-template-columns: 1fr; }
+  .about-rest { columns: 1; }
+  .method h2 { font-size: 13vw; }
+}
+@media (min-width: 721px) and (max-width: 1000px) {
+  .about-cols { grid-template-columns: 1fr; }
 }
 
 /* Movimiento reducido (RF-55): todo en su estado final, cinta quieta y completa */

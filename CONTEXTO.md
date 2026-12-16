@@ -31,10 +31,14 @@ coleccion; campo opcional `cardLabel` para el rotulo «Ver el codigo en GitHub
 ↗» de la tarjeta de Brasa sin cambiar su pagina) hecha y validada el 16/12.
 Decision de Hugo (16/12): los paneles solo se fijan con ventana de 600 px de
 alto o mas, ademas de RF-24 (> 720 px de ancho); mas bajos se apilan. Los
-enlaces a `#contacto` siguen sin destino hasta la T10. En la T13, el `og:image:alt` de privacidad (hoy escrito a mano, el de la
+enlaces a `#contacto` siguen sin destino hasta la T10. T9
+(`src/components/QuienSoy.astro` con `id="sobre-mi"` y
+`src/components/ComoTrabajo.astro` con `id="como-trabajo"` y el carril de
+pasos con scroll-snap y foco) hecha y validada el 16/12; no se probo el
+carril con raton ni dedo, solo con teclado. En la T13, el `og:image:alt` de privacidad (hoy escrito a mano, el de la
 portada de `textos.md`) debe salir de una fuente comun con la portada.
 Errata en `textos.md:235`: cita RF-61 por RF-66 (sin tocar; `specs/` solo
-con peticion). Siguiente: T9 (portada, «Quien soy» y metodo). No se vuelve
+con peticion). Siguiente: T10 (contacto y formulario, delicada: Inspector con Opus y envio real). No se vuelve
 a fusionar en `main` hasta el cierre de la spec (D5). Excepciones vigentes en
 las pruebas: `NO_STATIC_H1`
 (`/topnote`, fija), `MIGRADAS` (404, proyectos, privacidad y portada; crece en cada tarea) y

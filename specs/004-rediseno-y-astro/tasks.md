@@ -112,7 +112,7 @@ mostrar la portada a medias.
       una entrada de prueba a la colección la hace aparecer en portada, pie,
       cadena y mapa sin tocar código (RF-42) y se deshace; `npm test` en
       verde.
-- [ ] T9 · Portada, «Quién soy» y método: RF-26 a RF-29.
+- [x] T9 · Portada, «Quién soy» y método: RF-26 a RF-29.
       Verificación: textos y enlaces cotejados con `textos.md`; el carril se
       recorre con el ratón, con el dedo y con las flechas tras enfocarlo, y
       ajusta a cada paso; 390 px; `npm test` en verde.
