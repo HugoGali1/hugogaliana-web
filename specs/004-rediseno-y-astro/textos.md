@@ -161,6 +161,10 @@ Cierre (cambiado para no repetir «de principio a fin» del hero):
   mandes desde ahí». Ejemplo: «El envío se ha quedado a medias. Te abro tu
   correo con el mensaje ya escrito para que lo mandes desde ahí.» Se aplica
   igual a los demás avisos del bloque (líneas 1451, 1492, 1494, 1499 y 1500).
+  Excepción (decisión de Hugo, 16/12/2026): el aviso de la línea 1492
+  (demasiados mensajes) queda «Se han enviado demasiados mensajes seguidos
+  desde aquí. Te abro tu correo para que lo mandes desde ahí, sin esperar.»,
+  para no repetir «para que».
 
 ### Pie
 

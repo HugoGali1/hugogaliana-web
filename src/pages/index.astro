@@ -1,13 +1,13 @@
 ---
 /* Portada, primera mitad (RF-14 a RF-21, RF-63, RF-65). Los textos son los de
    specs/004-rediseno-y-astro/textos.md, literales. Las demás secciones
-   (quién soy y método: componentes QuienSoy y ComoTrabajo; contacto, en la
-   T10; proyectos es el componente Proyectos; los
+   (quién soy y método: componentes QuienSoy y ComoTrabajo; contacto: componente Contacto; proyectos es el componente Proyectos; los
    botones «Escríbeme» ya apuntan a #contacto. */
 import Base from '../layouts/Base.astro';
 import Proyectos from '../components/Proyectos.astro';
 import QuienSoy from '../components/QuienSoy.astro';
 import ComoTrabajo from '../components/ComoTrabajo.astro';
+import Contacto from '../components/Contacto.astro';
 import '../styles/portada.css';
 
 const title = 'Hugo Galiana · Desarrollador full-stack en Valencia';
@@ -132,6 +132,7 @@ const ld = JSON.stringify({
   <Proyectos />
   <QuienSoy />
   <ComoTrabajo />
+  <Contacto />
 
   <script>
     /* RF-54 a RF-56: la clase .pre (oculto) solo la pone este script, a los

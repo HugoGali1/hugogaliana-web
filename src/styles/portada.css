@@ -303,6 +303,57 @@
   text-underline-offset: .2em;
 }
 
+/* ---------- Contacto (RF-30, RF-32 a RF-39) ---------- */
+.contact { background: var(--accent); color: var(--ink); padding: var(--space-xl) var(--gutter) var(--space-l); }
+.contact-wrap { max-width: 1100px; }
+.contact h2 { font-size: clamp(46px, 12vw, 200px); line-height: .84; }
+.contact .lede {
+  font-size: var(--fs-lead);
+  line-height: 1.15;
+  font-weight: var(--weight-bold);
+  max-width: 30ch;
+  margin: var(--space-s) 0 var(--space-m);
+  letter-spacing: -.015em;
+}
+.cform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 var(--space-m); }
+.fld { margin-bottom: 24px; }
+.fld label { display: block; font-weight: var(--weight-bold); font-size: var(--fs-small); margin-bottom: 2px; }
+.fld .opt { font-weight: var(--weight-regular); }
+.cform input[type=text], .cform input[type=email], .cform input[type=tel], .cform textarea {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 0;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 4px solid var(--ink);
+  border-radius: 0;
+  font: var(--weight-bold) clamp(20px, 2.4vw, 30px) / 1.2 var(--font-body);
+}
+.cform textarea { resize: vertical; min-height: 120px; }
+.cform ::placeholder { color: var(--ink); font-weight: var(--weight-regular); opacity: 1; }
+.cform input:focus-visible, .cform textarea:focus-visible { outline: 0; background: var(--paper); box-shadow: 0 0 0 4px var(--ink); }
+.cform [aria-invalid="true"] { background: color-mix(in srgb, var(--paper) 60%, transparent); border-bottom-style: dashed; }
+/* El relleno vertical agranda el área pulsable del enlace a 44 px sin mover la línea. */
+.consent a { padding-block: 10px; position: relative; z-index: 1; }
+.consent { display: flex; gap: 6px; align-items: flex-start; max-width: 62ch; margin: 4px 0 20px; }
+.consent input { flex: none; width: 28px; height: 28px; margin: 8px; accent-color: var(--ink); cursor: pointer; }
+.consent input:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.consent input[aria-invalid="true"] { outline: 3px dashed var(--ink); outline-offset: 3px; }
+.consent label { padding-block: 10px; cursor: pointer; }
+.consent a { text-underline-offset: .2em; }
+.cform .btn:focus-visible { outline-offset: 4px; }
+.cform .btn:disabled { cursor: progress; opacity: .8; transform: none; box-shadow: none; }
+.cnote { margin-top: 16px; font-weight: var(--weight-bold); }
+.cnote:empty { display: none; }
+.cnote.bad { display: block; max-width: 62ch; padding: 10px 14px; background: var(--paper); border-left: 6px solid var(--ink); }
+.cform.sent .cform-grid, .cform.sent .fld, .cform.sent .consent, .cform.sent .btn, .cform.sent .cnote { display: none; }
+.form-ok { display: flex; align-items: center; gap: 16px; padding: 22px 24px; background: var(--paper); font-size: clamp(20px, 2.2vw, 28px); line-height: 1.2; }
+.form-ok[hidden] { display: none; }
+.form-ok svg { width: 44px; height: 44px; flex: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* ---------- Aparición de bloques (RF-54 a RF-56) ---------- */
 .rv.pre { opacity: 0; transform: translateY(40px); }
 .rv.pre.in {
@@ -325,6 +376,8 @@
   .about-cols { grid-template-columns: 1fr; }
   .about-rest { columns: 1; }
   .method h2 { font-size: 13vw; }
+  .contact h2 { font-size: 19vw; }
+  .cform-grid { grid-template-columns: 1fr; }
 }
 @media (min-width: 721px) and (max-width: 1000px) {
   .about-cols { grid-template-columns: 1fr; }

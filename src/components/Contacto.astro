@@ -1,0 +1,189 @@
+---
+/* Portada, contacto (RF-30, RF-32 a RF-39). Formulario delicado: el envío es el
+   de siempre (Web3Forms, misma clave pública, mismos campos y orden de
+   comprobaciones); solo cambian los textos de specs/004-rediseno-y-astro/
+   textos.md. Sin JS el formulario hace un POST normal a Web3Forms (RF-39).
+   «Recibido» solo se muestra con 200 y success:true (RF-36): nadie más toca
+   .sent ni .form-ok. */
+---
+<section id="contacto" class="contact on-accent" aria-labelledby="h-contacto">
+  <div class="contact-wrap">
+    <h2 id="h-contacto" class="rv">Hablemos.</h2>
+    <p class="lede rv">¿Tienes una idea, un problema o una oferta de trabajo? Cuéntamelo con tus palabras, sin tecnicismos. Te contesto yo, en persona.</p>
+    <form class="cform rv" id="cform" method="POST" action="https://api.web3forms.com/submit" novalidate>
+      <input type="hidden" name="access_key" id="w3f-key" value="19029ac9-2e87-4a0d-82e3-4cb66b1ac2ea">
+      <div class="cform-grid">
+        <div class="fld">
+          <label for="f-name">Tu nombre</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="María López">
+        </div>
+        <div class="fld">
+          <label for="f-mail">Tu correo</label>
+          <input id="f-mail" name="email" type="email" autocomplete="email" required maxlength="160" inputmode="email" placeholder="maria@ejemplo.com">
+        </div>
+        <div class="fld">
+          <label for="f-tel">Tu teléfono <span class="opt">(opcional)</span></label>
+          <input id="f-tel" name="phone" type="tel" autocomplete="tel" maxlength="24" inputmode="tel" placeholder="600 12 34 56">
+        </div>
+      </div>
+      <div class="fld">
+        <label for="f-msg">Tu mensaje</label>
+        <textarea id="f-msg" name="message" rows="4" required maxlength="4000" placeholder="Hola, Hugo. Te escribo porque..."></textarea>
+      </div>
+      <!-- antispam: invisible para personas, irresistible para bots -->
+      <input type="checkbox" name="botcheck" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="subject" value="Nuevo mensaje desde hugogaliana.com">
+      <input type="hidden" name="from_name" value="Formulario de hugogaliana.com">
+      <div class="consent">
+        <input id="f-legal" name="privacidad" type="checkbox" required>
+        <label for="f-legal">He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>. Tus datos se usan solo para responderte a este mensaje y, si decides seguir adelante, para preparar y comentar contigo un presupuesto.</label>
+      </div>
+      <button class="btn" id="send-btn" type="submit">Enviar mensaje</button>
+      <p class="cnote" aria-live="polite" role="status"></p>
+      <div class="form-ok" role="status" hidden>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 24l6 6 12-12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><strong>Recibido.</strong> Tu mensaje ya está en mi correo. Te escribo en menos de 24 h.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  /* Lógica portada tal cual de la portada anterior: mismos tiempos (20 s sin
+     respuesta, 25 s sin resolverse), mismos códigos, mismo orden de
+     comprobaciones y mismo mailto. Cambian solo dos cosas de texto: «envío»
+     con tilde y la frase final «para que lo mandes desde ahí». */
+  const EMAIL = 'hgalianareal@gmail.com';
+  const W3F_ENDPOINT = 'https://api.web3forms.com/submit';
+  const keyInput = document.getElementById('w3f-key') as HTMLInputElement | null;
+  const W3F_KEY = keyInput ? keyInput.value.trim() : '';
+  /* las access keys de Web3Forms son UUID: así cazamos el placeholder sin enviar nada */
+  const KEY_OK = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(W3F_KEY);
+
+  const sendBtn = document.getElementById('send-btn') as HTMLButtonElement;
+  const cform = document.getElementById('cform') as HTMLFormElement;
+  const cnote = cform.querySelector('.cnote') as HTMLElement | null;
+  const fName = document.getElementById('f-name') as HTMLInputElement;
+  const fMail = document.getElementById('f-mail') as HTMLInputElement;
+  const fMsg = document.getElementById('f-msg') as HTMLTextAreaElement;
+  const fTel = document.getElementById('f-tel') as HTMLInputElement | null;
+  const fLegal = document.getElementById('f-legal') as HTMLInputElement | null;
+  const botcheck = cform.querySelector('[name="botcheck"]') as HTMLInputElement | null;
+  const NOTE_DEFAULT = 'Llega directo a mi correo. Te respondo en menos de 24 h.';
+
+  function noteMsg(t: string, bad: boolean) {
+    /* defensivo: si algún día se borra la línea de estado del HTML, el envío
+       debe seguir funcionando en vez de romperse a mitad. */
+    if (!cnote) return;
+    cnote.textContent = t;
+    cnote.classList.toggle('bad', !!bad);
+  }
+  function isMail(v: string) {
+    return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);
+  }
+  function fieldError(el: HTMLElement, t: string) {
+    noteMsg(t, true);
+    el.setAttribute('aria-invalid', 'true');
+    try { el.focus(); } catch (e) {}
+  }
+  [fName, fMail, fMsg].forEach((el) => {
+    el.addEventListener('input', () => {
+      el.removeAttribute('aria-invalid');
+      if (cnote && cnote.classList.contains('bad')) noteMsg(NOTE_DEFAULT, false);
+    });
+  });
+  if (fLegal) {
+    fLegal.addEventListener('change', () => {
+      fLegal.removeAttribute('aria-invalid');
+      if (cnote && cnote.classList.contains('bad')) noteMsg(NOTE_DEFAULT, false);
+    });
+  }
+  function mailtoFallback(n: string, m: string, t: string) {
+    const body = encodeURIComponent('Hola Hugo, soy ' + n + ' (' + m + ').\n\n' + t);
+    location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Nuevo mensaje desde hugogaliana.com') + '&body=' + body;
+  }
+  function resetBtn() {
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'Enviar mensaje';
+  }
+  /* única puerta al estado de éxito: nadie más toca .sent ni .form-ok */
+  function markDelivered() {
+    cform.classList.add('sent');
+    (cform.querySelector('.form-ok') as HTMLElement).hidden = false;
+  }
+  function failGracefully(reason: string, n: string, m: string, t: string) {
+    resetBtn();
+    noteMsg(reason, true);
+    if (window.console && console.warn) console.warn('[contacto] no entregado:', reason);
+    setTimeout(() => mailtoFallback(n, m, t), 900);
+  }
+
+  cform.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    if (sendBtn.disabled) return;
+    const n = fName.value.trim(), m = fMail.value.trim(), t = fMsg.value.trim();
+    const tel = fTel ? fTel.value.trim() : '';
+    if (botcheck && botcheck.checked) return; /* bot: se traga el envío en silencio */
+    if (!n) return fieldError(fName, 'Dime tu nombre y le doy salida.');
+    if (!isMail(m)) return fieldError(fMail, 'Revisa el correo: sin él no puedo responderte.');
+    if (t.length < 10) return fieldError(fMsg, 'Cuéntame un poco más de tu proyecto, aunque sea en dos líneas.');
+    /* el consentimiento es la base legal del envío: sin casilla, no sale nada */
+    if (fLegal && !fLegal.checked) return fieldError(fLegal, 'Marca la casilla de la política de privacidad para poder enviarlo.');
+
+    if (!KEY_OK) {
+      if (window.console && console.error) console.error('[contacto] Falta la access key de Web3Forms en <input id="w3f-key">. Es gratis: https://web3forms.com');
+      return failGracefully('El envío automático no está configurado todavía. Te abro tu correo con el mensaje ya escrito para que lo mandes desde ahí.', n, m, t);
+    }
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'Enviando...';
+    noteMsg('Enviando tu mensaje...', false);
+    const ctrl = new AbortController();
+    let timedOut = false;
+    const to = setTimeout(() => { timedOut = true; ctrl.abort(); }, 20000);
+    /* Red de seguridad: si por lo que sea el envío no resuelve, el botón no se
+       queda colgado en «Enviando...» dejando al visitante sin saber qué hacer. */
+    const stallGuard = setTimeout(() => {
+      if (sendBtn.disabled && !cform.classList.contains('sent')) {
+        failGracefully('El envío se ha quedado a medias. Te abro tu correo con el mensaje ya escrito para que lo mandes desde ahí.', n, m, t);
+      }
+    }, 25000);
+
+    fetch(W3F_ENDPOINT, {
+      method: 'POST',
+      signal: ctrl.signal,
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: W3F_KEY,
+        name: n,
+        email: m,
+        message: t,
+        phone: tel || 'No indicado',
+        replyto: m,
+        /* prueba del consentimiento: llega en el propio correo, que es donde
+           vive el registro. Sin base de datos que mantener. */
+        privacidad: 'Política de privacidad aceptada el ' + new Date().toISOString(),
+        from_name: 'Formulario de hugogaliana.com',
+        subject: 'Nuevo proyecto desde hugogaliana.com — ' + n,
+      }),
+    })
+      .then((r) => r.json().catch(() => null).then((d) => ({ status: r.status, data: d })))
+      .then((res) => {
+        clearTimeout(to);
+        clearTimeout(stallGuard);
+        const d = res.data || {};
+        /* el único camino al «Recibido»: la API confirma que el correo ha salido */
+        if (res.status === 200 && d.success === true) return markDelivered();
+        if (res.status === 429) return failGracefully('Se han enviado demasiados mensajes seguidos desde aquí. Te abro tu correo para que lo mandes desde ahí, sin esperar.', n, m, t);
+        const why = (d.body && d.body.message) || d.message || ('respuesta ' + res.status);
+        failGracefully('No he podido confirmar la entrega (' + why + '). Te abro tu correo con el mensaje ya escrito para que lo mandes desde ahí.', n, m, t);
+      })
+      .catch(() => {
+        clearTimeout(to);
+        clearTimeout(stallGuard);
+        failGracefully(timedOut
+          ? 'El servidor de correo tarda demasiado en contestar. Te abro tu correo con el mensaje ya escrito para que lo mandes desde ahí.'
+          : 'No hay conexión con el servidor de correo. Te abro tu correo con el mensaje ya escrito para que lo mandes desde ahí.', n, m, t);
+      });
+  });
+</script>

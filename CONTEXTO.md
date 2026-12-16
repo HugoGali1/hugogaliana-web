@@ -35,10 +35,16 @@ enlaces a `#contacto` siguen sin destino hasta la T10. T9
 (`src/components/QuienSoy.astro` con `id="sobre-mi"` y
 `src/components/ComoTrabajo.astro` con `id="como-trabajo"` y el carril de
 pasos con scroll-snap y foco) hecha y validada el 16/12; no se probo el
-carril con raton ni dedo, solo con teclado. En la T13, el `og:image:alt` de privacidad (hoy escrito a mano, el de la
+carril con raton ni dedo, solo con teclado. T10 (`src/components/Contacto.astro`, logica de
+envio portada sin cambios salvo los textos de RF-37; `tests/formulario.test.mjs`)
+hecha y validada por el Inspector con Opus el 16/12 (simulando todos los casos
+sin red). Decision de Hugo (16/12): el aviso del 429 queda «...Te abro tu
+correo para que lo mandes desde ahi, sin esperar.» (anotado en `textos.md`).
+**Falta el envio real desde el preview** (lo hace Hugo): hasta confirmarlo, la
+casilla de la T10 sigue sin marcar. En la T13, el `og:image:alt` de privacidad (hoy escrito a mano, el de la
 portada de `textos.md`) debe salir de una fuente comun con la portada.
 Errata en `textos.md:235`: cita RF-61 por RF-66 (sin tocar; `specs/` solo
-con peticion). Siguiente: T10 (contacto y formulario, delicada: Inspector con Opus y envio real). No se vuelve
+con peticion). Siguiente: confirmar el envio real de la T10 y despues T11 (limpieza y cache). No se vuelve
 a fusionar en `main` hasta el cierre de la spec (D5). Excepciones vigentes en
 las pruebas: `NO_STATIC_H1`
 (`/topnote`, fija), `MIGRADAS` (404, proyectos, privacidad y portada; crece en cada tarea) y
