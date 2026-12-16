@@ -29,6 +29,11 @@ function h1Count(html) {
 /* La raiz de un dominio siempre acaba en barra: portada = SITE + '/'. */
 const canonicalOf = (route) => (route === '/' ? `${SITE}/` : `${SITE}${route}`);
 
+test('la coleccion tiene al menos 4 proyectos (la lista de paginas no queda vacia por error)', () => {
+  const projects = INDEXABLE.filter((p) => p.route.startsWith('/proyectos/'));
+  assert.ok(projects.length >= 4, `solo ${projects.length} proyectos en src/content/proyectos/`);
+});
+
 for (const { route, file } of INDEXABLE) {
   test(`SEO de ${route}`, () => {
     const html = read(file);

@@ -1,0 +1,125 @@
+---
+/* Página de proyecto (RF-46 a RF-51, RF-63, RF-65). Todo sale de la entrada de
+   la colección `proyectos`; añadir una entrada crea su página (RF-42). */
+import Base from '../../layouts/Base.astro';
+import Blocks from '../../components/Blocks.astro';
+import { getProjects, nextOf, palette, SITE, type Project } from '../../lib/projects';
+import { rich } from '../../lib/rich';
+import '../../styles/proyecto.css';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project, next: nextOf(projects, project) },
+  }));
+}
+
+interface Props {
+  project: Project;
+  next: Project;
+}
+const { project, next } = Astro.props;
+const d = project.data;
+const k = palette(project, next);
+
+/* Datos estructurados (RF-65): el bloque que tenía la página, generado desde
+   la entrada. */
+const sd = d.structuredData;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': sd.type,
+  name: d.name,
+  url: sd.url,
+  applicationCategory: sd.applicationCategory,
+  operatingSystem: sd.operatingSystem,
+  description: sd.description,
+  image: d.seo.ogImage,
+  inLanguage: sd.inLanguage,
+  [sd.personProperty]: { '@type': 'Person', '@id': `${SITE}/#hugo`, name: 'Hugo Galiana Real' },
+  codeRepository: sd.codeRepository,
+};
+const ld = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+const ext = (href: string) => (/^https?:/.test(href) || href.startsWith('/topnote') ? { target: '_blank', rel: 'noopener' } : {});
+const links = [d.links.live, d.links.code].filter((l) => l !== undefined);
+---
+<Base
+  title={d.seo.title}
+  description={d.seo.description}
+  path={`/proyectos/${project.id}`}
+  ogType="article"
+  ogImage={d.seo.ogImage}
+  ogImageAlt={d.seo.ogImageAlt}
+  ogTitle={d.seo.ogTitle}
+  ogDescription={d.seo.ogDescription}
+>
+  <script slot="head" type="application/ld+json" set:html={ld} is:inline />
+
+  <header class={`ph k-${k.head}`}>
+    <nav class="crumbs" aria-label="Estás en">
+      <ol>
+        <li><a href="/#proyectos">Proyectos</a></li>
+        <li aria-current="page">{d.name}</li>
+      </ol>
+    </nav>
+    <p class="tag">{d.tag}</p>
+    <h1>{d.name}</h1>
+    <div class="ph-row">
+      <p class="lead" set:html={rich(d.lead)} />
+      <p class="actions">
+        {links.map((l, i) => (
+          <a class={i === 0 ? 'btn' : 'btn line'} href={l.href} {...ext(l.href)}>{l.label}</a>
+        ))}
+      </p>
+    </div>
+  </header>
+
+  <section class={`shots k-${k.shots}`} aria-label={`Capturas de ${d.name}`}>
+    <figure class="shot">
+      <div class="frame">
+        <p class="frame-bar" aria-hidden="true">{d.domain}</p>
+        <img src={d.shots.main.src} width={d.shots.main.width} height={d.shots.main.height} alt={d.shots.main.alt} loading="lazy" decoding="async">
+      </div>
+      {d.shots.mobile && (
+        <img class="phone" src={d.shots.mobile.src} width={d.shots.mobile.width} height={d.shots.mobile.height} alt={d.shots.mobile.alt} loading="lazy" decoding="async">
+      )}
+    </figure>
+  </section>
+
+  <div class={`facts k-${k.facts}`}>
+    <dl>
+      {d.facts.map((f) => <div><dt>{f.term}</dt><dd>{f.value}</dd></div>)}
+    </dl>
+  </div>
+
+  {d.sections.map((s, i) => (
+    <section class={`sec k-${k.sections[i]}`} aria-labelledby={`s${i + 1}`}>
+      <p class="sec-n display" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+      <div class="sec-body">
+        <h2 id={`s${i + 1}`}>{s.title}</h2>
+        <div class="sec-content">
+          <Blocks blocks={s.blocks} />
+          {i === d.sections.length - 1 && d.note && <p class="note" set:html={rich(d.note)} />}
+          {i === d.sections.length - 1 && d.noteAction && (
+            <p class="actions"><a class="btn" href={d.noteAction.href} {...ext(d.noteAction.href)}>{d.noteAction.label}</a></p>
+          )}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <aside class={`cta k-${k.cta}`} aria-labelledby="cta-h">
+    <div>
+      <h2 id="cta-h">{d.cta.title}</h2>
+      <p>{d.cta.text}</p>
+    </div>
+    <p class="actions"><a class="btn" href={d.cta.href} {...ext(d.cta.href)}>{d.cta.label}</a></p>
+  </aside>
+
+  <section class={`next k-${k.next}`} aria-labelledby="next-h">
+    <p class="kicker">Siguiente proyecto</p>
+    <p class="tag">{next.data.tag}</p>
+    <h2 id="next-h"><a href={`/proyectos/${next.id}`}>{next.data.name}</a></h2>
+    <p class="more" aria-hidden="true">Ver el proyecto →</p>
+  </section>
+</Base>

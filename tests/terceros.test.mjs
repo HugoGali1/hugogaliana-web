@@ -14,7 +14,13 @@ import { DIST, listFiles, pagesOutsideTopnote, read, tags } from './lib/dist.mjs
    en dist/, p. ej. '404.html'). Crece en cada tarea de la spec 004 que migra
    una pagina y desaparece en la T11, cuando las reglas pasan a valer para
    todas las paginas salvo topnote/. */
-const MIGRADAS = ['404.html'];
+const MIGRADAS = [
+  '404.html',
+  'proyectos/brasa-y-ascuas.html',
+  'proyectos/piezaxpieza.html',
+  'proyectos/aperture.html',
+  'proyectos/top-note.html',
+];
 
 const PALETTE = ['#e9e6df', '#cb6f4e', '#171a22', '#f6f4ef'];
 const pending = 'pendiente: ninguna pagina migrada todavia (lista MIGRADAS)';
@@ -31,13 +37,29 @@ test('todas las paginas cargan los dos scripts de /_vercel/ (RF-69)', () => {
   assert.deepEqual(bad, [], `paginas sin analitica: ${bad}`);
 });
 
+/* Externo = cualquier URL absoluta o relativa al protocolo que no sea el propio
+   dominio (https://hugogaliana.com). Los subdominios (buffet.hugogaliana.com)
+   siguen siendo externos. */
+const isExternal = (url) =>
+  /^(https?:)?\/\//i.test(url) && !/^https:\/\/hugogaliana\.com(?:[/?#]|$)/i.test(url);
+
+test('la regla de dominios externos acepta el propio dominio y rechaza el resto', () => {
+  assert.equal(isExternal('https://hugogaliana.com/proyectos/aperture'), false);
+  assert.equal(isExternal('https://hugogaliana.com'), false);
+  assert.equal(isExternal('/assets/og.jpg'), false);
+  assert.equal(isExternal('https://fonts.googleapis.com/css2?family=Sora'), true);
+  assert.equal(isExternal('https://buffet.hugogaliana.com/app.js'), true);
+  assert.equal(isExternal('//cdn.example.com/x.js'), true);
+  assert.equal(isExternal('https://hugogaliana.com.evil.example/x'), true);
+});
+
 test('las paginas migradas no referencian dominios externos (RF-4, RF-70)', { skip: skipIfNone }, () => {
   const external = [];
   for (const page of MIGRADAS) {
     const html = read(page);
     for (const [name, attr] of [['script', 'src'], ['link', 'href'], ['img', 'src']]) {
       for (const t of tags(html, name)) {
-        if (/^(https?:)?\/\//i.test(t[attr] ?? '')) external.push(`${page}: <${name} ${attr}="${t[attr]}">`);
+        if (isExternal(t[attr] ?? '')) external.push(`${page}: <${name} ${attr}="${t[attr]}">`);
       }
     }
   }

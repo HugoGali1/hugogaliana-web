@@ -13,13 +13,27 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const DIST = join(ROOT, 'dist');
 export const SITE = 'https://hugogaliana.com';
 
-/* Paginas indexables (RF-57, RF-67): ruta publica -> archivo en dist/. */
+/* Slugs de los proyectos: los de src/content/proyectos/*.yaml (campo `slug` si
+   existe, si no el nombre del archivo), en el orden del campo `order` (RF-42:
+   una entrada nueva crea su pagina sin editar ninguna lista). */
+export function projectSlugs() {
+  const dir = join(ROOT, 'src', 'content', 'proyectos');
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.yaml'))
+    .map((f) => {
+      const text = readFileSync(join(dir, f), 'utf8');
+      const field = (k) => text.match(new RegExp(`^${k}:\\s*"?([^"\\n]+?)"?\\s*$`, 'm'))?.[1];
+      return { slug: field('slug') ?? f.replace(/\.yaml$/, ''), order: Number(field('order') ?? 0) };
+    })
+    .sort((a, b) => a.order - b.order)
+    .map((e) => e.slug);
+}
+
+/* Paginas indexables (RF-57, RF-67): ruta publica -> archivo en dist/. Fijas:
+   portada, /topnote y /privacidad; los proyectos salen de la coleccion. */
 export const INDEXABLE = [
   { route: '/', file: 'index.html' },
-  { route: '/proyectos/brasa-y-ascuas', file: 'proyectos/brasa-y-ascuas.html' },
-  { route: '/proyectos/piezaxpieza', file: 'proyectos/piezaxpieza.html' },
-  { route: '/proyectos/aperture', file: 'proyectos/aperture.html' },
-  { route: '/proyectos/top-note', file: 'proyectos/top-note.html' },
+  ...projectSlugs().map((slug) => ({ route: `/proyectos/${slug}`, file: `proyectos/${slug}.html` })),
   { route: '/topnote', file: 'topnote/index.html' },
   { route: '/privacidad', file: 'privacidad.html' },
 ];

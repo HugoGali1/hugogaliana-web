@@ -1,12 +1,12 @@
 ---
-/* Pie (RF-10). De momento los proyectos van a mano, en el orden de la
-   portada; la T5 los leerá de la colección. */
-const projects = [
-  { slug: 'brasa-y-ascuas', name: 'Brasa y Ascuas' },
-  { slug: 'piezaxpieza', name: 'PiezaxPieza' },
-  { slug: 'aperture', name: 'Aperture' },
-  { slug: 'top-note', name: 'Top Note' },
-];
+/* Pie (RF-10). Los enlaces a los proyectos salen de la colección (RF-42), en
+   su orden. */
+import { getProjects } from '../lib/projects';
+
+const projects = (await getProjects()).map((p) => ({
+  slug: p.id,
+  name: p.data.shortName ?? p.data.name,
+}));
 ---
 <footer class="site-footer on-ink">
   <p class="big display" aria-hidden="true">Hugo Galiana</p>

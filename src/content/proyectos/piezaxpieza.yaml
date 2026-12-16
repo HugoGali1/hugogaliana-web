@@ -1,0 +1,150 @@
+# Proyecto: PiezaxPieza. Textos de specs/004-rediseno-y-astro/textos.md y, donde no
+# los trae, de la página que había en public/proyectos/ (RF-12, RF-13).
+# En los párrafos: **negrita**, [texto](enlace) y `código`.
+name: "PiezaxPieza"
+order: 2
+tag: "Proyecto personal"
+domain: "piezaxpieza.hugogaliana.com"
+color: "ink"
+summary: "Una web que ayuda a elegir componentes de PC. Cada pieza tiene su ficha, con las fuentes de sus datos, y un comparador las enfrenta cara a cara. Está pensada para ganar comisiones como afiliado de Amazon.es. Toda la web se genera desde un único catálogo, así que añadir un producto no obliga a rehacer páginas a mano."
+chips:
+  - "Comparador cara a cara"
+  - "Datos con fuente"
+  - "Web que se genera sola desde los datos"
+  - "Comprobaciones automáticas"
+lead: "Una web que ayuda a elegir componentes de PC. Cada uno tiene su ficha, con sus características y de dónde salen los datos; unas notas que sí se pueden comparar entre modelos; y un comparador que los enfrenta cara a cara. Está pensada para ganar comisiones como afiliado de Amazon.es."
+facts:
+  - term: "Qué es"
+    value: "Comparativas y guías de compra de hardware"
+  - term: "Mi papel"
+    value: "Producto, specs y revisión, con agentes de IA"
+  - term: "Tecnología"
+    value: "Python · JavaScript · Playwright"
+  - term: "Estado"
+    value: "Demo pública, sin enlaces de afiliado"
+shots:
+  main:
+    src: "/assets/shot-piezaxpieza.jpg"
+    width: 1400
+    height: 689
+    alt: "El comparador de PiezaxPieza con las notas de tres procesadores superpuestas en un gráfico"
+  mobile:
+    src: "/assets/shot-piezaxpieza-movil.jpg"
+    width: 393
+    height: 859
+    alt: "La ficha del AMD Ryzen 7 9800X3D vista desde el móvil"
+links:
+  live:
+    href: "https://piezaxpieza.hugogaliana.com"
+    label: "Probar la demo ↗"
+seo:
+  title: "PiezaxPieza · Comparativas de componentes de PC · Hugo Galiana"
+  description: "Una web para elegir componentes de PC: 63 componentes con las fuentes de cada dato y un comparador cara a cara. Un proyecto de Hugo Galiana."
+  ogTitle: "PiezaxPieza · Comparativas de componentes de PC"
+  ogDescription: "63 componentes con sus fuentes citadas, notas que se pueden comparar y un comparador cara a cara. Un proyecto de Hugo Galiana."
+  ogImage: "https://hugogaliana.com/assets/shot-piezaxpieza.jpg"
+  ogImageAlt: "El comparador de PiezaxPieza con las notas de tres procesadores superpuestas en un gráfico"
+structuredData:
+  type: "WebSite"
+  url: "https://piezaxpieza.hugogaliana.com"
+  description: "Web de comparativas y guías de compra de componentes de PC, con sus fuentes citadas, notas comparables y un comparador."
+  inLanguage: "es-ES"
+  personProperty: "creator"
+sections:
+  - title: "La idea"
+    blocks:
+      - type: "text"
+        paragraphs:
+          - "Para elegir un procesador o una gráfica hay que cruzar fichas de fabricante, pruebas de rendimiento y reseñas de compradores, cada cosa en un sitio distinto."
+      - type: "text"
+        paragraphs:
+          - "PiezaxPieza lo reúne en **una ficha por componente, con notas calculadas igual para toda una categoría**, así que se pueden comparar de verdad. Está pensada para el programa de afiliados de Amazon.es: en la versión con afiliación, cada botón de compra lleva a Amazon con la comisión incluida, sin coste añadido para quien compra."
+  - title: "En números"
+    blocks:
+      - type: "stats"
+        items:
+          - value: "63"
+            label: "componentes en 7 categorías, de procesadores a cajas"
+          - value: "76"
+            label: "páginas generadas desde un solo catálogo"
+          - value: "470"
+            label: "comprobaciones automáticas, parte de ellas en un navegador real"
+  - title: "Cómo funciona"
+    blocks:
+      - type: "text"
+        paragraphs:
+          - "La idea central: un producto es un registro, no una página. Todo el contenido vive en un único catálogo de datos y el generador escribe la web entera a partir de él. Añadir un componente nunca implica tocar HTML."
+      - type: "columns"
+        items:
+          - kicker: "1 · Catálogo"
+            title: "Datos con fuente"
+            items:
+              - "Especificaciones de las fichas oficiales de los fabricantes y, en las gráficas, de TechPowerUp."
+              - "Rendimiento de PassMark, 3DMark y Tom's Hardware."
+              - "Eficiencia de las fuentes de alimentación, de los informes de laboratorio de Cybenetics cuando los hay."
+              - "Lo que no se puede verificar se deja vacío, y la web muestra «—»."
+              - "Cada ficha cita las fuentes concretas de sus datos."
+          - kicker: "2 · Generador"
+            title: "Comprueba antes de publicar"
+            items:
+              - "Rehace todas las páginas, el menú, el comparador y los gráficos."
+              - "Si falta una foto o el catálogo está mal escrito, se para antes de tocar nada y dice qué hay que arreglar."
+              - "O genera la web entera, o la deja como estaba."
+          - kicker: "3 · Web"
+            title: "Lo que ve quien compra"
+            items:
+              - "Una ficha por componente, con sus puntos fuertes y débiles."
+              - "Listados por categoría que se pueden ordenar."
+              - "Un comparador de dos a cuatro componentes, con el mejor valor de cada fila resaltado y las notas superpuestas en un gráfico."
+              - "Guías de compra de procesadores y de tarjetas gráficas."
+  - title: "Por dentro (para quien quiera el detalle técnico)"
+    blocks:
+      - type: "stack"
+        items:
+          - term: "Datos"
+            value: "Un catálogo en JSON"
+            detail: "categorías, componentes y guías"
+          - term: "Generador"
+            value: "Python"
+            detail: "solo con la biblioteca estándar"
+          - term: "Web"
+            value: "HTML, CSS y JavaScript sin frameworks"
+            detail: "el contenido ya está en el HTML y el script solo añade interacción"
+          - term: "Pruebas"
+            value: "pytest + Playwright"
+            detail: "un Chromium sin ventana para el comparador, la ordenación y los menús"
+          - term: "Demo"
+            value: "Vercel"
+            detail: "estática, sin servidor"
+  - title: "Decisiones que tomé, y por qué"
+    blocks:
+      - type: "decisions"
+        items:
+          - title: "Notas sobre una escala fija"
+            paragraphs:
+              - "Cada nota se calcula con la misma fórmula para toda la categoría y sobre una escala fija, no sobre el mínimo y el máximo del catálogo. Así la nota de un componente no cambia porque se añada otro."
+          - title: "Ningún precio en la web"
+            paragraphs:
+              - "Los precios de Amazon cambian a diario. Actualizarlos de forma automática solo está permitido con la API oficial de afiliados, que exige diez ventas cualificadas en los últimos 30 días: imposible antes de publicar. Así que la web no enseña ninguna cifra de dinero, y cada ficha enlaza al panel de Amazon con todas las ofertas del momento."
+            tradeoff: "A cambio: el precio se mira en Amazon. La nota de calidad-precio se mantiene."
+          - title: "Nada se publica a medias"
+            paragraphs:
+              - "El generador valida el catálogo entero antes de escribir nada. Y un fallo a mitad no deja la web a medias: o se genera entera, o se queda como estaba."
+          - title: "Todo desde el propio dominio"
+            paragraphs:
+              - "Ni tipografías de Google ni scripts de terceros: la web usa las fuentes del sistema y solo descarga sus propios archivos."
+  - title: "Cómo lo construí"
+    blocks:
+      - type: "text"
+        paragraphs:
+          - "Con el mismo método que esta web, el que cuento en [Cómo trabajo](/#como-trabajo). Cada cambio empieza por una spec aprobada, un agente de IA implementa la tarea y otro distinto la valida, y cada tarea va en su propio commit. Qué se construye y cuándo se publica lo decido yo. En total, 20 specs."
+      - type: "text"
+        paragraphs:
+          - "Antes de publicar, 470 comprobaciones automáticas generan la web en una carpeta temporal y la revisan entera: los datos, el HTML y, en un navegador Chromium sin ventana, lo que hace el JavaScript (el comparador, la ordenación y el menú en escritorio y en móvil). Si falta el navegador, las pruebas no se saltan: fallan."
+note: "La demo va sin enlaces de afiliado: los botones de compra llevan a la ficha del producto en Amazon.es, sin comisión."
+cta:
+  title: "La demo, abierta."
+  text: "Las 76 páginas, el comparador y las guías de compra, tal como salen del generador."
+  label: "Abrir la demo ↗"
+  href: "https://piezaxpieza.hugogaliana.com"
+updated: "2026-09-29"

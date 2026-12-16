@@ -1,0 +1,64 @@
+---
+/* Bloques del cuerpo de una sección de proyecto (RF-48): textos, cifras,
+   columnas, lista técnica y decisiones. Los textos admiten **negrita**,
+   [enlaces](url) y `código` (src/lib/rich.ts). */
+import type { Project } from '../lib/projects';
+import { rich } from '../lib/rich';
+
+interface Props {
+  blocks: Project['data']['sections'][number]['blocks'];
+}
+const { blocks } = Astro.props;
+---
+{blocks.map((block) => {
+  switch (block.type) {
+    case 'text':
+      return block.paragraphs.map((p) => <p class="txt" set:html={rich(p)} />);
+    case 'stats':
+      return (
+        <div class="stats">
+          {block.items.map((s) => (
+            <p class="stat"><b class="display">{s.value}</b><span set:html={rich(s.label)} /></p>
+          ))}
+        </div>
+      );
+    case 'columns':
+      return (
+        <div class="cols">
+          {block.items.map((c) => (
+            <div class="cell">
+              <p class="kicker">{c.kicker}</p>
+              <h3>{c.title}</h3>
+              {c.items && <ul>{c.items.map((i) => <li set:html={rich(i)} />)}</ul>}
+              {c.text && <p set:html={rich(c.text)} />}
+            </div>
+          ))}
+        </div>
+      );
+    case 'stack':
+      return (
+        <dl class="stack">
+          {block.items.map((r) => (
+            <div>
+              <dt>{r.term}</dt>
+              <dd><span set:html={rich(r.value)} />{r.detail && <small set:html={rich(r.detail)} />}</dd>
+            </div>
+          ))}
+        </dl>
+      );
+    case 'decisions':
+      return (
+        <div class="decisions">
+          {block.items.map((d) => (
+            <div class="decision">
+              <h3>{d.title}</h3>
+              <div>
+                {d.paragraphs.map((p) => <p set:html={rich(p)} />)}
+                {d.tradeoff && <p class="trade" set:html={rich(d.tradeoff)} />}
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+  }
+})}

@@ -67,7 +67,7 @@ mostrar la portada a medias.
       diseño, un solo «404» y el texto de `textos.md`; menú con teclado y
       Escape; 390 px sin desborde; contraste de barra, pie y foco; fuentes
       ≤ 120 KB (D3); `npm test` en verde.
-- [ ] T5 · Colección de proyectos y su página: esquema (RF-40, RF-41), las
+- [x] T5 · Colección de proyectos y su página: esquema (RF-40, RF-41), las
       cuatro entradas con los textos y metadatos de `textos.md` y, donde no
       los trae, los de su página actual; color (RF-43), orden (RF-44) y
       etiqueta (RF-45); `proyectos/[slug].astro` (RF-46 a RF-51, RF-65)

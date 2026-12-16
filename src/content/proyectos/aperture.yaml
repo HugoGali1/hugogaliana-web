@@ -1,0 +1,121 @@
+# Proyecto: Aperture Technologies. Textos de specs/004-rediseno-y-astro/textos.md y, donde no
+# los trae, de la página que había en public/proyectos/ (RF-12, RF-13).
+# En los párrafos: **negrita**, [texto](enlace) y `código`.
+name: "Aperture Technologies"
+shortName: "Aperture"
+order: 3
+tag: "En producción · Cliente real"
+domain: "aperturetechnologies.es"
+color: "paper"
+summary: "La web de una empresa de software para la gestión de residuos. Es un cliente real: la diseñé, la construí y la publiqué durante mis prácticas, y hoy es su cara en internet."
+lead: "La web de una empresa de software para la gestión de residuos. Es un cliente real: la diseñé, la construí y la publiqué durante mis prácticas del grado, y hoy es su cara en internet."
+facts:
+  - term: "Qué es"
+    value: "Web corporativa de una empresa de software"
+  - term: "Mi papel"
+    value: "Diseño, desarrollo y puesta en producción"
+  - term: "Tecnología"
+    value: "React · Vite · EmailJS"
+  - term: "Estado"
+    value: "En producción"
+shots:
+  main:
+    src: "/assets/shot-aperture.jpg?v=2"
+    width: 1400
+    height: 700
+    alt: "Portada de la web de Aperture Technologies"
+links:
+  live:
+    href: "https://aperturetechnologies.es"
+    label: "Visitar la web ↗"
+seo:
+  title: "Aperture Technologies · Web corporativa · Hugo Galiana"
+  description: "La web corporativa de Aperture Technologies, empresa de software para la gestión de residuos. Diseñada, construida y publicada por Hugo Galiana. En producción."
+  ogTitle: "Aperture Technologies · Web corporativa"
+  ogDescription: "Web corporativa para una empresa de software de gestión de residuos. Diseñada, construida y publicada por Hugo Galiana."
+  ogImage: "https://hugogaliana.com/assets/shot-aperture.jpg"
+  ogImageAlt: "Portada de la web de Aperture Technologies"
+structuredData:
+  type: "WebSite"
+  url: "https://aperturetechnologies.es"
+  description: "Web corporativa de Aperture Technologies, empresa de software para la gestión de residuos."
+  inLanguage: "es-ES"
+  personProperty: "creator"
+sections:
+  - title: "El encargo"
+    blocks:
+      - type: "text"
+        paragraphs:
+          - "Aperture desarrolla software a medida para empresas de gestión de residuos, un sector muy regulado donde el cliente no busca fuegos artificiales: busca estabilidad, datos trazables y a alguien que entienda la normativa."
+      - type: "text"
+        paragraphs:
+          - "La web tenía que decir eso en pocos segundos: **qué hace la empresa, para quién y cómo contactar**. Y tenía que transmitir la seriedad de una empresa técnica sin resultar fría."
+  - title: "Lo que construí"
+    blocks:
+      - type: "text"
+        paragraphs:
+          - "La web completa: estructura, diseño, textos de interfaz, desarrollo y publicación."
+      - type: "columns"
+        items:
+          - kicker: "Contenido"
+            title: "Qué hacen, y por qué fiarse"
+            items:
+              - "Servicios: desarrollo a medida, aplicaciones progresivas, plataformas SaaS, datos e IA y consultoría técnica."
+              - "Misión, visión y la forma de trabajar del equipo."
+              - "Un mensaje escrito para su sector, no genérico."
+          - kicker: "Contacto"
+            title: "Un formulario que no pierde clientes"
+            items:
+              - "Validación campo a campo, con el error junto al campo que falla."
+              - "El mensaje llega directo al correo de la empresa."
+              - "Confirmación clara al enviar, y aviso si algo falla."
+              - "Consentimiento de privacidad antes de enviar."
+          - kicker: "Legal"
+            title: "Lista para publicar"
+            items:
+              - "Aviso legal."
+              - "Política de privacidad."
+              - "Política de cookies."
+  - title: "Por dentro (para quien quiera el detalle técnico)"
+    blocks:
+      - type: "text"
+        paragraphs:
+          - "Es una aplicación de una sola página en React, compilada con Vite en unos pocos ficheros estáticos. No necesita servidor propio: se sirve tal cual, así que es rápida, barata de alojar y no tiene nada que mantener."
+      - type: "stack"
+        items:
+          - term: "Interfaz"
+            value: "React"
+            detail: "componentes propios, sin plantilla"
+          - term: "Compilación"
+            value: "Vite"
+            detail: "salida estática, lista para cualquier alojamiento"
+          - term: "Formulario"
+            value: "EmailJS"
+            detail: "envío al correo sin backend propio"
+          - term: "Tipografía"
+            value: "Outfit + JetBrains Mono"
+  - title: "Decisiones que tomé, y por qué"
+    blocks:
+      - type: "decisions"
+        items:
+          - title: "Sin servidor que mantener"
+            paragraphs:
+              - "Una web corporativa se actualiza poco. Montarle un backend solo para el formulario sería un servidor más que vigilar y pagar. El envío va por un servicio externo y la web entera es estática."
+            tradeoff: "A cambio: el formulario depende de ese servicio y de su cupo de envíos, más que suficiente para el volumen de una empresa así."
+          - title: "Una marca dibujada con código"
+            paragraphs:
+              - "El símbolo de Aperture no es una imagen: es un cuadrado con degradado y un marco interior hecho en CSS. Pesa cero, se ve nítido en cualquier pantalla y cambiarle el color es tocar una línea."
+          - title: "Tono sobrio para un sector serio"
+            paragraphs:
+              - "Frases cortas, promesas concretas («un interlocutor técnico real, no un ticket perdido en una cola») y nada de palabras de moda. El público son responsables de operaciones, no compradores de tendencias."
+  - title: "El resultado"
+    blocks:
+      - type: "text"
+        paragraphs:
+          - "Es un cliente real y la web sigue en uso. La web está publicada en [aperturetechnologies.es](https://aperturetechnologies.es) y es la que la empresa enseña hoy a sus clientes."
+cta:
+  title: "La web, en producción."
+  text: "Sigue publicada y en uso."
+  label: "Visitar la web ↗"
+  href: "https://aperturetechnologies.es"
+updated: "2026-09-23"
