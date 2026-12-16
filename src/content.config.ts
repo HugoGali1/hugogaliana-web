@@ -12,7 +12,8 @@ import { z } from 'astro/zod';
 const COLORS = ['bg', 'accent', 'ink', 'paper'] as const;
 
 const text = z.string().min(1, 'no puede estar vacío');
-const link = z.object({ href: text, label: text });
+// cardLabel: rótulo distinto en la tarjeta de la portada (si textos.md lo pide).
+const link = z.object({ href: text, label: text, cardLabel: text.optional() });
 const shot = z.object({
   src: text,
   width: z.number().int().positive(),

@@ -145,6 +145,102 @@
 .closing p { font-size: clamp(20px, 2vw, 30px); line-height: 1.25; font-weight: var(--weight-bold); max-width: 30ch; }
 .closing .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: var(--space-m); }
 
+/* ---------- Proyectos (RF-22 a RF-25) ---------- */
+.proj-head {
+  background: var(--paper);
+  padding: var(--space-xl) var(--gutter) var(--space-l);
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: var(--space-m);
+  align-items: end;
+}
+.proj-head h2 { font-size: clamp(34px, 5.6vw, 110px); line-height: .88; }
+.proj-head p { font-weight: var(--weight-bold); max-width: 40ch; }
+
+/* Campos de color de cada panel (RF-43): solo la paleta. Texto sobre acento,
+   siempre tinta (AA). Sobre tinta se invierten etiqueta, rasgos y bordes. */
+.pj {
+  --mark: var(--ink);
+  --on-mark: var(--bg);
+  display: grid;
+  grid-template-columns: 6fr 6fr;
+  gap: var(--space-m);
+  align-items: center;
+  align-content: center;
+  min-height: calc(100svh - var(--bar));
+  padding: clamp(24px, 4vw, 56px) var(--gutter);
+}
+.pj.k-bg { background: var(--bg); color: var(--ink); }
+.pj.k-accent { background: var(--accent); color: var(--ink); }
+.pj.k-paper { background: var(--paper); color: var(--ink); }
+.pj.k-ink { background: var(--ink); color: var(--paper); --focus: var(--bg); --mark: var(--bg); --on-mark: var(--ink); }
+.pj.k-accent .btn:hover { box-shadow: 6px 6px 0 var(--bg); }
+.pj.k-ink .btn { background: var(--bg); color: var(--ink); }
+.pj.k-ink .btn:hover { box-shadow: 6px 6px 0 var(--accent); }
+
+.pj .tag {
+  display: inline-block;
+  padding: 6px 12px;
+  background: var(--mark);
+  color: var(--on-mark);
+  font-weight: var(--weight-bold);
+  font-size: var(--fs-small);
+  line-height: 1.3;
+}
+.pj h3 {
+  font-size: clamp(46px, 7vw, 132px);
+  line-height: .84;
+  margin: 14px 0 20px;
+}
+.pj .d { font-size: clamp(18px, 1.5vw, 22px); max-width: 44ch; }
+.pj .chips { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pj .chips li {
+  padding: 6px 14px;
+  background: var(--mark);
+  color: var(--on-mark);
+  font-weight: var(--weight-bold);
+  font-size: var(--fs-small);
+  line-height: 1.3;
+}
+.pj .links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin-top: 24px; }
+.pj .links a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: var(--weight-bold);
+  text-underline-offset: .2em;
+}
+.pj .btn { min-height: 52px; padding: 0 22px; font-size: 14px; }
+
+/* Capturas: marco plano y móvil superpuesto, con alt y tamaño propios */
+.pj .media { position: relative; }
+.pj .shot {
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+  border: 4px solid var(--mark);
+  background: var(--mark);
+  transition: transform .5s;
+}
+.pj .phone {
+  position: absolute;
+  right: -8px;
+  bottom: -24px;
+  width: clamp(70px, 16%, 170px);
+  border: 4px solid var(--mark);
+  background: var(--mark);
+  transform: rotate(4deg);
+}
+.pj:hover .shot { transform: rotate(-1deg) scale(1.01); }
+
+/* RF-24: pantalla completa bajo la barra y fijo; el siguiente lo tapa al
+   subir. Solo por encima de 720 px y con movimiento permitido (RF-25, RF-55).
+   Si la ventana es tan baja que un panel no cabe, se apila: fijarlo dejaría
+   parte de su contenido sin poder verse. */
+@media (min-width: 721px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .pj { position: sticky; top: var(--bar); }
+}
+
 /* ---------- Aparición de bloques (RF-54 a RF-56) ---------- */
 .rv.pre { opacity: 0; transform: translateY(40px); }
 .rv.pre.in {
@@ -154,10 +250,13 @@
 }
 
 @media (max-width: 1000px) {
-  .hero-grid, .layer, .closing { grid-template-columns: 1fr; }
+  .hero-grid, .layer, .closing, .proj-head { grid-template-columns: 1fr; }
   .portrait { justify-self: start; max-width: 300px; }
 }
 @media (max-width: 720px) {
+  .pj { grid-template-columns: 1fr; min-height: 0; padding-block: clamp(40px, 8vw, 72px); }
+  .pj .media { margin-bottom: 28px; }
+  .proj-head h2 { font-size: 15vw; }
   .hero h1 { --fs-hero: min(14vw, 56px); }
   .layer h2 { font-size: min(21vw, 110px); }
   .closing h2 { font-size: 13vw; }
@@ -170,6 +269,7 @@
   .band { white-space: normal; }
   .band .grp, .band ul { flex-wrap: wrap; }
   .band .grp[aria-hidden="true"] { display: none; }
+  .pj:hover .shot { transform: none; }
   .rv.pre { opacity: 1; transform: none; }
   .rv.pre.in { transition: none; }
 }

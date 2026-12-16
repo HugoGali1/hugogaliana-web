@@ -40,6 +40,7 @@ links:
   code:
     href: "https://github.com/HugoGali1/TFG"
     label: "Ver el código ↗"
+    cardLabel: "Ver el código en GitHub ↗"
 seo:
   title: "Brasa y Ascuas · Pedidos por QR para restaurantes · Hugo Galiana"
   description: "Sistema de pedidos para un restaurante de buffet: el cliente pide y paga desde el móvil con el QR de su mesa y la cocina recibe el pedido al instante. Hecho de cero por Hugo Galiana."

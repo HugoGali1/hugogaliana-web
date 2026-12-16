@@ -26,10 +26,15 @@ capas y cierre; `src/styles/portada.css`; retrato en 500 y 1000 px;
 pudo probar de verdad el movimiento reducido ni la pagina sin JS (solo
 simulado y revisando el codigo), ni hacer captura de escritorio: mirarlo en el
 preview. Los enlaces a `#proyectos` y `#contacto` no llevan a nada hasta la
-T8-T10. En la T13, el `og:image:alt` de privacidad (hoy escrito a mano, el de la
+T8-T10. T8 (`src/components/Proyectos.astro`, paneles leidos de la
+coleccion; campo opcional `cardLabel` para el rotulo «Ver el codigo en GitHub
+↗» de la tarjeta de Brasa sin cambiar su pagina) hecha y validada el 16/12.
+Decision de Hugo (16/12): los paneles solo se fijan con ventana de 600 px de
+alto o mas, ademas de RF-24 (> 720 px de ancho); mas bajos se apilan. Los
+enlaces a `#contacto` siguen sin destino hasta la T10. En la T13, el `og:image:alt` de privacidad (hoy escrito a mano, el de la
 portada de `textos.md`) debe salir de una fuente comun con la portada.
 Errata en `textos.md:235`: cita RF-61 por RF-66 (sin tocar; `specs/` solo
-con peticion). Siguiente: T8 (portada, proyectos). No se vuelve
+con peticion). Siguiente: T9 (portada, «Quien soy» y metodo). No se vuelve
 a fusionar en `main` hasta el cierre de la spec (D5). Excepciones vigentes en
 las pruebas: `NO_STATIC_H1`
 (`/topnote`, fija), `MIGRADAS` (404, proyectos, privacidad y portada; crece en cada tarea) y

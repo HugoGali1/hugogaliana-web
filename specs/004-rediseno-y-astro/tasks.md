@@ -103,7 +103,7 @@ mostrar la portada a medias.
       anuncian una vez; con movimiento reducido, cinta quieta y todo
       visible; sin JS, todo visible; 390 px con «PRINCIPIO A FIN.» sin
       desbordar; `npm test` en verde.
-- [ ] T8 · Portada, proyectos: sección de proyectos leída de la colección
+- [x] T8 · Portada, proyectos: sección de proyectos leída de la colección
       (RF-22 a RF-25), con los paneles fijos en escritorio y apilados en
       móvil.
       Verificación: textos de los paneles cotejados con `textos.md`; en

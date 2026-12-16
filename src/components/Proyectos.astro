@@ -1,0 +1,55 @@
+---
+/* Portada, sección de proyectos (RF-22 a RF-25). Todo sale de la colección
+   (RF-40, RF-42): añadir una entrada válida añade su panel aquí sin tocar
+   este archivo. Los paneles siguen el orden de la colección (RF-44) y llevan
+   el color de su campo (RF-43). Los textos de la cabecera son los de
+   specs/004-rediseno-y-astro/textos.md, literales. */
+import { getProjects } from '../lib/projects';
+
+const projects = await getProjects();
+
+/* Los enlaces a otra web o a la demo local de Top Note se abren aparte,
+   igual que en la página de proyecto. */
+const ext = (href: string) =>
+  /^https?:/.test(href) || href.startsWith('/topnote')
+    ? { target: '_blank', rel: 'noopener' }
+    : {};
+---
+<section id="proyectos" class="projects" aria-labelledby="h-proyectos">
+  <div class="proj-head">
+    <h2 id="h-proyectos" class="rv">Construido, publicado, funcionando.</h2>
+    <p class="rv">Proyectos reales, en línea y abiertos para que los pruebes. En la página de cada uno cuento qué problema resuelve y cómo lo hice, y al final, para quien quiera verlo, qué hay por dentro.</p>
+  </div>
+  <div class="stack">
+    {projects.map((p) => {
+      const d = p.data;
+      const links = [d.links.live, d.links.code].filter((l) => l !== undefined);
+      return (
+        <article class={`pj k-${d.color}`} aria-labelledby={`pj-${p.id}`}>
+          <div class="pj-text">
+            <p class="tag">{d.tag}</p>
+            <h3 id={`pj-${p.id}`} class="display">{d.name}</h3>
+            <p class="d">{d.summary}</p>
+            {d.chips && d.chips.length > 0 && (
+              <ul class="chips" aria-label="Qué incluye">
+                {d.chips.map((c) => <li>{c}</li>)}
+              </ul>
+            )}
+            <p class="links">
+              <a class="btn" href={`/proyectos/${p.id}`} aria-label={`Ver el proyecto ${d.name}`}>Ver el proyecto →</a>
+              {links.map((l) => (
+                <a href={l.href} aria-label={`${l.cardLabel ?? l.label} (${d.name})`} {...ext(l.href)}>{l.cardLabel ?? l.label}</a>
+              ))}
+            </p>
+          </div>
+          <div class="media">
+            <img class="shot" src={d.shots.main.src} width={d.shots.main.width} height={d.shots.main.height} alt={d.shots.main.alt} loading="lazy" decoding="async">
+            {d.shots.mobile && (
+              <img class="phone" src={d.shots.mobile.src} width={d.shots.mobile.width} height={d.shots.mobile.height} alt={d.shots.mobile.alt} loading="lazy" decoding="async">
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
