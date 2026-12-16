@@ -12,10 +12,16 @@ pie, 404 nueva) hecha y validada el 16/12 (`a5fbd60`, solo en `nueva-base`;
 preview https://hugogaliana-qnx38f2wh-hugo-gali1-s-projects.vercel.app).
 Pendiente de Hugo: aprobar en el preview el rotulo «Menu» del boton movil (no
 esta en `textos.md`; sale de RF-7 y la maqueta) y el logo cian sobre la barra
-tinta (D7). Siguiente: T5 (coleccion de proyectos y su pagina). No se vuelve
+tinta (D7). T5 (coleccion `src/content/proyectos/*.yaml`
+con esquema, `proyectos/[slug].astro`, pie y `sitemap.xml.ts` desde la
+coleccion) hecha y validada el 16/12 (`cd55b9e`; preview
+https://hugogaliana-m1pscewg3-hugo-gali1-s-projects.vercel.app). Las pruebas
+sacan las paginas indexables de la coleccion. Fechas de portada, `/topnote` y
+`/privacidad` en `sitemap.xml.ts` escritas a mano. Siguiente: T6
+(privacidad, delicada: Inspector con Opus). No se vuelve
 a fusionar en `main` hasta el cierre de la spec (D5). Excepciones vigentes en
 las pruebas: `SOCIAL_PENDING` (`/privacidad`, sale en la T6), `NO_STATIC_H1`
-(`/topnote`, fija), `MIGRADAS = ['404.html']` (crece en cada tarea) y
+(`/topnote`, fija), `MIGRADAS` (404 y las cuatro de proyecto; crece en cada tarea) y
 `CHECK_HERO_ASSETS=false` (T11). Direccion visual elegida: maqueta B5, paleta Tinta y papel
 (`specs/004-rediseno-y-astro/referencia/`); textos nuevos en
 `specs/004-rediseno-y-astro/textos.md`. La CLI de Vercel ya tiene sesion
