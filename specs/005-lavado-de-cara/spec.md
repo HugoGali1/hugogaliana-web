@@ -136,9 +136,10 @@ con los ajustes de `tasks.md`, y las dos specs se cierran y se fusionan en
   desbordamiento horizontal (comprobado a 721 px y a 1440 px).
 
 ### Hero
-- RF-8: EL SISTEMA mostrará un H1 en cuatro líneas a gran escala, «Soy
-  Hugo.», «Programo», «webs» y «y apps.», que los lectores de pantalla leen
-  como una sola frase: «Soy Hugo. Programo webs y apps.».
+- RF-8: EL SISTEMA mostrará un H1 en tres líneas a gran escala, «Soy Hugo
+  Galiana,», «desarrollador» y «full-stack.», que los lectores de pantalla
+  leen como una sola frase: «Soy Hugo Galiana, desarrollador full-stack.»
+  (D12).
 - RF-9: EL SISTEMA mostrará encima del H1 la franja «Hugo Galiana ·
   Full-stack · Valencia» y, bajo él, el subtítulo de `textos.md`.
 - RF-10: EL SISTEMA mostrará en el hero dos botones: «Ver proyectos», con
@@ -263,7 +264,7 @@ con los ajustes de `tasks.md`, y las dos specs se cierran y se fusionan en
   un H1 por página, foco visible, mayúsculas por CSS), objetivos táctiles de
   44 × 44 px, 390 px sin desplazamiento horizontal, presupuestos de
   rendimiento (D3 de la 004) y sin cookies.
-- **Titulares a 390 px.** «Programo», «Con lo que trabajo.» y «Si tienes un
+- **Titulares a 390 px.** «desarrollador», «Con lo que trabajo.» y «Si tienes un
   proyecto.» no se cortan ni desbordan a 390 px ni a 360 px.
 - **Peso.** Esta spec no añade imágenes, fuentes ni JS de terceros. Si el
   JS propio de la portada cambia de tamaño, el commit lo declara
@@ -364,6 +365,10 @@ para su aprobación con la spec:
 - **D11. Sin apartado «Qué cambiaría».** Se quita de las cuatro páginas de
   proyecto (decisión de Hugo, 17/12/2026). Motivo: decir qué cambiaría da
   desconfianza cuando puede cambiarlo cuando quiera.
+- **D12. H1 nuevo (Hugo, 17/12/2026).** «Soy Hugo Galiana, desarrollador
+  full-stack.», en tres líneas. Sustituye a «Soy Hugo. Programo webs y
+  apps.», que a Hugo le parecía poco profesional. Elegida entre seis
+  propuestas.
 
 ## Dudas abiertas
 Numeradas. Las marcadas **bloquea** impiden cerrar la tarea indicada con
@@ -374,9 +379,8 @@ Hugo no dice otra cosa.
    «Escríbeme» en el hero, como propone D1? ¿O quieres dos botones
    separados por público, por ejemplo «Tengo una oferta» y «Tengo un
    proyecto»? Esa segunda opción cambiaría el formulario, que es delicado.
-2. **Bloquea T7.** ¿Te vale el H1 «Soy Hugo. / Programo / webs / y apps.»
-   en cartel de cuatro líneas, o prefieres una frase más larga y corriente
-   (pregunta 14 del estudio)?
+2. **Resuelta el 17/12/2026.** H1 «Soy Hugo Galiana, / desarrollador /
+   full-stack.» (ver D12).
 3. Encargos: ¿quieres añadir zona de trabajo (Valencia, remoto), un plazo
    orientativo o a quién pertenece el código? Por defecto no se añade nada.
 4. **Bloquea T7.** ¿Dónde usaste Java, Spring Boot y SQL (por ejemplo, en

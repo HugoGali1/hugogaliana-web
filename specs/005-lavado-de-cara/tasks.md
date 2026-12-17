@@ -71,9 +71,10 @@ escritorio; `npm test` en verde.
       RF-17); menú de cinco enlaces en `Bar.astro` (RF-6, RF-7); orden de
       bloques (RF-4) con los que ya existen. Prueba `portada` (lo que ya
       se puede comprobar) y la portada entra en `REVISADAS`.
-      Bloqueada por las dudas 1, 2 y 4 (y 9, con valor por defecto).
-      Verificación: H1 leído como «Soy Hugo. Programo webs y apps.» en el
-      árbol de accesibilidad; «Programo» sin desbordar a 360 px; menú en una
+      Bloqueada por las dudas 1 y 4 (y 9, con valor por defecto).
+      Verificación: H1 leído como «Soy Hugo Galiana, desarrollador
+      full-stack.» en el árbol de accesibilidad; «desarrollador» sin
+      desbordar a 360 px; menú en una
       línea a 721 px y desplegable a 720 px; sin cinta con movimiento normal
       y reducido; 390 px; `npm test` en verde.
 - [ ] T8 · **Delicada (datos personales).** «Quién soy» y «Cómo trabajo»

@@ -74,16 +74,15 @@ accesibles, por ejemplo), que además se enseña a Hugo en el preview.
 ### Hero
 
 - Franja: Hugo Galiana · Full-stack · Valencia (sin cambios).
-- H1, en cuatro líneas:
+- H1, en tres líneas (D12 de la spec):
 
 ```
-Soy Hugo.
-Programo
-webs
-y apps.
+Soy Hugo Galiana,
+desarrollador
+full-stack.
 ```
 
-  Se lee como una frase: «Soy Hugo. Programo webs y apps.»
+  Se lee como una frase: «Soy Hugo Galiana, desarrollador full-stack.»
 - Subtítulo: Estudié Desarrollo de Aplicaciones Multiplataforma e hice tres
   meses de prácticas programando en C#. Todo lo que enseño aquí está
   publicado y se puede probar. Busco trabajo como desarrollador y también
