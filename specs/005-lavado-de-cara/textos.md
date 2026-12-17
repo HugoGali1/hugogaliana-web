@@ -90,6 +90,19 @@ full-stack.
 - Botones: Ver proyectos (a `#proyectos`) / Escríbeme (a `#contacto`).
 - Retrato y su texto alternativo: sin cambios.
 
+### Hero: frasco de Top Note (D13 de la spec; pendiente de aprobación)
+
+- Enlace: a `/topnote`, en la misma pestaña.
+- Nombre accesible del enlace (`aria-label`): Probar Top Note, el buscador
+  de perfumes. Incluye «Top Note», que es la etiqueta visible. Sin «IA»
+  (regla 7; duda 15 de la spec).
+- Etiqueta visible: Top Note → (la flecha, oculta a los lectores de
+  pantalla; las mayúsculas, por CSS).
+- Rótulo pintado en el frasco (SVG y lienzo): Top Note. Es dibujo.
+- Frasco SVG de reserva: decorativo, con `aria-hidden="true"` y sin texto
+  alternativo, porque el nombre lo da el enlace. Lienzo: `aria-hidden`,
+  sin texto.
+
 ### Proyectos (cabecera)
 
 - Titular: Proyectos.

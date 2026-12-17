@@ -77,6 +77,33 @@ escritorio; `npm test` en verde.
       desbordar a 360 px; menú en una
       línea a 721 px y desplegable a 720 px; sin cinta con movimiento normal
       y reducido; 390 px; `npm test` en verde.
+- [ ] T7b · Hero «Cristal» (D13, RF-42 a RF-55, «Rendimiento del hero»),
+      sobre el hero de la T7. Pendiente de aprobar con la spec. Se lleva
+      solo el hero del prototipo pulido (plan técnico, «Hero Cristal»), sin
+      `/prueba/*`, `Resto.astro` ni la fuente Caveat Brush. Comprobaciones
+      del hero y del presupuesto de JS en `portada.test.mjs`. El commit
+      declara el tamaño del módulo con y sin gzip.
+      Bloqueada por la duda 19 (diseño del frasco); las 14 a 18 están
+      resueltas. No delicada: la valida el Inspector con Sonnet, en el
+      navegador.
+      Verificación:
+      - Escritorio (1440 y 1024 px): entrada tras `load` desde la derecha
+        en unos 1,5 s; sigue al ratón con inercia; deriva continua, sin parada
+        (duda 14); el frasco no tapa el H1 en reposo ni el subtítulo, el
+        retrato o los botones nunca; clic e Intro abren `/topnote`; tabulador
+        tras los botones, foco de 4 px y etiqueta «Top Note →».
+      - 390 y 360 px con emulación táctil: sigue al dedo, el desplazamiento
+        vertical no se bloquea, etiqueta siempre visible, sin roce con
+        «desarrollador», sin desplazamiento horizontal.
+      - Movimiento reducido: frasco quieto y sin bucle (Performance, 5 s).
+      - Sin JS, sin WebGL y con el contexto perdido: frasco SVG enlazado.
+      - Fuera de pantalla y con la pestaña oculta: sin bucle (Performance).
+      - Rendimiento: Lighthouse móvil (mediana de 3) y fluidez en
+        escritorio y con CPU 4×, con los límites de la spec.
+      - Árbol de accesibilidad: H1 como una frase, lienzo ausente, enlace
+        con su nombre.
+      - Hugo lo prueba en un iPhone (ningún aviso de permiso) y un Android.
+      - `npm test` en verde.
 - [ ] T8 · **Delicada (datos personales).** «Quién soy» y «Cómo trabajo»
       (RF-18 a RF-20): prácticas en Metalls del Camp, C#, Aperture;
       cuatro pasos, uno solo con la IA y marcado para la prueba (RF-31).
@@ -135,7 +162,8 @@ las dos specs.
       `textos.md` de la 005 (y la de la 004 para privacidad), sin ninguna
       marca `[CONFIRMAR]` publicada.
 - [ ] Lighthouse móvil ≥ 90 en rendimiento y 100 en accesibilidad, y pesos
-      dentro de D3 de la 004.
+      dentro de D3 de la 004, con el límite de JS de «Rendimiento del
+      hero» de la 005.
 - [ ] Envío real del formulario recibido y `mailto` de respaldo comprobado.
 - [ ] `/topnote` y la API funcionando en el preview.
 - [ ] Aprobación de Hugo en el preview. Solo entonces, fusión en `main` y

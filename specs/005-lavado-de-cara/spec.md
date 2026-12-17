@@ -22,8 +22,9 @@ comprobables y voz natural en primera persona:
 
 Se mantiene el sistema visual de la 004 (tokens, tipos, barra, pie,
 paneles, carril, formulario): esta spec cambia textos, el orden y el número
-de bloques y el contenido de la colección de proyectos. Los textos finales
-están en [`textos.md`](textos.md).
+de bloques y el contenido de la colección de proyectos. La única pieza
+visual nueva es el frasco «Cristal» del hero (D13, RF-42 a RF-55). Los
+textos finales están en [`textos.md`](textos.md).
 
 **Base de hechos.** El estudio (apartados 3 a 7), las respuestas de Hugo
 del 16/12/2026 (apartado 9 del estudio y encargo de la spec, que mandan
@@ -58,7 +59,7 @@ que vale.
 | RF-27 (Cómo trabajo, cinco pasos) | Sustituido | RF-19 |
 | RF-28, RF-29 (carril con scroll-snap y foco) | Siguen, con cuatro pasos | RF-20 |
 | RF-30 (contacto) | Ajustado: entradilla nueva con LinkedIn y GitHub | RF-23 |
-| RF-31 (sin vídeo ni ensamblado) | Sigue | — |
+| RF-31 (sin vídeo ni ensamblado) | Ajustado: sigue sin vídeo ni ensamblado, pero se admite el frasco animado del hero y su reacción al desplazamiento mientras el hero está a la vista (D13) | RF-42 a RF-50 |
 | RF-32, RF-33, RF-35, RF-36, RF-38, RF-39 (formulario) | Siguen | RF-28 |
 | RF-34 (errores de validación) | Ajustado: cambian dos mensajes | RF-24, RF-25 |
 | RF-37 (avisos de fallo) | Ajustado: cambian dos avisos y el motivo técnico sale de la página | RF-26, RF-27 |
@@ -70,7 +71,12 @@ que vale.
 | RF-48 (secciones y rótulos de las páginas) | Sustituido | RF-33 |
 | RF-50 (banda final) | Ajustado: textos nuevos | RF-36 |
 | RF-52 (404) | Ajustado: texto nuevo | RF-40 |
-| RF-55 (movimiento reducido) | Ajustado: ya no hay cinta que parar | RF-5 |
+| RF-54 (entrada de 1 s como máximo) | Sigue para los bloques que aparecen; la entrada del frasco (unos 1,5 s) es aparte y no retrasa ningún bloque (D13) | RF-46 |
+| RF-55 (movimiento reducido) | Ajustado: ya no hay cinta que parar, y el frasco queda quieto en su pose de reposo | RF-5, RF-51 |
+| RF-56 (sin JS, todo visible) | Sigue: sin JS se ve el frasco SVG estático, que también enlaza a `/topnote` | RF-52 |
+| RF-73 (sin vídeo ni `hero-*.jpg`) | Sigue: el frasco no añade archivos a `public/assets/` | RF-55 |
+| Requisitos no funcionales, rendimiento (D3) | Ajustado: el JS propio de la portada incluye el frasco, con el presupuesto de «Rendimiento del hero» | D13 |
+| «Fuera de alcance»: animaciones ligadas al scroll | Ajustado: solo la del frasco (RF-50) | D13 |
 | RF-63 (metadatos) | Sigue, con los textos de la 005 | RF-1 |
 | RF-64 (`og.jpg` nueva) | Ajustado: muestra el H1 nuevo | RF-41 |
 | RF-65 (datos estructurados) | Ajustado: `description` y `knowsAbout` nuevos | RF-39 |
@@ -259,6 +265,102 @@ con los ajustes de `tasks.md`, y las dos specs se cierran y se fusionan en
   de la T13 de la 004, con el H1 de RF-8 en lugar del de la 004 y el
   `og:image:alt` de `textos.md`.
 
+### Hero: el frasco «Cristal» (D13; propuesto, pendiente de aprobación)
+Valores tomados del prototipo pulido de
+`hugogaliana-web-prueba-hero-2` (17/12/2026). «Escritorio» es puntero fino
+(`pointer: fine`) y más de 720 px; «táctil» es `pointer: coarse`.
+
+- RF-42: EL SISTEMA mostrará en el hero un frasco de perfume de cristal
+  grueso dibujado en WebGL con código propio, sin bibliotecas, que refracta
+  con aberración cromática las letras del H1 que tiene debajo y que es un
+  enlace a `/topnote`. Se verifica en el preview (al pasar el frasco sobre
+  el H1 las letras se ven desviadas y con borde de color) y con `git diff
+  package.json` sin dependencias nuevas.
+- RF-43: EL SISTEMA servirá el H1 de RF-8 como texto en el HTML construido,
+  visible sin esperar al JS ni al WebGL; el lienzo solo pinta el frasco y su
+  sombra. Se verifica con `portada.test.mjs` (el texto del H1 está en
+  `dist/index.html`) y con Lighthouse, cuyo elemento LCP es el H1 y nunca el
+  lienzo ni el SVG del frasco.
+- RF-44: EL SISTEMA marcará el lienzo con `aria-hidden="true"`, sin foco y
+  sin recibir clics (`pointer-events: none`), de modo que no aparece en el
+  árbol de accesibilidad ni impide seleccionar el H1 o pulsar los botones.
+  Se verifica con `portada.test.mjs` y en el árbol de accesibilidad.
+- RF-45: EL SISTEMA dará al frasco un único enlace a `/topnote` en la misma
+  pestaña, alcanzable con el tabulador después de los botones del hero, con
+  el nombre accesible de `textos.md`, un objetivo de al menos 44 × 44 px y
+  un foco visible de 4 px. CUANDO se haga clic, se toque o se pulse Intro
+  sobre él, EL SISTEMA abrirá `/topnote`. MIENTRAS el puntero sea táctil,
+  EL SISTEMA mostrará siempre la etiqueta «Top Note →»; en escritorio, solo
+  CUANDO el puntero esté sobre el frasco o el enlace tenga el foco. Se
+  verifica con `portada.test.mjs` (enlace, `href` y nombre) y en el
+  navegador con ratón, teclado y emulación táctil.
+- RF-46: CUANDO la portada haya terminado de cargar (`load`) y el navegador
+  quede libre (`requestIdleCallback`, con un límite de 1,5 s), EL SISTEMA
+  arrancará el WebGL; mientras tanto no se ven ni el lienzo ni el enlace del
+  frasco. A los 0,45 s de arrancar, si no está activo el movimiento
+  reducido, el frasco entrará desde la derecha girando, con un resorte, y
+  quedará en reposo en unos 1,5 s. La entrada no mueve ni oculta la franja,
+  el H1, el subtítulo, el retrato ni los botones. Se verifica grabando la
+  carga en el panel Performance (el arranque va después de `load`) y con el
+  CLS de «Rendimiento del hero».
+- RF-47: EL SISTEMA dará al frasco un alto del 56 % del alto del H1 en
+  escritorio, con 380 px como máximo, y del 42 % a 720 px o menos, y lo
+  dejará en reposo y en deriva en la esquina inferior derecha del H1
+  (hacia el 86 % del ancho del texto), sin tapar las letras. Solo el puntero
+  o el dedo pueden llevarlo encima del H1. En ningún momento tapa el
+  subtítulo, el retrato ni los botones ni intercepta sus clics. Se verifica
+  a 1440 px, 1024 px, 390 px y 360 px midiendo con `getBoundingClientRect`
+  el frasco en reposo frente a las líneas del H1 y a los botones.
+- RF-48: MIENTRAS el puntero fino se mueva sobre el hero, EL SISTEMA hará
+  que el frasco lo siga con inercia, inclinándose según su velocidad, sin
+  salir de la zona del H1. CUANDO el puntero salga del hero o lleve 2,2 s
+  quieto, EL SISTEMA volverá a la deriva: un vaivén lento alrededor de la
+  posición de reposo, que no se para (duda 14, opción c). Se
+  verifica en escritorio en el preview.
+- RF-49: MIENTRAS el puntero sea táctil, EL SISTEMA hará que el frasco siga
+  al dedo que se desliza por el hero y, sin dedo, derive. Usará la
+  inclinación del teléfono solo donde el navegador la dé sin pedir permiso
+  (Android); en iOS no pedirá nunca el permiso de orientación. El
+  desplazamiento vertical de la página no se bloquea ni se retrasa. Se
+  verifica a 390 px con emulación táctil (el desplazamiento vertical
+  funciona empezando sobre el hero) y en un iPhone y un Android reales
+  (Hugo): ningún aviso de permiso en iOS.
+- RF-50: MIENTRAS el hero esté a la vista y no esté activo el movimiento
+  reducido, CUANDO la página se desplace, EL SISTEMA dará al frasco un
+  empujón proporcional al desplazamiento; nada más de la página reacciona al
+  desplazamiento (salvo RF-24 y RF-54 de la 004). Se verifica en el preview.
+- RF-51: MIENTRAS esté activo `prefers-reduced-motion: reduce`, EL SISTEMA
+  mostrará el frasco quieto en su pose de reposo (con refracción si hay
+  WebGL), sin entrada, deriva, seguimiento, inclinación, empujón ni
+  crecimiento al pasar el ratón, y sin bucle de animación; el enlace sigue
+  funcionando. Se verifica emulando el movimiento reducido en DevTools y
+  grabando 5 s en Performance: ningún «Animation frame fired» del frasco
+  tras el primer dibujo.
+- RF-52: SI el JS no se carga, el navegador no da contexto WebGL, falla la
+  compilación de los shaders o se pierde el contexto (`webglcontextlost`),
+  ENTONCES EL SISTEMA mostrará un frasco SVG estático, en línea, que es el
+  mismo enlace a `/topnote` con el mismo nombre accesible. Nunca se ven a la
+  vez el SVG y el frasco WebGL. Se verifica con el JS desactivado, forzando
+  `getContext('webgl')` a `null` y perdiendo el contexto con la extensión
+  `WEBGL_lose_context` desde la consola: en los tres casos se ve el SVG y el
+  enlace lleva a `/topnote`.
+- RF-53: MIENTRAS el hero esté fuera de la ventana (IntersectionObserver) o
+  la pestaña esté oculta (`document.hidden`), EL SISTEMA no ejecutará el
+  bucle de animación del frasco (ninguna llamada a `requestAnimationFrame`
+  ni dibujo). CUANDO vuelva a verse, lo reanudará sin salto. Se verifica
+  grabando 5 s en Performance con la página bajada hasta el contacto, y
+  cambiando de pestaña y volviendo.
+- RF-54: EL SISTEMA colocará el frasco y su lienzo fuera del flujo del
+  documento, de modo que aparecer, pasar del SVG al WebGL, girar la
+  pantalla o cambiar el tamaño de la ventana no mueve ningún otro elemento.
+  Se verifica con el CLS de «Rendimiento del hero», a 390 px y en
+  escritorio.
+- RF-55: EL SISTEMA dibujará el frasco (SVG, CSS y texturas del lienzo)
+  solo con los colores de la paleta y sus mezclas, con las fuentes que ya
+  carga la portada, sin imágenes, fuentes ni archivos nuevos en `public/` y
+  sin recursos de terceros. Se verifica con `terceros.test.mjs` en verde y
+  `git diff --stat public/`.
+
 ## Requisitos no funcionales
 - **Los de la 004 siguen**: accesibilidad (contraste AA medido en la 004,
   un H1 por página, foco visible, mayúsculas por CSS), objetivos táctiles de
@@ -266,9 +368,38 @@ con los ajustes de `tasks.md`, y las dos specs se cierran y se fusionan en
   rendimiento (D3 de la 004) y sin cookies.
 - **Titulares a 390 px.** «desarrollador», «Con lo que trabajo.» y «Si tienes un
   proyecto.» no se cortan ni desbordan a 390 px ni a 360 px.
-- **Peso.** Esta spec no añade imágenes, fuentes ni JS de terceros. Si el
-  JS propio de la portada cambia de tamaño, el commit lo declara
-  (constitución, principio 7).
+- **Peso.** Esta spec no añade imágenes, fuentes ni JS de terceros. El
+  hero Cristal añade JS propio y un SVG en línea, dentro del presupuesto de
+  abajo. Si el JS propio de la portada cambia de tamaño, el commit lo
+  declara (constitución, principios 1 y 7).
+- **Rendimiento del hero (D13; propuesto, duda 16).** Sustituye en la
+  portada al límite de JS de D3 de la 004 («JS propio ≤ 10 KB comprimido»,
+  limitado a menú, apariciones y formulario). El resto de D3 sigue.
+  - JS propio de la portada ≤ 12 KB con gzip en total, y el módulo del
+    frasco ≤ 7 KB con gzip. Referencia del 17/12/2026: el JS en línea que
+    carga hoy `dist/index.html` de `nueva-base` ocupa unos 2,5 KB con gzip
+    (medido en conjunto) y `cristal.js` empaquetado, 15.399 B (6.370 B con
+    gzip). Se mide con una comprobación nueva en `portada.test.mjs` que
+    comprime con gzip (zlib, nivel por defecto), uno a uno, los scripts en
+    línea y los módulos de `dist/_astro/` que carga `dist/index.html`, sin
+    contar `application/ld+json` ni `/_vercel/`, y suma.
+  - SVG de reserva ≤ 2 KB en el HTML. Ninguna petición nueva aparte del
+    módulo del frasco. Portada ≤ 400 KB transferidos a 390 px (D3, sigue).
+  - Lienzo del tamaño de la caja del frasco (no de pantalla completa), con
+    `devicePixelRatio` limitado a 2 y un solo dibujo por fotograma.
+  - Lighthouse móvil en el preview, mediana de tres pasadas: rendimiento
+    ≥ 90, accesibilidad 100, LCP ≤ 2,5 s y con el H1 como elemento LCP,
+    TBT ≤ 200 ms y CLS ≤ 0,05.
+  - Fluidez en escritorio: 10 s grabados en Performance moviendo el ratón
+    sobre el hero, con el fotograma p95 ≤ 20 ms y ninguna tarea larga
+    (> 50 ms) del frasco tras el arranque. Referencia del prototipo: p95
+    de 17,6 ms a 60 fps.
+  - Móvil con la CPU a 4× en DevTools: el arranque del frasco no produce
+    ninguna tarea de más de 200 ms. Sin medir en el prototipo: lo comprueba
+    el Inspector, y Hugo en un teléfono real.
+- **Movimiento y WCAG 2.2.2.** La deriva del frasco empieza sola y no
+  acaba; el criterio 2.2.2 (nivel A) pide poder pararla si dura más de
+  5 s. Hugo asume no cumplirlo (duda 14, opción c).
 - **Privacidad.** El formulario no cambia qué datos recoge ni a quién los
   envía, y la casilla no cambia, así que `/privacidad` no se toca
   (constitución, principio 5).
@@ -290,10 +421,26 @@ con los ajustes de `tasks.md`, y las dos specs se cierran y se fusionan en
 - Menú a 721 px con cinco enlaces: si no cabe en una línea, la Estilista
   ajusta tamaños o espaciado dentro de los tokens; si aun así no cabe, se
   para y se pregunta (duda abierta 9).
+- Frasco: las fuentes tardan o fallan. El lienzo copia las letras del H1
+  con las fuentes cargadas; si cambian después (llega la fuente, zoom,
+  giro de pantalla), vuelve a copiarlas, sin redibujar más de una vez por
+  fotograma (en Safari móvil la barra de direcciones cambia el alto a
+  menudo: pendiente de la Estilista).
+- Frasco a 390 px cuando la deriva sube: hoy roza la última letra de
+  «desarrollador». La T7b no se cierra hasta que no la tape en reposo ni en
+  deriva (RF-47).
+- Frasco con teclado: el foco viaja con el frasco; si está derivando, el
+  contorno de 4 px se mueve con él.
+- Navegador con WebGL pero muy lento (bajo consumo, iOS a 30 fps): se
+  acepta; el bucle sigue el ritmo de `requestAnimationFrame`.
 
 ## Fuera de alcance
 - Cambiar el sistema visual de la 004 (tokens, tipos, paleta, componentes)
-  más allá de reutilizar las bandas y el carril para los bloques nuevos.
+  más allá de reutilizar las bandas y el carril para los bloques nuevos y
+  del frasco «Cristal» del hero (D13).
+- Bibliotecas 3D (Three.js u otras), los otros tres prototipos del hero
+  (Ventanas, Dos tintas, Galerada), las páginas `/prueba/*` y la fuente
+  Caveat Brush de la copia de pruebas.
 - Un CV descargable, una línea de disponibilidad, precios, plazos de
   entrega, testimonios o preguntas frecuentes.
 - Añadir proyectos (astag, Gajo Match u otros) o quitar alguno.
@@ -314,6 +461,9 @@ con los ajustes de `tasks.md`, y las dos specs se cierran y se fusionan en
 - Recorrido del formulario en el preview: cada error de RF-24 y RF-25 con
   su mensaje; con la red cortada, aviso y `mailto`; un envío real llega al
   correo de Hugo.
+- Hero Cristal (RF-42 a RF-55) comprobado en el preview con ratón,
+  teclado, táctil, movimiento reducido, sin JS y sin WebGL, y dentro de
+  «Rendimiento del hero»; Hugo lo ha probado en un iPhone y un Android.
 - T11 a T13 de la 004 hechas con los ajustes de `tasks.md`.
 - Criterios de finalización de la 004 cumplidos a la vez (cierre conjunto).
 - Aprobación de Hugo en el preview. Solo entonces, fusión en `main` de las
@@ -369,6 +519,22 @@ para su aprobación con la spec:
   full-stack.», en tres líneas. Sustituye a «Soy Hugo. Programo webs y
   apps.», que a Hugo le parecía poco profesional. Elegida entre seis
   propuestas.
+- **D13. Hero «Cristal» (Hugo, 17/12/2026; los RF y el presupuesto,
+  pendientes de aprobación).** Hugo pidió una portada más llamativa y
+  eligió entre cuatro prototipos navegables (Ventanas, Dos tintas, Cristal
+  y Galerada) el «Cristal»: un frasco de perfume de cristal grueso, guiño a
+  Top Note, hecho en WebGL a mano, que flota junto al H1, lo refracta, sigue
+  al puntero y lleva a la demo con un clic. Se levanta, solo para el
+  frasco: (a) la prohibición de animaciones ligadas al scroll de RF-31 de
+  la 004 (RF-50); (b) el máximo de 1 s de RF-54 de la 004, que sigue para
+  los bloques (RF-46); (c) el límite de D3 de la 004 a un JS propio de
+  10 KB con gzip dedicado a menú, apariciones y formulario, que pasa a
+  12 KB con el frasco incluido («Rendimiento del hero»); (d) el «solo
+  cambian textos y orden» de esta spec. Se mantiene: el H1 real como texto
+  y como LCP, el retrato (RF-17 de la 004), los botones, el movimiento
+  reducido, que todo se vea sin JS, la paleta, ningún recurso de terceros y
+  ninguna dependencia nueva. A cambio, la portada carga unos 6,4 KB más de
+  JS y depende de la GPU del visitante; sin WebGL queda el frasco SVG.
 
 ## Dudas abiertas
 Numeradas. Las marcadas **bloquea** impiden cerrar la tarea indicada con
@@ -405,6 +571,22 @@ Hugo no dice otra cosa.
     de software para la gestión de residuos», como hoy. ¿Es correcto?
 13. Colores: Top Note pasa a tinta y PiezaxPieza a fondo (D2). Por defecto
     se aplica; la Estilista lo comprueba en el preview.
+14. **Resuelta el 17/12/2026 (Hugo): opción (c).** La deriva del frasco
+    sigue sin pararse. Hugo asume conscientemente que no cumple WCAG 2.2.2
+    (nivel A, poder parar lo que se mueve solo más de 5 s); con movimiento
+    reducido el frasco sigue quieto (RF-51).
+15. **Resuelta el 17/12/2026 (Hugo): por defecto.** Nombre accesible
+    «Probar Top Note, el buscador de perfumes», sin «IA».
+16. **Resuelta el 17/12/2026 (Hugo): aprobado.** JS propio de la portada
+    hasta 12 KB con gzip («Rendimiento del hero»), en lugar de los 10 KB de
+    D3 de la 004.
+17. **Resuelta el 17/12/2026 (Hugo): se mantiene** la sacudida del frasco
+    al desplazar la página (RF-50).
+18. **Resuelta el 17/12/2026 (Hugo): por defecto.** `og.jpg` lleva solo el
+    H1, sin el frasco.
+19. **Bloquea T7b.** Diseño del frasco (forma, tapón, etiqueta, color del
+    líquido). Hugo pide ver varias propuestas en prototipo antes de
+    elegir; se fija aquí y en RF-42 cuando elija.
 
 Observación sin cambio: el asunto que envía el JS del formulario dice
 «Nuevo proyecto desde hugogaliana.com — <nombre>», aunque escriba una
@@ -481,7 +663,24 @@ Con `node --test`, sin dependencias, sobre `dist/`:
   `aria-hidden` para el bucle, ni «Todo conectado» (RF-5); barra con los cinco enlaces de RF-6 en
   todas las páginas; H1 de RF-8 leído como una frase; hero con los dos
   enlaces de RF-10; cuatro bandas en `#habilidades` (RF-15); cuatro pasos
-  en el carril (RF-19); botón de `#encargos` a `#contacto` (RF-21).
+  en el carril (RF-19); botón de `#encargos` a `#contacto` (RF-21). Del
+  hero Cristal (T7b): texto del H1 en el HTML (RF-43); un `canvas` con
+  `aria-hidden="true"` (RF-44); un enlace a `/topnote` con el nombre
+  accesible de `textos.md` que contiene el SVG de reserva con
+  `aria-hidden="true"` y `focusable="false"` (RF-45, RF-52); presupuesto de
+  JS de «Rendimiento del hero», con una autocomprobación de la suma.
+
+### Hero Cristal (T7b)
+Se lleva del prototipo pulido solo el hero: el marcado de
+`src/pages/prueba/cristal.astro` pasa a `src/pages/index.astro`, sus
+reglas de `src/styles/prueba-cristal.css` a `src/styles/portada.css` y
+`src/components/prueba/cristal.js` a un módulo propio (por ejemplo
+`src/scripts/frasco.js`) que se importa en un `<script>` de la portada.
+Cambios respecto al prototipo de hoy: nombre accesible de `textos.md`;
+`webglcontextlost` muestra el SVG (RF-52); la sombra del SVG con una mezcla
+de la paleta en lugar de `rgba(23, 26, 34, .18)`, que `terceros` rechaza;
+la deriva sin parada, como en el prototipo (duda 14); los dos pendientes de la Estilista (casos
+límite).
 - **`tests/proyectos.test.mjs`.** El orden esperado de RF-13 escrito en la
   prueba; rótulos y orden de las secciones de RF-33 por página; como mucho
   tres decisiones por página en el HTML (RF-34); recuento de palabras del
@@ -501,3 +700,8 @@ el navegador.
 ## Estado
 Aprobada por Hugo el 17/12/2026. Las dudas que bloquean siguen abiertas y
 frenan solo las tareas que indican.
+
+Añadido el 17/12/2026 y **pendiente de aprobación**: el hero «Cristal»
+(D13, RF-42 a RF-55, «Rendimiento del hero», dudas 14 a 18, T7b y su
+apartado de `textos.md`). La elección del prototipo es de Hugo; lo que
+falta aprobar es cómo queda escrito.
