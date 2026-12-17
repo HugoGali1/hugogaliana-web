@@ -98,8 +98,7 @@ con los ajustes de `tasks.md`, y las dos specs se cierran y se fusionan en
 - H3: Como cliente posible quiero saber qué tipo de encargos hace y qué
   pasos seguiremos, y escribirle desde ahí.
 - H4: Como visitante de un proyecto quiero leer en unos minutos el
-  problema, qué hace, con qué está hecho, las decisiones y lo que Hugo
-  cambiaría.
+  problema, qué hace, con qué está hecho y las decisiones.
 - H5: Como cualquier visitante quiero que lo que leo sea comprobable y no
   suene a texto de relleno.
 
@@ -231,8 +230,7 @@ con los ajustes de `tasks.md`, y las dos specs se cierran y se fusionan en
 - RF-33: EL SISTEMA mostrará en cada página de proyecto las secciones con
   los rótulos y el orden de `textos.md`: «El problema» (en Aperture, «El
   encargo»), «Qué hace», «Pruébalo tú» (solo Brasa y Ascuas),
-  «Tecnología», «Decisiones» y «Qué cambiaría» (en Aperture y PiezaxPieza,
-  solo si Hugo da el texto, RF-3).
+  «Tecnología» y «Decisiones». No hay sección «Qué cambiaría» (D11).
 - RF-34: SI una entrada de proyecto tiene más de tres decisiones, ENTONCES
   EL SISTEMA fallará la construcción con un mensaje que nombra el proyecto y
   el campo.
@@ -280,9 +278,6 @@ con los ajustes de `tasks.md`, y las dos specs se cierran y se fusionan en
 ## Casos límite
 - Hugo no responde a un `[CONFIRMAR]`: se publica la alternativa de la
   marca (RF-3) y la prueba impide que la marca llegue a `dist/` (RF-30).
-- Aperture o PiezaxPieza sin «Qué cambiaría»: la página queda sin esa
-  sección. La prueba de rótulos (RF-33) la admite como opcional solo en esas
-  dos.
 - Un proyecto nuevo añadido a la colección: su página debe cumplir RF-33,
   RF-34 y RF-37. La entradilla de proyectos no da un número de proyectos,
   así que no se queda vieja.
@@ -366,6 +361,9 @@ para su aprobación con la spec:
   no se enseña.
 - **D10. Privacidad sin cambios.** La casilla habla de presupuesto, lo que
   encaja con los encargos, y coincide con la política actual.
+- **D11. Sin apartado «Qué cambiaría».** Se quita de las cuatro páginas de
+  proyecto (decisión de Hugo, 17/12/2026). Motivo: decir qué cambiaría da
+  desconfianza cuando puede cambiarlo cuando quiera.
 
 ## Dudas abiertas
 Numeradas. Las marcadas **bloquea** impiden cerrar la tarea indicada con
@@ -386,9 +384,8 @@ Hugo no dice otra cosa.
 5. **Bloquea T8.** ¿En qué año terminaste el grado? ¿Quieres un detalle
    personal en «Quién soy»? Ninguno de los dos es obligatorio.
 6. **Bloquea T8.** ¿Top Note y PiezaxPieza los hiciste por tu cuenta?
-7. **Bloquea T3 a T6.** «Qué cambiaría» de cada proyecto. Hay una propuesta
-   para Brasa y Ascuas, Top Note y PiezaxPieza sacada de sus propias
-   decisiones; Aperture no tiene ninguna.
+7. **Resuelta el 17/12/2026: el apartado se quita.** «Qué cambiaría» de cada
+   proyecto (ver D11).
 8. **Bloquea T5.** Top Note: ¿la preparación del catálogo usa Python y
    está en el repositorio de GitHub? ¿De dónde salen los datos? (La demo
    enlaza a fichas de Fragrantica y Parfumo.)
@@ -424,8 +421,8 @@ pruebas.
 - `decisions.items` con `.max(3)` y mensaje que nombra el campo (RF-34).
   Se activa en la tarea que deja las cuatro entradas con tres decisiones o
   menos.
-- Sin otros cambios de campos. «Qué cambiaría» es una sección más con un
-  bloque `text`; los rótulos los comprueba la prueba (RF-33).
+- Sin otros cambios de campos. Los rótulos los comprueba la prueba (RF-33);
+  no hay sección «Qué cambiaría» (D11).
 
 ### Entradas (`src/content/proyectos/*.yaml`)
 - `order`: Brasa y Ascuas 1, Aperture 2, Top Note 3, PiezaxPieza 4.

@@ -50,16 +50,15 @@ palabras (RF-37) de `proyectos`. Verificación común: texto y metas
 cotejados con `textos.md`; tarjeta de la portada cotejada; 390 px y
 escritorio; `npm test` en verde.
 
-- [ ] T3 · Brasa y Ascuas (§2.1). Bloqueada por la duda 7.
+- [ ] T3 · Brasa y Ascuas (§2.1).
 - [ ] T4 · Aperture Technologies (§2.2): etiqueta nueva (RF-38), sin
-      «cliente». Bloqueada por las dudas 7 y 12 (la 12 tiene valor por
-      defecto).
+      «cliente». Bloqueada por la duda 12 (tiene valor por defecto).
 - [ ] T5 · Top Note (§2.3): fuera «+30.000», «136 KB» y «−2,8 MB».
-      Bloqueada por las dudas 7 y 8.
+      Bloqueada por la duda 8.
 - [ ] T6 · PiezaxPieza (§2.4), como proyecto menor (D3): cifras 58, 7, 72
       y «más de 300»; sin «Cómo lo construí» ni «agentes». Activa
       `.max(3)` en las decisiones (RF-34), porque ya cumplen las cuatro.
-      Bloqueada por las dudas 7 y 10 (la 10 tiene valor por defecto).
+      Bloqueada por la duda 10 (tiene valor por defecto).
       Verificación añadida: una entrada con cuatro decisiones rompe la
       construcción con un mensaje que nombra el proyecto y el campo (y se
       deshace).

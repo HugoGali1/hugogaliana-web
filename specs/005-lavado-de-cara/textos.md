@@ -40,7 +40,7 @@ accesibles, por ejemplo), que además se enseña a Hugo en el preview.
 5. **Frases de longitud variada y verbos sencillos.** Si una frase no se
    diría hablando, se reescribe.
 6. **Lo que solo yo sabría.** Decisiones con lo que costaron («A cambio»),
-   fallos medidos y lo que cambiaría.
+   fallos medidos.
 7. **La IA, una vez.** En toda la web se nombra como herramienta solo en el
    paso 4 de «Cómo trabajo». En Top Note se nombra con naturalidad, porque
    es el producto. En ningún otro sitio (salvo la lista de servicios de
@@ -94,8 +94,8 @@ y apps.
 ### Proyectos (cabecera)
 
 - Titular: Proyectos.
-- Texto: Todos están en línea. En la página de cada uno cuento el problema,
-  las decisiones que tomé y lo que cambiaría.
+- Texto: Todos están en línea. En la página de cada uno cuento el problema
+  y las decisiones que tomé.
 
 Las tarjetas toman su etiqueta, texto, rasgos y enlaces de la entrada de
 cada proyecto (sección 2). Rótulos de las tarjetas, sin cambios: «Ver el
@@ -224,7 +224,6 @@ Rótulos fijos de las secciones, en este orden:
 3. «Pruébalo tú» (solo Brasa y Ascuas).
 4. «Tecnología».
 5. «Decisiones» (como mucho tres, cada una con su «A cambio» si lo tiene).
-6. «Qué cambiaría».
 
 Tabla «Qué es / Mi papel / Tecnología / Estado», ruta «Proyectos /
 <nombre>» y banda «Siguiente proyecto»: sin cambios de forma. Textos
@@ -234,9 +233,9 @@ la sección que se indica.
 Longitud objetivo del cuerpo (entradilla, tabla, secciones y banda final):
 400 a 600 palabras; Brasa y Ascuas, hasta 700; Aperture, desde 300, porque
 no se rellena sin datos; PiezaxPieza, de 250 a 450 (D3 de la spec).
-Recuento aproximado de estos textos: Brasa y Ascuas, unas 700; Aperture,
-unas 370 (más lo que añadan los `[CONFIRMAR]`); Top Note, unas 580;
-PiezaxPieza, unas 390.
+Recuento aproximado de estos textos: Brasa y Ascuas, unas 675; Aperture,
+unas 370 (más lo que añadan los `[CONFIRMAR]`); Top Note, unas 555;
+PiezaxPieza, unas 375.
 
 ### 2.1 Brasa y Ascuas
 
@@ -338,12 +337,6 @@ que funciona en el navegador y se puede empaquetar para iOS y Android.
    entra un modo simulado, para que la demo no se quede parada en el paso de
    pagar.
 
-**06 Qué cambiaría**
-
-Haría que el QR cambiara con cada sesión, para que una foto del código no
-sirva para abrir la mesa desde fuera. [CONFIRMAR: si cambiarías algo más;
-si no, se queda esta frase sola.]
-
 **Banda final**
 - Titular: El código está en GitHub.
 - Texto: La app del cliente y del personal, y la API.
@@ -426,12 +419,6 @@ alojarla cuesta poco y no hay nada que mantener detrás.
 2. **El logo, en CSS.** Dibujé el símbolo de Aperture con un cuadrado de
    degradado y un marco por dentro. Se ve nítido en cualquier pantalla y,
    para cambiarle el color, se toca una línea.
-
-**05 Qué cambiaría**
-
-[CONFIRMAR: qué cambiarías de la web de Aperture si la hicieras hoy, en una
-o dos frases. Si no lo das, la sección se quita y la página queda con
-cuatro secciones; es la única excepción a los rótulos fijos.]
 
 **Banda final**
 - Titular: La web sigue publicada.
@@ -532,12 +519,6 @@ Botón del aviso: Abrir la demo ↗
    enviarlos al modelo y después no casaban con el catálogo. Antes del
    arreglo llegaban 0 de 8; después, 8 de 8.
 
-**05 Qué cambiaría**
-
-Encendería las cuentas de usuario, que ya están hechas y apagadas en la
-demo, para que los favoritos no se queden en un solo navegador.
-[CONFIRMAR: que esto es lo que cambiarías; si no, tu frase.]
-
 **Banda final**
 - Titular: El código está en GitHub.
 - Texto: El buscador y el servidor. [CONFIRMAR: si el repositorio incluye
@@ -630,14 +611,6 @@ incluido el comparador en un navegador sin ventana.
    pide diez ventas en los últimos 30 días. Cada ficha enlaza a Amazon para
    ver el precio del momento.
    A cambio: el precio se mira fuera de la web.
-
-**05 Qué cambiaría**
-
-[CONFIRMAR: qué cambiarías, en una o dos frases. Propuesta a partir de la
-decisión de los precios: «Si tuviera ventas, usaría la API de afiliados
-para enseñar el precio en cada ficha.» Si no das ninguna, se usa la
-propuesta solo si la apruebas; si no, la sección se quita, como en
-Aperture.]
 
 **Banda final**
 - Titular: La demo está publicada.
