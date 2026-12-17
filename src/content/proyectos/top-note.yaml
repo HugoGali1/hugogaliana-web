@@ -2,10 +2,10 @@
 # los trae, de la página que había en public/proyectos/ (RF-12, RF-13).
 # En los párrafos: **negrita**, [texto](enlace) y `código`.
 name: "Top Note"
-order: 4
+order: 3
 tag: "Con inteligencia artificial"
 domain: "hugogaliana.com/topnote"
-color: "bg"
+color: "ink"
 summary: "Un buscador de perfumes que entiende lo que le pides con tus palabras y te recomienda con razones. La misma idea sirve para cualquier catálogo de productos."
 lead: "Un buscador de perfumes que entiende lo que le pides con tus palabras. Escribes «algo amaderado y cálido para el invierno, parecido a Baccarat Rouge» y te devuelve una selección razonada: qué notas tiene cada uno y por qué encaja contigo."
 facts:

@@ -21,7 +21,7 @@ const entries = readdirSync(CONTENT)
   .map((f) => {
     const text = readFileSync(join(CONTENT, f), 'utf8');
     const field = (k) => text.match(new RegExp(`^${k}:\\s*"?([^"\\n]+)"?\\s*$`, 'm'))?.[1];
-    return { slug: f.replace(/\.yaml$/, ''), order: Number(field('order')), name: field('name'), tag: field('tag') };
+    return { slug: f.replace(/\.yaml$/, ''), order: Number(field('order')), name: field('name'), tag: field('tag'), color: field('color') };
   })
   .sort((a, b) => a.order - b.order);
 
@@ -94,6 +94,54 @@ test('solo Brasa y Ascuas lleva «Proyecto principal» (RF-45)', () => {
     const tag = header.match(/<p class="tag">([^<]*)<\/p>/)?.[1];
     assert.equal(tag, e.tag, `${e.slug}: la etiqueta de la cabecera no es la de su entrada`);
   }
+});
+
+/* Orden fijado a mano (RF-13): el de la coleccion, el de los paneles de la portada
+   y el de los enlaces del pie tienen que coincidir con el. */
+const EXPECTED_ORDER = ['brasa-y-ascuas', 'aperture', 'top-note', 'piezaxpieza'];
+
+/* Colores fijados a mano (RF-14): acento, papel, tinta y fondo. */
+const EXPECTED_COLOR = {
+  'brasa-y-ascuas': 'accent',
+  aperture: 'paper',
+  'top-note': 'ink',
+  piezaxpieza: 'bg',
+};
+
+test('el orden de la coleccion, de la portada y del pie es el esperado (RF-13)', () => {
+  assert.deepEqual(entries.map((e) => e.slug), EXPECTED_ORDER, 'el campo order de la coleccion no da el orden esperado');
+
+  /* Paneles de la portada: <article class="pj k-<color>" aria-labelledby="pj-<slug>">, en su orden. */
+  const index = read('index.html');
+  const panels = [...index.matchAll(/<article class="pj k-[a-z]+" aria-labelledby="pj-([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(panels, EXPECTED_ORDER, 'los paneles de la portada no salen en el orden esperado');
+
+  /* Enlaces del pie a /proyectos/<slug>, sin repetir, en el orden en que aparecen. */
+  const footerSlugs = [...footerOf(index).matchAll(/href="\/proyectos\/([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(footerSlugs)], EXPECTED_ORDER, 'los enlaces del pie no salen en el orden esperado');
+});
+
+test('cada proyecto lleva el color de RF-14 y su panel de la portada lo pinta (RF-14)', () => {
+  const colors = Object.fromEntries(entries.map((e) => [e.slug, e.color]));
+  assert.deepEqual(colors, EXPECTED_COLOR, 'el campo color de la coleccion no es el esperado');
+
+  /* La clase k-<color> es la que pinta el panel (src/components/Proyectos.astro, portada.css). */
+  const panels = [...read('index.html').matchAll(/<article class="pj k-([a-z]+)" aria-labelledby="pj-([^"]+)"/g)];
+  for (const [, cls, slug] of panels) {
+    assert.equal(cls, EXPECTED_COLOR[slug], `${slug}: su panel lleva la clase k-${cls}, deberia ser k-${EXPECTED_COLOR[slug]}`);
+  }
+
+  /* Dos paneles seguidos no comparten color, ni son los dos claros (papel y fondo). */
+  const light = new Set(['paper', 'bg']);
+  const slugs = panels.map(([, , slug]) => slug);
+  slugs.forEach((a, i) => {
+    const b = slugs[i + 1];
+    if (!b) return;
+    const ca = EXPECTED_COLOR[a];
+    const cb = EXPECTED_COLOR[b];
+    assert.notEqual(ca, cb, `${a} y ${b} son paneles seguidos del mismo color`);
+    assert.ok(!(light.has(ca) && light.has(cb)), `${a} y ${b} son dos paneles claros seguidos`);
+  });
 });
 
 test('cada pagina de proyecto tiene su nombre como H1 y su ruta en el mapa del sitio', () => {

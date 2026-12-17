@@ -2,10 +2,10 @@
 # los trae, de la página que había en public/proyectos/ (RF-12, RF-13).
 # En los párrafos: **negrita**, [texto](enlace) y `código`.
 name: "PiezaxPieza"
-order: 2
+order: 4
 tag: "Proyecto personal"
 domain: "piezaxpieza.hugogaliana.com"
-color: "ink"
+color: "bg"
 summary: "Una web que ayuda a elegir componentes de PC. Cada pieza tiene su ficha, con las fuentes de sus datos, y un comparador las enfrenta cara a cara. Está pensada para ganar comisiones como afiliado de Amazon.es. Toda la web se genera desde un único catálogo, así que añadir un producto no obliga a rehacer páginas a mano."
 chips:
   - "Comparador cara a cara"

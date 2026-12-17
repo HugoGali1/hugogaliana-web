@@ -34,7 +34,7 @@ cierre conjunto (D8).
       (comparar el texto de `dist/` antes y después); un aviso con un campo
       inválido rompe la construcción con un mensaje claro (y se deshace);
       `npm test` en verde.
-- [ ] T2 · Orden y colores: `order` y `color` de las cuatro entradas
+- [x] T2 · Orden y colores: `order` y `color` de las cuatro entradas
       (RF-13, RF-14); orden esperado y colores en `proyectos.test.mjs`.
       Verificación: portada, pie y cadena «Siguiente proyecto» en el orden
       Brasa y Ascuas, Aperture, Top Note, PiezaxPieza, cerrando el ciclo;
