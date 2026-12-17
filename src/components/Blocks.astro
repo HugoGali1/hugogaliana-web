@@ -1,6 +1,6 @@
 ---
 /* Bloques del cuerpo de una sección de proyecto (RF-48): textos, cifras,
-   columnas, lista técnica y decisiones. Los textos admiten **negrita**,
+   columnas, lista técnica, decisiones, avisos y listas simples. Los textos admiten **negrita**,
    [enlaces](url) y `código` (src/lib/rich.ts). */
 import type { Project } from '../lib/projects';
 import { rich } from '../lib/rich';
@@ -9,6 +9,7 @@ interface Props {
   blocks: Project['data']['sections'][number]['blocks'];
 }
 const { blocks } = Astro.props;
+const ext = (href: string) => (/^https?:/.test(href) || href.startsWith('/topnote') ? { target: '_blank', rel: 'noopener' } : {});
 ---
 {blocks.map((block) => {
   switch (block.type) {
@@ -46,6 +47,17 @@ const { blocks } = Astro.props;
           ))}
         </dl>
       );
+    case 'note':
+      return (
+        <>
+          <p class="note" set:html={rich(block.text)} />
+          {block.action && (
+            <p class="actions"><a class="btn" href={block.action.href} {...ext(block.action.href)}>{block.action.label}</a></p>
+          )}
+        </>
+      );
+    case 'list':
+      return <ul class="txt-list">{block.items.map((i) => <li set:html={rich(i)} />)}</ul>;
     case 'decisions':
       return (
         <div class="decisions">

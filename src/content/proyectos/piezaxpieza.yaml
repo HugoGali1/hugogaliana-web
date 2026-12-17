@@ -141,7 +141,8 @@ sections:
       - type: "text"
         paragraphs:
           - "Antes de publicar, 470 comprobaciones automáticas generan la web en una carpeta temporal y la revisan entera: los datos, el HTML y, en un navegador Chromium sin ventana, lo que hace el JavaScript (el comparador, la ordenación y el menú en escritorio y en móvil). Si falta el navegador, las pruebas no se saltan: fallan."
-note: "La demo va sin enlaces de afiliado: los botones de compra llevan a la ficha del producto en Amazon.es, sin comisión."
+      - type: note
+        text: "La demo va sin enlaces de afiliado: los botones de compra llevan a la ficha del producto en Amazon.es, sin comisión."
 cta:
   title: "La demo, abierta."
   text: "Las 76 páginas, el comparador y las guías de compra, tal como salen del generador."

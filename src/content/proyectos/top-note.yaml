@@ -130,10 +130,11 @@ sections:
           - title: "Medir antes de dar algo por arreglado"
             paragraphs:
               - "Algunas recomendaciones desaparecían sin error. La causa: los identificadores largos se recortaban al enviarlos al modelo y luego no casaban con el catálogo. Antes del arreglo sobrevivían 0 de 8; después, 8 de 8."
-note: "La demo pública corre sobre 5.000 de los perfumes y sin cuentas de usuario: tus favoritos e historial se guardan solo en tu navegador. No escribas datos personales en la búsqueda, que se envía a Google Gemini."
-noteAction:
-  href: "/topnote"
-  label: "Abrir la demo ↗"
+      - type: note
+        text: "La demo pública corre sobre 5.000 de los perfumes y sin cuentas de usuario: tus favoritos e historial se guardan solo en tu navegador. No escribas datos personales en la búsqueda, que se envía a Google Gemini."
+        action:
+          href: "/topnote"
+          label: "Abrir la demo ↗"
 cta:
   title: "El código, a la vista."
   text: "El buscador, la preparación del catálogo y el servidor están publicados en GitHub."

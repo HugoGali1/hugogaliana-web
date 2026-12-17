@@ -42,6 +42,10 @@ const block = z.discriminatedUnion('type', [
     type: z.literal('stack'),
     items: z.array(z.object({ term: text, value: text, detail: text.optional() })).min(1),
   }),
+  /* Aviso con botón opcional (RF-35) */
+  z.object({ type: z.literal('note'), text, action: link.optional() }),
+  /* Lista simple */
+  z.object({ type: z.literal('list'), items: z.array(text).min(1) }),
   z.object({
     type: z.literal('decisions'),
     items: z.array(z.object({
@@ -97,8 +101,6 @@ const proyectos = defineCollection({
       personProperty: z.enum(['author', 'creator']),
     }),
     sections: z.array(z.object({ title: text, blocks: z.array(block).min(1) })).min(1),
-    note: text.optional(),
-    noteAction: link.optional(),
     /* Banda de llamada a la acción del final (RF-50) */
     cta: z.object({ title: text, text, href: text, label: text }),
     /* Última modificación, para el mapa del sitio (RF-67) */

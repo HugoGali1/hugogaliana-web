@@ -163,10 +163,11 @@ sections:
           - kicker: "Paso 3"
             title: "Abre la administración"
             text: "Las métricas del día se mueven con lo que acabas de pedir."
-note: "Los pagos van con Stripe en modo de prueba: no se cobra nada. Para pagar, usa la tarjeta `4242 4242 4242 4242` con cualquier fecha futura y cualquier CVC."
-noteAction:
-  href: "https://buffet.hugogaliana.com"
-  label: "Abrir la demo ↗"
+      - type: note
+        text: "Los pagos van con Stripe en modo de prueba: no se cobra nada. Para pagar, usa la tarjeta `4242 4242 4242 4242` con cualquier fecha futura y cualquier CVC."
+        action:
+          href: "https://buffet.hugogaliana.com"
+          label: "Abrir la demo ↗"
 cta:
   title: "El código, a la vista."
   text: "La app de cliente y personal y la API están publicadas en GitHub, con su documentación."

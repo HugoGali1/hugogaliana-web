@@ -99,10 +99,6 @@ const links = [d.links.live, d.links.code].filter((l) => l !== undefined);
         <h2 id={`s${i + 1}`}>{s.title}</h2>
         <div class="sec-content">
           <Blocks blocks={s.blocks} />
-          {i === d.sections.length - 1 && d.note && <p class="note" set:html={rich(d.note)} />}
-          {i === d.sections.length - 1 && d.noteAction && (
-            <p class="actions"><a class="btn" href={d.noteAction.href} {...ext(d.noteAction.href)}>{d.noteAction.label}</a></p>
-          )}
         </div>
       </div>
     </section>

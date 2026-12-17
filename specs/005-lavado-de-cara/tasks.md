@@ -24,7 +24,7 @@ cierre conjunto (D8).
 
 ## Base, sin cambio visible
 
-- [ ] T1 · Esquema: bloques `note` y `list` en `src/content.config.ts`;
+- [x] T1 · Esquema: bloques `note` y `list` en `src/content.config.ts`;
       `Blocks.astro` los pinta; `[slug].astro` deja de pintar `note` y
       `noteAction` al final; los avisos actuales de Brasa y Ascuas y Top
       Note pasan a bloques `note` en la misma sección donde se ven hoy.
