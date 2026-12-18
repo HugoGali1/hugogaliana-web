@@ -152,3 +152,60 @@ test('cada pagina de proyecto tiene su nombre como H1 y su ruta en el mapa del s
     assert.ok(sitemap.includes(`<loc>https://hugogaliana.com/proyectos/${e.slug}</loc>`), `${e.slug}: falta en sitemap.xml`);
   }
 });
+
+/* Paginas de proyecto ya revisadas con los textos de la spec 005 (RF-33, RF-34,
+   RF-37). Cada tarea T3 a T6 anade su slug aqui; desaparece en la T11. */
+const REVISADAS = ['brasa-y-ascuas'];
+
+/* Rotulos fijos y orden de las secciones (RF-33): «El problema» (en Aperture,
+   «El encargo»), «Qué hace», «Pruébalo tú» (solo Brasa y Ascuas),
+   «Tecnología» y «Decisiones». Sin rotulos opcionales. */
+function expectedSections(slug) {
+  return [
+    slug === 'aperture' ? 'El encargo' : 'El problema',
+    'Qué hace',
+    ...(slug === 'brasa-y-ascuas' ? ['Pruébalo tú'] : []),
+    'Tecnología',
+    'Decisiones',
+  ];
+}
+
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ');
+
+/* Palabras del cuerpo: <main> sin la ruta ni la banda «Siguiente proyecto» (RF-37). */
+export function bodyWords(html) {
+  const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? '';
+  const text = main
+    .replace(/<nav[\s\S]*?<\/nav>/gi, ' ')
+    .replace(/<section[^>]*aria-labelledby="next-h"[\s\S]*?<\/section>/i, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  return decode(text).split(/\s+/).filter(Boolean).length;
+}
+
+test('autocomprobacion: el recuento de palabras ignora etiquetas, ruta y siguiente proyecto', () => {
+  const html = '<main><nav><ol><li>Proyectos</li></ol></nav><p>uno <b>dos</b> tres</p><section aria-labelledby="next-h"><p>no cuenta</p></section></main>';
+  assert.equal(bodyWords(html), 3);
+});
+
+test('las paginas revisadas llevan sus secciones con los rotulos y el orden de textos.md (RF-33)', () => {
+  for (const slug of REVISADAS) {
+    const html = read(pageOf(slug));
+    const titles = [...html.matchAll(/<section class="sec [^"]*" aria-labelledby="s\d+">[\s\S]*?<h2 id="s\d+">([^<]*)<\/h2>/g)].map((m) => decode(m[1]));
+    assert.deepEqual(titles, expectedSections(slug), `${slug}: rotulos u orden de las secciones`);
+  }
+});
+
+test('las paginas revisadas tienen como mucho tres decisiones (RF-34)', () => {
+  for (const slug of REVISADAS) {
+    const n = (read(pageOf(slug)).match(/<div class="decision">/g) ?? []).length;
+    assert.ok(n >= 1 && n <= 3, `${slug}: ${n} decisiones (de una a tres)`);
+  }
+});
+
+test('el cuerpo de las paginas revisadas tiene entre 300 y 750 palabras (RF-37)', () => {
+  for (const slug of REVISADAS) {
+    const n = bodyWords(read(pageOf(slug)));
+    assert.ok(n >= 300 && n <= 750, `${slug}: ${n} palabras (de 300 a 750)`);
+  }
+});

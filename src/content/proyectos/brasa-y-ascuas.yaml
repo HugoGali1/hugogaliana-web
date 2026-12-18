@@ -1,23 +1,23 @@
-# Proyecto: Brasa y Ascuas. Textos de specs/004-rediseno-y-astro/textos.md y, donde no
-# los trae, de la página que había en public/proyectos/ (RF-12, RF-13).
+# Proyecto: Brasa y Ascuas. Textos de specs/005-lavado-de-cara/textos.md (§2.1) y, donde
+# no los trae, los que ya publicaba la rama (RF-1, RF-2).
 # En los párrafos: **negrita**, [texto](enlace) y `código`.
 name: "Brasa y Ascuas"
 order: 1
 tag: "Mi trabajo de fin de grado · Proyecto principal"
 domain: "buffet.hugogaliana.com"
 color: "accent"
-summary: "Un sistema para que un restaurante de buffet tome pedidos sin papel ni idas y venidas. El cliente escanea el QR de su mesa, pide y paga desde el móvil, y el pedido aparece al instante en la cocina. Lo construí de cero."
+summary: "Sistema de pedidos para un restaurante de buffet. El cliente escanea el QR de su mesa, pide y paga desde el móvil, y el pedido sale en la pantalla de cocina."
 chips:
   - "Pedidos por QR"
   - "Pago con tarjeta y móvil (Stripe)"
-  - "Cocina avisada al instante"
+  - "Avisos a cocina al momento"
   - "Panel para el dueño"
-lead: "Un sistema de pedidos completo para un restaurante de buffet libre. El cliente escanea el QR de su mesa, pide y paga desde el móvil, y el pedido llega al instante a la pantalla de cocina. Lo construí de cero, con todas sus partes."
+lead: "Sistema de pedidos para un restaurante de buffet libre. El cliente pide y paga desde el móvil. En cocina, cada pedido aparece en una pantalla, y el dueño sigue las ventas del día en un panel."
 facts:
   - term: "Qué es"
     value: "Pedidos, cocina y cobro para restaurante"
   - term: "Mi papel"
-    value: "Todo: diseño, pantallas, funcionamiento interno y publicación."
+    value: "Todo: diseño, pantallas, servidor y publicación"
   - term: "Tecnología"
     value: "Ionic · Angular · NestJS · MongoDB"
   - term: "Estado"
@@ -43,9 +43,9 @@ links:
     cardLabel: "Ver el código en GitHub ↗"
 seo:
   title: "Brasa y Ascuas · Pedidos por QR para restaurantes · Hugo Galiana"
-  description: "Sistema de pedidos para un restaurante de buffet: el cliente pide y paga desde el móvil con el QR de su mesa y la cocina recibe el pedido al instante. Hecho de cero por Hugo Galiana."
+  description: "Sistema de pedidos para un restaurante de buffet: el cliente pide y paga desde el móvil con el QR de su mesa y la cocina recibe el pedido en su pantalla. Trabajo de fin de grado de Hugo Galiana."
   ogTitle: "Brasa y Ascuas · Pedidos por QR para restaurantes"
-  ogDescription: "Pedir y pagar desde el móvil con un QR; la cocina lo recibe al instante. Construido de cero por Hugo Galiana."
+  ogDescription: "Pedir y pagar desde el móvil con el QR de la mesa, y la cocina lo recibe en su pantalla. Un proyecto de Hugo Galiana."
   ogImage: "https://hugogaliana.com/assets/shot-buffet-panel.jpg"
   ogImageAlt: "Panel de cocina de Brasa y Ascuas con los pedidos de cada mesa en tiempo real"
 structuredData:
@@ -64,60 +64,64 @@ sections:
     blocks:
       - type: "text"
         paragraphs:
-          - "En un buffet libre con carta, el camarero pasa la noche yendo y viniendo: toma nota, la lleva a cocina, vuelve para preguntar el punto de la carne y, al final, calcula a mano qué entra en el precio del buffet y qué se cobra aparte. Cada paso es una oportunidad para un error y un rato que no se dedica a atender."
-      - type: "text"
-        paragraphs:
-          - "La idea era quitar ese recorrido de en medio: que el pedido viaje solo de la mesa a la cocina, que la cuenta se calcule sola y que el dueño vea cómo va la noche sin preguntar a nadie."
-  - title: "Lo que construí"
+          - "En un buffet libre con carta, el camarero toma nota, la lleva a cocina, vuelve para preguntar el punto de la carne y al final calcula a mano qué entra en el precio del buffet y qué se cobra aparte. En cada paso se puede equivocar, y es tiempo que no pasa atendiendo."
+          - "Quería que el pedido llegara solo de la mesa a la cocina, que la cuenta se calculara sola y que el dueño viera cómo va la noche sin preguntar a nadie."
+  - title: "Qué hace"
     blocks:
       - type: "text"
         paragraphs:
-          - "Una sola aplicación con tres caras, una para cada persona que la usa. Cada una ve solo lo que necesita."
+          - "Es una sola aplicación. Cada papel (cliente, cocina, camarero y administrador) entra con su acceso y ve solo lo suyo. Estas son las tres vistas principales."
       - type: "columns"
         items:
           - kicker: "Cliente"
             title: "Pide y paga desde la mesa"
             items:
-              - "Un QR fijo por mesa: al escanearlo se abre la sesión, o te unes a la de tus acompañantes."
-              - "Eliges tarifa de buffet y la carta te marca qué entra y qué es extra."
-              - "Punto de cocción solo en los platos a la brasa."
-              - "Aviso en el móvil cuando tu plato está listo."
-              - "Pago con tarjeta, Apple Pay, Google Pay o Bizum, con propina y valoración."
+              - "Un QR fijo por mesa: al escanearlo abres la sesión o te unes a la de tus acompañantes."
+              - "Eliges la tarifa de buffet y la carta marca qué entra y qué es extra."
+              - "Un aviso en el móvil cuando tu plato está listo."
+              - "Pago con tarjeta, Apple Pay, Google Pay o Bizum."
               - "En español y en inglés."
           - kicker: "Cocina"
-            title: "Las comandas entran solas"
+            title: "Los pedidos entran solos"
             items:
-              - "Cada pedido nuevo suena, parpadea y cambia el título de la pestaña, aunque esté en segundo plano."
+              - "Cada pedido nuevo suena y cambia el título de la pestaña, aunque esté en segundo plano."
               - "Estados por plato con el lenguaje de cocina: «Poner en brasa», «Servir»."
-              - "Las bebidas se saltan los pasos intermedios."
-              - "Si se cae la red, se reconecta sola sin recargar."
-              - "Avisos de mesa: llamar al camarero, pedir la cuenta, para llevar."
+              - "Si se cae la red, se reconecta sola sin recargar la página."
           - kicker: "Administración"
-            title: "El negocio, en directo"
+            title: "La noche, en un panel"
             items:
-              - "Mesas, platos y tarifas, con precios editables en la propia tabla."
-              - "Apagar un plato agotado y que cocina y carta lo sepan al momento."
-              - "Pedidos e ingresos del día, mesas activas y valoración media."
-              - "Platos y buffets más vendidos, y las últimas opiniones."
-  - title: "Por dentro (para quien quiera el detalle técnico)"
+              - "Mesas, platos y tarifas, con los precios editables en la propia tabla."
+              - "Si se agota un plato, se apaga y la cocina y la carta lo saben al momento."
+              - "Pedidos, ingresos y valoración media del día."
+  - title: "Pruébalo tú"
     blocks:
       - type: "text"
         paragraphs:
-          - "La aplicación del cliente y la del personal comparten código: una sola base en Ionic y Angular que funciona en el navegador y puede empaquetarse para iOS y Android. Detrás hay una API en NestJS sobre MongoDB, y el tiempo real va por Socket.io, con una sala por mesa para que cada aviso llegue solo a quien le toca."
+          - "La demo es una visita guiada en tres pasos: siéntate en una mesa, abre la cocina y abre la administración. Cada paso se abre en una pestaña, así que puedes pedir como cliente y ver cómo el pedido entra en cocina y cambia las cifras del día."
+      - type: note
+        text: "Los pagos van con Stripe en modo de prueba y no se cobra nada. Para pagar, usa la tarjeta `4242 4242 4242 4242` con cualquier fecha futura y cualquier CVC."
+        action:
+          href: "https://buffet.hugogaliana.com"
+          label: "Abrir la demo ↗"
+  - title: "Tecnología"
+    blocks:
+      - type: "text"
+        paragraphs:
+          - "La app del cliente y la del personal comparten una base en Ionic y Angular que funciona en el navegador y se puede empaquetar para iOS y Android."
       - type: "stack"
         items:
           - term: "Interfaz"
             value: "Ionic 8 + Angular 20"
-            detail: "rutas con carga diferida, guards por rol"
+            detail: "rutas con carga diferida, acceso por rol"
           - term: "API"
             value: "NestJS 11"
-            detail: "DTOs validados en cada endpoint, documentación Swagger"
+            detail: "datos validados en cada endpoint, documentación Swagger"
           - term: "Datos"
             value: "MongoDB con Mongoose"
-            detail: "agregaciones para las métricas del panel"
+            detail: "agregaciones para las cifras del panel"
           - term: "Tiempo real"
             value: "Socket.io"
-            detail: "salas por sesión, reingreso automático al reconectar"
+            detail: "una sala por mesa, vuelve a entrar sola al reconectar"
           - term: "Acceso"
             value: "JWT + Passport"
             detail: "cliente, cocina, camarero y administrador"
@@ -125,52 +129,25 @@ sections:
             value: "Stripe Payment Element + webhook"
           - term: "Pruebas"
             value: "Jest"
-            detail: "las reglas de cobro del buffet, cubiertas"
-  - title: "Decisiones que tomé, y por qué"
+            detail: "las reglas de cobro del buffet"
+  - title: "Decisiones"
     blocks:
-      - type: "text"
-        paragraphs:
-          - "Lo interesante de un proyecto así no es la lista de tecnologías, sino lo que eliges cuando dos cosas razonables chocan."
       - type: "decisions"
         items:
-          - title: "Un QR fijo por mesa, no uno por comida"
+          - title: "Un QR fijo por mesa"
             paragraphs:
-              - "El restaurante imprime los códigos una vez y se olvida. Si la mesa ya está abierta, quien escanea se une a ella, así que los que llegan tarde piden en la misma cuenta."
-            tradeoff: "A cambio: cualquiera con la foto del QR podría abrir sesión. Lo frena que hay que estar sentado en la mesa; los QR por sesión quedan como mejora."
+              - "El restaurante imprime los códigos una vez. Si la mesa ya está abierta, quien escanea se une a ella, así que quien llega tarde pide en la misma cuenta."
+            tradeoff: "A cambio: cualquiera con una foto del QR podría abrir sesión. Lo frena que hay que estar sentado en la mesa."
           - title: "La cuenta la calcula el servidor"
             paragraphs:
               - "Para cada plato, el servidor decide si lo cubre el buffet o se cobra aparte. El móvil solo enseña el resultado, así que nadie puede cambiar un precio desde su teléfono."
-            tradeoff: "A cambio: más lógica en la API. Por eso es justo la parte que tiene pruebas automáticas."
+            tradeoff: "A cambio: más lógica en la API. Por eso es la parte que tiene pruebas automáticas."
           - title: "Cobro real, con un simulador de respaldo"
             paragraphs:
-              - "Los pagos van por Stripe de verdad, confirmados por webhook. Si el entorno no tiene claves, entra un modo simulado, para que la demo nunca se quede atascada en el paso de pagar."
-          - title: "Una cocina que aguanta cortes de red"
-            paragraphs:
-              - "Una tablet en una cocina pierde la wifi. Al volver, se reincorpora sola a su sala y sigue recibiendo pedidos, sin que nadie tenga que recargar la página a mitad del servicio."
-  - title: "Pruébalo tú"
-    blocks:
-      - type: "text"
-        paragraphs:
-          - "La demo es una visita guiada en tres pasos. Cada uno se abre en una pestaña, así que puedes ver los tres papeles a la vez y mirar cómo tu pedido llega a cocina mientras lo haces."
-      - type: "columns"
-        items:
-          - kicker: "Paso 1"
-            title: "Siéntate en una mesa"
-            text: "Abre la vista del cliente como si hubieras escaneado el QR."
-          - kicker: "Paso 2"
-            title: "Abre la cocina"
-            text: "Pide desde la otra pestaña y mira cómo entra la comanda."
-          - kicker: "Paso 3"
-            title: "Abre la administración"
-            text: "Las métricas del día se mueven con lo que acabas de pedir."
-      - type: note
-        text: "Los pagos van con Stripe en modo de prueba: no se cobra nada. Para pagar, usa la tarjeta `4242 4242 4242 4242` con cualquier fecha futura y cualquier CVC."
-        action:
-          href: "https://buffet.hugogaliana.com"
-          label: "Abrir la demo ↗"
+              - "Los pagos van por Stripe de verdad y se confirman con un webhook. Si el entorno no tiene claves, entra un modo simulado, para que la demo no se quede parada en el paso de pagar."
 cta:
-  title: "El código, a la vista."
-  text: "La app de cliente y personal y la API están publicadas en GitHub, con su documentación."
+  title: "El código está en GitHub."
+  text: "La app del cliente y del personal, y la API."
   label: "Ver el código ↗"
   href: "https://github.com/HugoGali1/TFG"
-updated: "2026-09-23"
+updated: "2026-12-18"

@@ -3,8 +3,8 @@
  *
  * (a) Ninguna frase prohibida de la seccion 4 de textos.md en el texto de las
  * paginas fuera de /topnote (texto visible, <title>, metas y datos
- * estructurados) ni en los JS propios de dist/_astro/. (c) y (d) quedan para
- * las tareas que revisan la portada y los proyectos. Mientras dura la spec,
+ * estructurados) ni en los JS propios de dist/_astro/. (c) queda para la
+ * tarea que revisa la portada; (d) se aplica a las paginas de proyecto revisadas. Mientras dura la spec,
  * (a), (c) y (d) se aplican solo a las paginas de REVISADAS (crece en cada
  * tarea y desaparece en la T11); (b), las marcas pendientes, se aplica siempre.
  */
@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /* Paginas (archivo en dist/) ya revisadas con las reglas de voz. */
-const REVISADAS = [];
+const REVISADAS = ['proyectos/brasa-y-ascuas.html'];
 
 /* Seccion 4 de specs/005-lavado-de-cara/textos.md, copiada. */
 const FORBIDDEN = [
@@ -63,10 +63,17 @@ const FORBIDDEN = [
 
 const MARKS = ['[CONFIRMAR', '[PENDIENTE', 'NECESITA ACLARACIÓN'];
 
+/* La banda «Siguiente proyecto» repite la etiqueta de otro proyecto: su texto se
+   revisa en la pagina de ese proyecto, no en esta. */
+function withoutNextBand(html) {
+  return html.replace(/<section[^>]*aria-labelledby="next-h"[\s\S]*?<\/section>/i, ' ');
+}
+
 /* Texto que ve el lector o leen los buscadores: HTML sin etiquetas, <title>,
    content de las metas y datos estructurados (los JSON-LD ya van como texto
    dentro de su <script>, que aqui se conserva). */
 function pageText(html) {
+  html = withoutNextBand(html);
   const metas = [...html.matchAll(/<meta\s[^>]*content\s*=\s*"([^"]*)"/gi)].map((m) => m[1]);
   const body = html
     .replace(/<script(?![^>]*application\/ld\+json)[\s\S]*?<\/script>/gi, ' ')
@@ -91,10 +98,45 @@ test('(a) ninguna frase prohibida en las paginas revisadas ni en el JS propio (R
   for (const f of REVISADAS) {
     for (const p of forbiddenIn(pageText(read(f)))) found.push(`${f}: «${p}»`);
   }
-  if (REVISADAS.length > 0) {
+  /* Los JS propios llevan los textos del formulario (T10): solo se exigen
+     cuando la portada esta revisada. */
+  if (REVISADAS.includes('index.html')) {
     for (const f of listFiles(DIST).filter((x) => x.startsWith('_astro/') && x.endsWith('.js'))) {
       for (const p of forbiddenIn(readFileSync(join(DIST, f), 'utf8'))) found.push(`${f}: «${p}»`);
     }
+  }
+  assert.deepEqual(found, []);
+});
+
+/* Regla (d), RF-32: las paginas de Brasa, Aperture y PiezaxPieza no nombran la
+   IA en su texto visible; en Aperture se admite solo «datos e IA». */
+const AI_WORDS = /\bIA\b|inteligencia artificial|\bGemini\b|\bagentes?\b/gi;
+const AI_PAGES = ['proyectos/brasa-y-ascuas.html', 'proyectos/aperture.html', 'proyectos/piezaxpieza.html'];
+
+function visibleText(html) {
+  return withoutNextBand(html)
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
+}
+
+export function aiMentions(text, allowDatosEIA = false) {
+  const clean = allowDatosEIA ? text.replace(/datos e IA/g, ' ') : text;
+  return [...clean.matchAll(AI_WORDS)].map((m) => m[0]);
+}
+
+test('(d) autocomprobacion: la regla detecta la IA y admite «datos e IA» solo donde se dice', () => {
+  assert.deepEqual(aiMentions('Usa IA y agentes.'), ['IA', 'agentes']);
+  assert.deepEqual(aiMentions('Usa inteligencia artificial con Gemini.'), ['inteligencia artificial', 'Gemini']);
+  assert.deepEqual(aiMentions('Servicios de datos e IA.', true), []);
+  assert.deepEqual(aiMentions('Servicios de datos e IA.'), ['IA']);
+  assert.deepEqual(aiMentions('Pedidos y cocina, sin más.'), []);
+});
+
+test('(d) las paginas de proyecto revisadas no nombran la IA (RF-32)', () => {
+  const found = [];
+  for (const f of REVISADAS.filter((x) => AI_PAGES.includes(x))) {
+    for (const m of aiMentions(visibleText(read(f)), f.endsWith('aperture.html'))) found.push(`${f}: «${m}»`);
   }
   assert.deepEqual(found, []);
 });

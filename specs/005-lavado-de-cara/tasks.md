@@ -50,9 +50,11 @@ palabras (RF-37) de `proyectos`. Verificación común: texto y metas
 cotejados con `textos.md`; tarjeta de la portada cotejada; 390 px y
 escritorio; `npm test` en verde.
 
-- [ ] T3 · Brasa y Ascuas (§2.1).
+- [x] T3 · Brasa y Ascuas (§2.1).
 - [ ] T4 · Aperture Technologies (§2.2): etiqueta nueva (RF-38), sin
       «cliente». Bloqueada por la duda 12 (tiene valor por defecto).
+      Además: quitar de `voz` la excepción de la banda «Siguiente proyecto»
+      (`withoutNextBand`), que solo existe por la etiqueta «cliente real».
 - [ ] T5 · Top Note (§2.3): fuera «+30.000», «136 KB» y «−2,8 MB».
       Bloqueada por la duda 8.
 - [ ] T6 · PiezaxPieza (§2.4), como proyecto menor (D3): cifras 58, 7, 72
@@ -118,7 +120,9 @@ escritorio; `npm test` en verde.
 - [ ] T10 · **Delicada (formulario).** Contacto: entradilla con LinkedIn y
       GitHub (RF-23); errores de RF-24 y RF-25; avisos de RF-26 y RF-27,
       con el motivo técnico solo en la consola; el resto sin tocar (RF-28);
-      `formulario.test.mjs` actualizada.
+      `formulario.test.mjs` actualizada. `voz` pasa a mirar también los
+      scripts en línea del HTML: el JS de la portada no va a `dist/_astro/`
+      y hoy sus avisos quedan sin revisar (RF-29).
       Verificación: cada error con su mensaje y `aria-invalid`; respuesta
       simulada distinta de 200 (por ejemplo, 500) muestra el aviso sin
       motivo y la consola lo registra; con la red cortada, aviso y `mailto`;
