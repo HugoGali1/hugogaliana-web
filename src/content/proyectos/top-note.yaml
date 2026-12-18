@@ -1,22 +1,22 @@
-# Proyecto: Top Note. Textos de specs/004-rediseno-y-astro/textos.md y, donde no
-# los trae, de la página que había en public/proyectos/ (RF-12, RF-13).
+# Proyecto: Top Note. Textos de specs/005-lavado-de-cara/textos.md (§2.3) y, donde
+# no los trae, los que ya publicaba la rama (RF-1, RF-2).
 # En los párrafos: **negrita**, [texto](enlace) y `código`.
 name: "Top Note"
 order: 3
 tag: "Con inteligencia artificial"
 domain: "hugogaliana.com/topnote"
 color: "ink"
-summary: "Un buscador de perfumes que entiende lo que le pides con tus palabras y te recomienda con razones. La misma idea sirve para cualquier catálogo de productos."
+summary: "Buscador de perfumes en el que escribes lo que buscas con tus palabras. El navegador filtra el catálogo y una IA (Google Gemini) elige entre 80 candidatos y explica por qué. La demo trae 5.000 perfumes."
 lead: "Un buscador de perfumes que entiende lo que le pides con tus palabras. Escribes «algo amaderado y cálido para el invierno, parecido a Baccarat Rouge» y te devuelve una selección razonada: qué notas tiene cada uno y por qué encaja contigo."
 facts:
   - term: "Qué es"
     value: "Recomendador en lenguaje natural"
   - term: "Mi papel"
-    value: "Datos, búsqueda, inteligencia artificial, pantallas y publicación."
+    value: "Datos, búsqueda, IA, pantallas y publicación"
   - term: "Tecnología"
     value: "React · Gemini · Python · Vercel"
   - term: "Estado"
-    value: "Demo pública con 5.000 perfumes"
+    value: "En construcción, con demo pública de 5.000 perfumes"
 shots:
   main:
     src: "/assets/shot-topnote.jpg"
@@ -32,15 +32,15 @@ links:
     label: "Ver el código ↗"
 seo:
   title: "Top Note · Buscador de perfumes con IA · Hugo Galiana"
-  description: "Top Note: describes el perfume que buscas con tus palabras y una inteligencia artificial te recomienda con razones. Catálogo de más de 30.000 fragancias."
+  description: "Top Note: describes con tus palabras el perfume que buscas y una inteligencia artificial te recomienda con razones. Demo con 5.000 perfumes."
   ogTitle: "Top Note · Buscador de perfumes con IA"
-  ogDescription: "Describes lo que buscas con tus palabras y la IA te recomienda con razones. Más de 30.000 fragancias."
+  ogDescription: "Describes lo que buscas con tus palabras y una IA te recomienda con razones. Demo con 5.000 perfumes."
   ogImage: "https://hugogaliana.com/assets/shot-topnote.jpg"
   ogImageAlt: "Top Note: búsqueda en lenguaje natural y resultados con las notas de cada perfume"
 structuredData:
   type: "SoftwareApplication"
   url: "https://hugogaliana.com/topnote"
-  description: "Buscador de fragancias en lenguaje natural: prefiltra un catálogo de más de 30.000 perfumes y una IA recomienda con razones."
+  description: "Buscador de fragancias en lenguaje natural: prefiltra un catálogo de 5.000 perfumes y una IA recomienda con razones."
   inLanguage: "es-ES"
   applicationCategory: "LifestyleApplication"
   operatingSystem: "Web"
@@ -51,93 +51,83 @@ sections:
     blocks:
       - type: "text"
         paragraphs:
-          - "Los buscadores de tienda funcionan con filtros: marca, precio, familia olfativa. Pero nadie piensa así en un perfume. Piensas en «algo fresco para la oficina que no sea el típico», o en «uno como el que llevaba mi padre, pero más dulce»."
+          - "Los buscadores de tienda funcionan con filtros: marca, precio, familia olfativa. Pero cuando buscas un perfume piensas en cosas como «algo fresco para la oficina que no sea el típico» o «uno como el que llevaba mi padre, pero más dulce». Top Note convierte esa frase en una búsqueda."
+  - title: "Qué hace"
+    blocks:
       - type: "text"
         paragraphs:
-          - "Top Note traduce esa frase a una búsqueda de verdad. Y la idea sirve para cualquier catálogo difícil de filtrar: vinos, muebles, libros o repuestos."
-  - title: "En números"
-    blocks:
+          - "Mandar todo el catálogo a una IA en cada búsqueda sería lento y caro. Por eso la búsqueda va en dos pasos: el navegador reduce el catálogo a unos pocos candidatos y solo esos llegan al modelo, que elige y explica."
       - type: "stats"
         items:
-          - value: "+30.000"
-            label: "fragancias en el catálogo completo, unidas desde dos fuentes"
+          - value: "5.000"
+            label: "perfumes en la demo"
           - value: "80"
-            label: "candidatos que el buscador elige antes de preguntar a la IA"
-          - value: "−2,8 MB"
-            label: "que dejó de descargar cada visitante al compilar la interfaz"
-  - title: "Cómo funciona"
-    blocks:
-      - type: "text"
-        paragraphs:
-          - "Mandar treinta mil perfumes a una IA en cada búsqueda sería lento y caro. Así que la búsqueda va en dos tiempos: primero el propio navegador reduce el catálogo a unos pocos candidatos buenos, y solo esos viajan al modelo, que elige y explica."
+            label: "candidatos que llegan a la IA en cada búsqueda"
       - type: "columns"
         items:
           - kicker: "1 · Entender"
             title: "Lee tu frase"
             items:
               - "Aplica los filtros que marques: familia, género, temporada."
-              - "Detecta perfumes que nombras («como Sauvage») y usa sus notas como referencia."
-              - "Traduce palabras cotidianas a acordes: «oficina» es fresco y limpio; «dulce», vainilla y gourmand."
+              - "Detecta los perfumes que nombras («como Sauvage») y usa sus notas como referencia."
+              - "Traduce palabras de todos los días a acordes: «oficina» es fresco y limpio; «dulce», vainilla y gourmand."
           - kicker: "2 · Preseleccionar"
             title: "Se queda con los mejores"
             items:
-              - "Puntúa cada perfume por coincidencias y por calidad (valoración y número de votos)."
-              - "Máximo tres por marca, para que no te devuelva ocho de la misma casa."
-              - "Los 80 mejores pasan a la siguiente fase."
+              - "Puntúa cada perfume por coincidencias y por valoración."
+              - "Como mucho tres por marca, para no devolver ocho de la misma casa."
+              - "Los 80 mejores pasan a la IA."
           - kicker: "3 · Recomendar"
             title: "La IA elige y explica"
             items:
-              - "Google Gemini actúa como perfumista y reordena los candidatos."
+              - "Google Gemini reordena los candidatos como lo haría un perfumista."
               - "Responde con un formato fijo, así que la interfaz nunca recibe texto roto."
               - "Cada recomendación llega con sus notas y el porqué."
-  - title: "Por dentro (para quien quiera el detalle técnico)"
+      - type: note
+        text: "La demo no tiene cuentas de usuario: tus favoritos y tu historial se guardan solo en tu navegador. No escribas datos personales en la búsqueda, porque se envía a Google Gemini."
+        action:
+          href: "/topnote"
+          label: "Abrir la demo ↗"
+  - title: "Tecnología"
     blocks:
       - type: "stack"
         items:
           - term: "Datos"
             value: "Python"
-            detail: "funde los catálogos de Parfumo y Fragrantica, traduce las notas y calcula perfumes parecidos"
+            detail: "une en un catálogo JSON dos conjuntos de datos de Kaggle, de Parfumo y Fragrantica, y traduce las notas al español"
           - term: "Interfaz"
-            value: "React + Framer Motion"
+            value: "React"
             detail: "scroll infinito, favoritos e historial"
           - term: "3D"
             value: "Three.js"
-            detail: "un frasco estilizado cuando no hay foto oficial"
+            detail: "un frasco dibujado cuando no hay foto oficial"
           - term: "IA"
             value: "Google Gemini"
-            detail: "salida con esquema fijo"
+            detail: "respuesta con un esquema fijo"
           - term: "Servidor"
             value: "Función serverless en Vercel"
             detail: "guarda la clave y limita el uso"
           - term: "Cuentas"
             value: "NestJS + JWT"
-            detail: "preparado, apagado en la demo pública"
-  - title: "Decisiones que tomé, y por qué"
+            detail: "preparadas, apagadas en la demo"
+  - title: "Decisiones"
     blocks:
       - type: "decisions"
         items:
-          - title: "La clave de la IA nunca toca el navegador"
+          - title: "La clave de la IA nunca llega al navegador"
             paragraphs:
-              - "Las búsquedas pasan por una función en el servidor que guarda la clave de Gemini. Además limita cada visitante a cinco búsquedas cada diez minutos y solo acepta peticiones de la propia web."
-            tradeoff: "A cambio: un salto más en cada búsqueda. Merece la pena: una clave expuesta es una factura sin techo."
+              - "Las búsquedas pasan por una función en el servidor que guarda la clave de Gemini. Además limita a cada visitante a cinco búsquedas cada diez minutos y solo acepta peticiones de la propia web."
+            tradeoff: "A cambio: un paso más en cada búsqueda. Merece la pena: una clave expuesta es una factura sin techo."
           - title: "Filtrar antes de preguntar"
             paragraphs:
-              - "El modelo solo ve 80 candidatos, no el catálogo entero. Así responde antes, cuesta menos por búsqueda y no puede recomendar un perfume que no existe."
-            tradeoff: "A cambio: si el filtro previo descarta algo bueno, la IA no llega a verlo. Por eso el prefiltro está afinado con sinónimos y perfumes de referencia."
-          - title: "Compilar la interfaz en vez de hacerlo en cada visita"
-            paragraphs:
-              - "La primera versión traducía el código de la interfaz en el propio navegador de cada visitante: 2,8 MB de herramienta que se descargaban y ejecutaban en cada visita. Ahora se compila una vez, antes de publicar, y lo que se sirve son 136 KB."
+              - "El modelo solo ve 80 candidatos. Así responde antes, cuesta menos por búsqueda y no puede recomendar un perfume que no existe."
+            tradeoff: "A cambio: si el filtro previo descarta algo bueno, la IA no llega a verlo. Por eso lo afiné con sinónimos y perfumes de referencia."
           - title: "Medir antes de dar algo por arreglado"
             paragraphs:
-              - "Algunas recomendaciones desaparecían sin error. La causa: los identificadores largos se recortaban al enviarlos al modelo y luego no casaban con el catálogo. Antes del arreglo sobrevivían 0 de 8; después, 8 de 8."
-      - type: note
-        text: "La demo pública corre sobre 5.000 de los perfumes y sin cuentas de usuario: tus favoritos e historial se guardan solo en tu navegador. No escribas datos personales en la búsqueda, que se envía a Google Gemini."
-        action:
-          href: "/topnote"
-          label: "Abrir la demo ↗"
+              - "Algunas recomendaciones desaparecían sin dar error. Los identificadores largos se recortaban al enviarlos al modelo y después no casaban con el catálogo. Antes del arreglo llegaban 0 de 8; después, 8 de 8."
 cta:
-  title: "El código, a la vista."
-  text: "El buscador, la preparación del catálogo y el servidor están publicados en GitHub."
+  title: "El código está en GitHub."
+  text: "El buscador, la preparación del catálogo y el servidor."
   label: "Ver el código ↗"
   href: "https://github.com/HugoGali1/topnote"
-updated: "2026-09-23"
+updated: "2026-12-18"

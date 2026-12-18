@@ -55,10 +55,9 @@ escritorio; `npm test` en verde.
       «cliente». Sin dudas que la bloqueen (12 resuelta).
       Además: quitar de `voz` la excepción de la banda «Siguiente proyecto»
       (`withoutNextBand`), que solo existe por la etiqueta «cliente real».
-- [ ] T5 · Top Note (§2.3): fuera «+30.000», «136 KB» y «−2,8 MB».
+- [x] T5 · Top Note (§2.3): fuera «+30.000», «136 KB» y «−2,8 MB».
       Activa `.max(3)` en las decisiones (RF-34): con esta tarea ya cumplen
-      las cuatro entradas.
-      Bloqueada por la duda 8.
+      las cuatro entradas. Duda 8 resuelta.
       Verificación añadida: una entrada con cuatro decisiones rompe la
       construcción con un mensaje que nombra el proyecto y el campo (y se
       deshace).
@@ -75,7 +74,7 @@ escritorio; `npm test` en verde.
       RF-17); menú de cinco enlaces en `Bar.astro` (RF-6, RF-7); orden de
       bloques (RF-4) con los que ya existen. Prueba `portada` (lo que ya
       se puede comprobar) y la portada entra en `REVISADAS`.
-      Bloqueada por las dudas 1 y 4 (y 9, con valor por defecto).
+      Bloqueada por la duda 1 (4 resuelta; 9, con valor por defecto).
       Verificación: H1 leído como «Soy Hugo Galiana, desarrollador
       full-stack.» en el árbol de accesibilidad; «desarrollador» sin
       desbordar a 360 px; menú en una
@@ -110,13 +109,13 @@ escritorio; `npm test` en verde.
 - [ ] T8 · **Delicada (datos personales).** «Quién soy» y «Cómo trabajo»
       (RF-18 a RF-20): prácticas en Metalls del Camp, C#, Aperture;
       cuatro pasos, uno solo con la IA y marcado para la prueba (RF-31).
-      Bloqueada por las dudas 5 y 6.
+      Dudas 5 y 6 resueltas.
       Verificación: textos cotejados; el carril se recorre con las flechas
       y ajusta a cada paso; ningún dato que no esté en `textos.md`;
       `npm test` en verde.
 - [ ] T9 · Encargos: `Encargos.astro` (RF-21, RF-22) entre «Cómo trabajo»
       y el contacto; prueba `portada` completa (RF-4, RF-21).
-      Bloqueada por la duda 3 (valor por defecto: nada más).
+      Duda 3 resuelta: no se añade nada más.
       Verificación: botón a `#contacto`; colores distintos de los bloques
       vecinos; 390 px; `npm test` en verde.
 - [ ] T10 · **Delicada (formulario).** Contacto: entradilla con LinkedIn y

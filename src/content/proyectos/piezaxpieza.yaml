@@ -20,7 +20,7 @@ facts:
   - term: "Tecnología"
     value: "Python · JavaScript · Playwright"
   - term: "Estado"
-    value: "Demo pública"
+    value: "En construcción, con demo pública"
 shots:
   main:
     src: "/assets/shot-piezaxpieza.jpg"

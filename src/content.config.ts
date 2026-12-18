@@ -52,7 +52,7 @@ const block = z.discriminatedUnion('type', [
       title: text,
       paragraphs: z.array(text).min(1),
       tradeoff: text.optional(),
-    })).min(1),
+    })).min(1).max(3, 'como mucho tres decisiones por proyecto'),
   }),
 ]);
 

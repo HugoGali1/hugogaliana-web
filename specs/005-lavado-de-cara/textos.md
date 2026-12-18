@@ -121,28 +121,24 @@ proyecto →» y los enlaces de demo y código.
 | N.º | Área | Líneas (herramienta — dónde) |
 |---|---|---|
 | 01 | Interfaz | Angular e Ionic — la carta del cliente y las pantallas de cocina y administración de Brasa y Ascuas. / React — Top Note y la web de Aperture. / Astro y TypeScript — esta web. / HTML, CSS y JavaScript sin frameworks — PiezaxPieza. |
-| 02 | Servidor | NestJS — la API de Brasa y Ascuas, con avisos en tiempo real (Socket.io) y pagos con tarjeta (Stripe). / C# — la aplicación interna de Metalls del Camp, en mis prácticas. / Java y Spring Boot — [CONFIRMAR: dónde los usaste, por ejemplo «en el grado»; si no lo das, la línea queda «Java y Spring Boot» sin el «dónde»]. / Funciones serverless en Vercel — el servidor de Top Note, que guarda la clave de la API y limita las búsquedas. |
-| 03 | Datos | MongoDB — Brasa y Ascuas. / SQL — [CONFIRMAR: dónde lo usaste; mismo criterio que Java]. / Python — el generador de PiezaxPieza, que monta la web desde un catálogo en JSON. |
+| 02 | Servidor | NestJS — la API de Brasa y Ascuas, con avisos en tiempo real (Socket.io) y pagos con tarjeta (Stripe). / C# — la aplicación interna de Metalls del Camp, en mis prácticas. / Java y Spring Boot — en el Grado Superior de DAM. / Funciones serverless en Vercel — el servidor de Top Note, que guarda la clave de la API y limita las búsquedas. |
+| 03 | Datos | MongoDB — Brasa y Ascuas. / SQL — en el Grado Superior de DAM. / Python — el generador de PiezaxPieza, que monta la web desde un catálogo en JSON. |
 | 04 | Pruebas | Jest — las reglas de cobro de Brasa y Ascuas. / pytest y Playwright — PiezaxPieza, con un navegador real. / Vercel — donde publico esta web, Top Note y PiezaxPieza. |
 
 ### Quién soy (`#sobre-mi`)
 
 - Titular: Hugo Galiana Real. (sin cambios)
 - Párrafo 1 (destacado): Soy desarrollador en Valencia. Estudié el Grado
-  Superior en Desarrollo de Aplicaciones Multiplataforma [CONFIRMAR: año en
-  que lo terminaste; si no, la frase acaba en «Multiplataforma»] y mi
+  Superior en Desarrollo de Aplicaciones Multiplataforma, que terminé en 2026, y mi
   trabajo de fin de grado es Brasa y Ascuas.
 - Párrafo 2: Hice las prácticas en Metalls del Camp, durante tres meses.
   Allí me encargué del mantenimiento y de cambios en la aplicación propia
   de la empresa, escrita en C#. También hice la web de Aperture
   Technologies, una empresa que forma parte de Metalls del Camp. Esa web
   sigue en uso.
-- Párrafo 3: Top Note y PiezaxPieza los hice por mi cuenta [CONFIRMAR: que
-  es así]. Además de lo que se ve en los proyectos, he trabajado con Java,
+- Párrafo 3: Top Note y PiezaxPieza los hice por mi cuenta. Además de lo que se ve en los proyectos, he trabajado con Java,
   Spring Boot y SQL.
-- Párrafo 4 (opcional): [CONFIRMAR: un detalle personal corto, por ejemplo
-  qué te gusta de programar o qué quieres aprender. Si no lo das, no hay
-  párrafo 4.]
+- Sin párrafo 4 (Hugo no dio un detalle personal).
 
 ### Cómo trabajo (`#como-trabajo`)
 
@@ -175,8 +171,7 @@ proyecto →» y los enlaces de demo y código.
      y el presupuesto.
   3. Lo construyo, y no se publica hasta que le das el visto bueno.
 - Botón: Cuéntame tu proyecto (a `#contacto`).
-- No se añade nada más (plazo, zona, propiedad del código, precio) salvo
-  que Hugo lo confirme (duda abierta 3 de la spec).
+- No se añade nada más (plazo, zona, propiedad del código, precio) (duda 3 de la spec, resuelta).
 
 ### Contacto (`#contacto`)
 
@@ -469,9 +464,8 @@ alojarla cuesta poco y no hay nada que mantener detrás.
 **Tabla**
 - Qué es: Recomendador en lenguaje natural
 - Mi papel: Datos, búsqueda, IA, pantallas y publicación
-- Tecnología: React · Gemini · Vercel [CONFIRMAR: si se añade «Python»,
-  que hoy figura y no se ha podido comprobar en este repositorio]
-- Estado: Demo pública con 5.000 perfumes
+- Tecnología: React · Gemini · Python · Vercel
+- Estado: En construcción, con demo pública de 5.000 perfumes
 
 **01 El problema**
 
@@ -506,7 +500,7 @@ Botón del aviso: Abrir la demo ↗
 
 | Parte | Herramienta | Detalle |
 |---|---|---|
-| Datos | Catálogo en JSON | notas, acordes, valoraciones y perfumes parecidos [CONFIRMAR: cómo preparaste el catálogo y con qué; el de la demo enlaza a fichas de Fragrantica y Parfumo] |
+| Datos | Python | une en un catálogo JSON dos conjuntos de datos de Kaggle, de Parfumo y Fragrantica, y traduce las notas al español |
 | Interfaz | React | scroll infinito, favoritos e historial |
 | 3D | Three.js | un frasco dibujado cuando no hay foto oficial |
 | IA | Google Gemini | respuesta con un esquema fijo |
@@ -533,9 +527,7 @@ Botón del aviso: Abrir la demo ↗
 
 **Banda final**
 - Titular: El código está en GitHub.
-- Texto: El buscador y el servidor. [CONFIRMAR: si el repositorio incluye
-  también la preparación del catálogo; si es así, «El buscador, la
-  preparación del catálogo y el servidor.»]
+- Texto: El buscador, la preparación del catálogo y el servidor.
 - Botón: Ver el código ↗ (a `https://github.com/HugoGali1/topnote`)
 
 ### 2.4 PiezaxPieza
@@ -573,7 +565,7 @@ que está inactivo; la afiliación se cuenta en una frase.
 - Mi papel: Proyecto personal [CONFIRMAR: si quieres describir tu papel de
   otra forma; no se dice nada sobre qué partes escribió un asistente]
 - Tecnología: Python · JavaScript · Playwright
-- Estado: Demo pública
+- Estado: En construcción, con demo pública
 
 **01 El problema**
 

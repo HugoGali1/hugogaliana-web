@@ -551,18 +551,19 @@ Hugo no dice otra cosa.
    proyecto»? Esa segunda opción cambiaría el formulario, que es delicado.
 2. **Resuelta el 17/12/2026.** H1 «Soy Hugo Galiana, / desarrollador /
    full-stack.» (ver D12).
-3. Encargos: ¿quieres añadir zona de trabajo (Valencia, remoto), un plazo
-   orientativo o a quién pertenece el código? Por defecto no se añade nada.
-4. **Bloquea T7.** ¿Dónde usaste Java, Spring Boot y SQL (por ejemplo, en
-   el grado o en las prácticas)? Si no lo dices, se nombran sin el «dónde».
-5. **Bloquea T8.** ¿En qué año terminaste el grado? ¿Quieres un detalle
-   personal en «Quién soy»? Ninguno de los dos es obligatorio.
-6. **Bloquea T8.** ¿Top Note y PiezaxPieza los hiciste por tu cuenta?
+3. **Resuelta el 18/12/2026 (Hugo):** en Encargos no se añade nada más.
+4. **Resuelta el 18/12/2026 (Hugo):** Java, Spring Boot y SQL, en el Grado
+   Superior de DAM.
+5. **Resuelta el 18/12/2026 (Hugo):** terminó el grado en 2026. Sin detalle
+   personal.
+6. **Resuelta el 18/12/2026 (Hugo):** sí, Top Note y PiezaxPieza son
+   proyectos personales.
 7. **Resuelta el 17/12/2026: el apartado se quita.** «Qué cambiaría» de cada
    proyecto (ver D11).
-8. **Bloquea T5.** Top Note: ¿la preparación del catálogo usa Python y
-   está en el repositorio de GitHub? ¿De dónde salen los datos? (La demo
-   enlaza a fichas de Fragrantica y Parfumo.)
+8. **Resuelta el 18/12/2026, mirando el repositorio `topnote` por encargo de
+   Hugo:** la preparación usa Python y está en `scripts/`. Los datos salen de
+   dos conjuntos de Kaggle, de Parfumo y de Fragrantica (en la demo, 1.187 y
+   3.813 fichas).
 9. Menú de cinco entradas (Proyectos, Habilidades, Quién soy, Encargos,
    Contacto). Si prefieres cuatro, sale «Encargos» y el bloque se alcanza
    desde la portada.
@@ -702,8 +703,8 @@ objetivo por proyecto, cotejo con `textos.md`) lo comprueba el Inspector en
 el navegador.
 
 ## Estado
-Aprobada por Hugo el 17/12/2026. Las dudas que bloquean siguen abiertas y
-frenan solo las tareas que indican.
+Aprobada por Hugo el 17/12/2026. De las dudas que bloquean, solo sigue
+abierta la 1 (botones del hero), que frena la T7.
 
 El hero «Cristal» (D13, RF-42 a RF-55, «Rendimiento del hero», dudas 14 a
 19, T7b y su apartado de `textos.md`), añadido el 17/12/2026, lo aprobó
