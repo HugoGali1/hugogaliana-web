@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /* Paginas (archivo en dist/) ya revisadas con las reglas de voz. */
-const REVISADAS = ['proyectos/brasa-y-ascuas.html', 'proyectos/aperture.html'];
+const REVISADAS = ['proyectos/brasa-y-ascuas.html', 'proyectos/aperture.html', 'proyectos/piezaxpieza.html'];
 
 /* Seccion 4 de specs/005-lavado-de-cara/textos.md, copiada. */
 const FORBIDDEN = [

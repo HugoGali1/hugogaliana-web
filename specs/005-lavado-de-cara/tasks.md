@@ -56,14 +56,16 @@ escritorio; `npm test` en verde.
       Además: quitar de `voz` la excepción de la banda «Siguiente proyecto»
       (`withoutNextBand`), que solo existe por la etiqueta «cliente real».
 - [ ] T5 · Top Note (§2.3): fuera «+30.000», «136 KB» y «−2,8 MB».
+      Activa `.max(3)` en las decisiones (RF-34): con esta tarea ya cumplen
+      las cuatro entradas.
       Bloqueada por la duda 8.
-- [ ] T6 · PiezaxPieza (§2.4), como proyecto menor (D3): cifras 58, 7, 72
-      y «más de 300»; sin «Cómo lo construí» ni «agentes». Activa
-      `.max(3)` en las decisiones (RF-34), porque ya cumplen las cuatro.
-      Bloqueada por la duda 10 (tiene valor por defecto).
       Verificación añadida: una entrada con cuatro decisiones rompe la
       construcción con un mensaje que nombra el proyecto y el campo (y se
       deshace).
+- [x] T6 · PiezaxPieza (§2.4), como proyecto menor (D3): cifras 58, 7, 72
+      y «más de 300»; sin «Cómo lo construí» ni «agentes». Duda 10: se
+      aplicó el valor por defecto, «Proyecto personal». El `.max(3)` pasa a
+      la T5, porque Top Note aún tiene cuatro decisiones.
 
 ## Portada
 

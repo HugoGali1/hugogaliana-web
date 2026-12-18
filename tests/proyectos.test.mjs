@@ -155,7 +155,7 @@ test('cada pagina de proyecto tiene su nombre como H1 y su ruta en el mapa del s
 
 /* Paginas de proyecto ya revisadas con los textos de la spec 005 (RF-33, RF-34,
    RF-37). Cada tarea T3 a T6 anade su slug aqui; desaparece en la T11. */
-const REVISADAS = ['brasa-y-ascuas', 'aperture'];
+const REVISADAS = ['brasa-y-ascuas', 'aperture', 'piezaxpieza'];
 
 /* Rotulos fijos y orden de las secciones (RF-33): «El problema» (en Aperture,
    «El encargo»), «Qué hace», «Pruébalo tú» (solo Brasa y Ascuas),
