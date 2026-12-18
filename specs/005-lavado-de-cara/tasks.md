@@ -83,8 +83,7 @@ escritorio; `npm test` en verde.
       `/prueba/*`, `Resto.astro` ni la fuente Caveat Brush. Comprobaciones
       del hero y del presupuesto de JS en `portada.test.mjs`. El commit
       declara el tamaño del módulo con y sin gzip.
-      Bloqueada por la duda 19 (diseño del frasco); las 14 a 18 están
-      resueltas. No delicada: la valida el Inspector con Sonnet, en el
+      Sin dudas que la bloqueen (14 a 19 resueltas). No delicada: la valida el Inspector con Sonnet, en el
       navegador.
       Verificación:
       - Escritorio (1440 y 1024 px): entrada tras `load` desde la derecha

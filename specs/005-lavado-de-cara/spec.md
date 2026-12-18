@@ -273,7 +273,10 @@ Valores tomados del prototipo pulido de
 - RF-42: EL SISTEMA mostrará en el hero un frasco de perfume de cristal
   grueso dibujado en WebGL con código propio, sin bibliotecas, que refracta
   con aberración cromática las letras del H1 que tiene debajo y que es un
-  enlace a `/topnote`. Se verifica en el preview (al pasar el frasco sobre
+  enlace a `/topnote`. El diseño es el clásico facetado (duda 19): bloque
+  de cristal tallado con doble bisel, líquido terracota con nivel y
+  menisco, tapón cúbico negro y etiqueta de papel «Top Note» con una franja
+  en acento. Se verifica en el preview (al pasar el frasco sobre
   el H1 las letras se ven desviadas y con borde de color) y con `git diff
   package.json` sin dependencias nuevas.
 - RF-43: EL SISTEMA servirá el H1 de RF-8 como texto en el HTML construido,
@@ -584,9 +587,8 @@ Hugo no dice otra cosa.
     al desplazar la página (RF-50).
 18. **Resuelta el 17/12/2026 (Hugo): por defecto.** `og.jpg` lleva solo el
     H1, sin el frasco.
-19. **Bloquea T7b.** Diseño del frasco (forma, tapón, etiqueta, color del
-    líquido). Hugo pide ver varias propuestas en prototipo antes de
-    elegir; se fija aquí y en RF-42 cuando elija.
+19. **Resuelta el 18/12/2026 (Hugo): el clásico facetado**, elegido entre
+    cinco diseños vistos en prototipo (ver RF-42).
 
 Observación sin cambio: el asunto que envía el JS del formulario dice
 «Nuevo proyecto desde hugogaliana.com — <nombre>», aunque escriba una
