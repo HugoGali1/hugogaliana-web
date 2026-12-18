@@ -7,10 +7,10 @@ Cada rol tiene allí una reserva de la otra suscripción.
 ## Proyecto
 Web personal y portfolio de Hugo Galiana, desplegada en Vercel. Sitio
 estático generado con Astro: Vercel ejecuta `astro build` en cada despliegue y
-publica `dist/`. Lo que se sirve vive en `public/` (portada en
-`public/index.html` con CSS y JS en línea, `public/404.html`,
-`public/privacidad.html`, `public/proyectos/` y la demo de Top Note en
-`public/topnote/`); las páginas pasarán a `src/` según avance la spec 004.
+publica `dist/`. Las páginas viven en `src/` (portada, 404, privacidad y
+páginas de proyecto, con sus estilos, componentes y el contenido de los
+proyectos en `src/content/proyectos/`); lo que se sirve tal cual vive en
+`public/` (`assets/`, `fonts/` y la demo de Top Note en `public/topnote/`).
 Hay una sola función serverless, `api/recommendations/rank.js`, que
 re-rankea con Gemini; la clave vive en la variable de entorno
 `GEMINI_API_KEY` de Vercel.
@@ -45,7 +45,9 @@ por partes:
 | `docs/constitution.md` | — | Leer siempre antes de tocar código. |
 | `specs/NNN-*/spec.md` y `tasks.md` | — | Leer la spec activa (la de número más alto con tareas abiertas). |
 | `CONTEXTO.md` | 12 KB | Punto de retomada: estado, pendientes y decisiones abiertas. |
-| `public/index.html` | 90 KB | **Nunca entero.** Buscar la sección con `grep -n` y leer ese tramo. |
+| `DESIGN.md` | — | Tokens, componentes y reglas visuales; leer antes de tocar estilos o interfaz. |
+| `src/styles/portada.css` | 19 KB | Por partes, buscando la sección con `grep -n`. |
+| `src/scripts/frasco.js` | — | Por partes (frasco WebGL del hero); la cabecera explica el diseño. |
 | `topnote/src/app.jsx` | 5.100 líneas | **Nunca entero.** Por partes, localizando con `grep -n`. Leer antes la bandera `CUENTAS` en `CONTEXTO.md`. |
 | `public/topnote/app.js` | 141 KB | Producto generado: no se lee ni se edita. |
 | `public/topnote/data/catalog.json` | 3,4 MB | **Nunca entero.** Consultar con `node -e` o `grep`. |
@@ -53,7 +55,7 @@ por partes:
 | `vercel.json` | 1 KB | Cabeceras de caché y seguridad; leer antes de tocar rutas o recursos estáticos. |
 | `astro.config.mjs` | 0,3 KB | Configuración de Astro; leer antes de tocar la construcción. |
 | `dist/` | — | Salida generada de `astro build`: no se lee ni se edita. |
-| `public/privacidad.html` | 17 KB | Por partes; se actualiza en el mismo cambio que toque datos o analítica. |
+| `src/pages/privacidad.astro` | 16 KB | Por partes; se actualiza en el mismo cambio que toque datos o analítica. |
 | `public/assets/` | — | Binarios: no se leen. |
 | `graphify-out/GRAPH_REPORT.md` | — | Para preguntas de arquitectura, antes que abrir archivos a ciegas. |
 

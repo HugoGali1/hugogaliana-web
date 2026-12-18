@@ -5,8 +5,8 @@
  * paginas fuera de /topnote (texto visible, <title>, metas y datos
  * estructurados) ni en el JS propio (modulos de dist/_astro/ y scripts en
  * linea de la portada). (b) ninguna marca pendiente. (c) la portada no nombra
- * la IA salvo en Top Note y en el unico paso marcado de «Como trabajo»; (d) las
- * paginas de Brasa, Aperture y PiezaxPieza no nombran la IA.
+ * la IA salvo en Top Note y en el unico paso marcado de «Como trabajo»; (d)
+ * ninguna pagina de proyecto, salvo la de Top Note, nombra la IA.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -114,10 +114,10 @@ test('(a) ninguna frase prohibida en las paginas fuera de topnote/ ni en el JS p
   assert.deepEqual(found, []);
 });
 
-/* Regla (d), RF-32: las paginas de Brasa, Aperture y PiezaxPieza no nombran la
+/* Regla (d), RF-32: ninguna pagina de proyecto, salvo la de Top Note, nombra la
    IA en su texto visible; en Aperture se admite solo «datos e IA». */
 const AI_WORDS = /\bIA\b|inteligencia artificial|\bGemini\b|\bagentes?\b/gi;
-const AI_PAGES = ['proyectos/brasa-y-ascuas.html', 'proyectos/aperture.html', 'proyectos/piezaxpieza.html'];
+const AI_PAGES = pagesOutsideTopnote().filter((f) => f.startsWith('proyectos/') && f !== 'proyectos/top-note.html');
 
 /* RF-32: en la banda «Siguiente proyecto» se admite la etiqueta de Top Note
    (§2.3 la deja sin cambios), solo si la banda enlaza a Top Note y el texto es
@@ -162,7 +162,8 @@ test('(d) autocomprobacion: la etiqueta de Top Note se admite solo en la banda s
   assert.deepEqual(mentions(band('', '/proyectos/otro')), ['inteligencia artificial']);
 });
 
-test('(d) las paginas de Brasa, Aperture y PiezaxPieza no nombran la IA (RF-32)', () => {
+test('(d) ninguna pagina de proyecto, salvo Top Note, nombra la IA (RF-32)', () => {
+  assert.ok(AI_PAGES.length >= 3, `solo se revisan: ${AI_PAGES}`);
   const found = [];
   for (const f of AI_PAGES) {
     for (const m of aiMentions(visibleText(read(f)), f.endsWith('aperture.html'))) found.push(`${f}: «${m}»`);

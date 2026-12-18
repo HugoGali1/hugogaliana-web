@@ -47,7 +47,7 @@ test('dist/ no sirve el video ni las imagenes del hero ni caso.css (RF-73)', () 
 
 test('.vercelignore excluye lo que no se publica (RF-72)', () => {
   const lines = readFileSync(join(ROOT, '.vercelignore'), 'utf8').split('\n').map((l) => l.trim());
-  const missing = ['docs', 'specs', 'tests', 'CONTEXTO.md', 'AGENTS.md', 'CLAUDE.md', 'topnote/src']
+  const missing = ['docs', 'specs', 'tests', 'CONTEXTO.md', 'AGENTS.md', 'CLAUDE.md', 'DESIGN.md', 'topnote/src']
     .filter((e) => !lines.includes(e));
   assert.deepEqual(missing, [], `faltan en .vercelignore: ${missing}`);
 });

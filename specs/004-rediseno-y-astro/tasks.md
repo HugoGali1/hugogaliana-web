@@ -140,7 +140,7 @@ mostrar la portada a medias.
       página (salvo favicones, `robots.txt`, `og.jpg` y `topnote/`); peso de
       la portada ≤ 400 KB y JS propio ≤ 10 KB comprimido (D3); `npm test` en
       verde.
-- [ ] T12 · `DESIGN.md` en la raíz, sacado de lo implementado: tokens
+- [x] T12 · `DESIGN.md` en la raíz, sacado de lo implementado: tokens
       (colores con sus contrastes permitidos y prohibidos, tipos y pesos,
       escala, espaciado, barra), componentes (barra, pie, panel de proyecto,
       cinta, capa, carril, botones, formulario), reglas de movimiento y de
