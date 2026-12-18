@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /* Paginas (archivo en dist/) ya revisadas con las reglas de voz. */
-const REVISADAS = ['proyectos/brasa-y-ascuas.html'];
+const REVISADAS = ['proyectos/brasa-y-ascuas.html', 'proyectos/aperture.html'];
 
 /* Seccion 4 de specs/005-lavado-de-cara/textos.md, copiada. */
 const FORBIDDEN = [
@@ -63,17 +63,10 @@ const FORBIDDEN = [
 
 const MARKS = ['[CONFIRMAR', '[PENDIENTE', 'NECESITA ACLARACIÓN'];
 
-/* La banda «Siguiente proyecto» repite la etiqueta de otro proyecto: su texto se
-   revisa en la pagina de ese proyecto, no en esta. */
-function withoutNextBand(html) {
-  return html.replace(/<section[^>]*aria-labelledby="next-h"[\s\S]*?<\/section>/i, ' ');
-}
-
 /* Texto que ve el lector o leen los buscadores: HTML sin etiquetas, <title>,
    content de las metas y datos estructurados (los JSON-LD ya van como texto
    dentro de su <script>, que aqui se conserva). */
 function pageText(html) {
-  html = withoutNextBand(html);
   const metas = [...html.matchAll(/<meta\s[^>]*content\s*=\s*"([^"]*)"/gi)].map((m) => m[1]);
   const body = html
     .replace(/<script(?![^>]*application\/ld\+json)[\s\S]*?<\/script>/gi, ' ')
@@ -113,8 +106,21 @@ test('(a) ninguna frase prohibida en las paginas revisadas ni en el JS propio (R
 const AI_WORDS = /\bIA\b|inteligencia artificial|\bGemini\b|\bagentes?\b/gi;
 const AI_PAGES = ['proyectos/brasa-y-ascuas.html', 'proyectos/aperture.html', 'proyectos/piezaxpieza.html'];
 
+/* RF-32: en la banda «Siguiente proyecto» se admite la etiqueta de Top Note
+   (§2.3 la deja sin cambios), solo si la banda enlaza a Top Note y el texto es
+   exactamente su `tag`. El resto de la banda se sigue revisando. */
+const TOP_NOTE_TAG = readFileSync(new URL('../src/content/proyectos/top-note.yaml', import.meta.url), 'utf8')
+  .match(/^tag:\s*"([^"]*)"/m)[1];
+
+export function withoutTopNoteTag(html, tag = TOP_NOTE_TAG) {
+  return html.replace(/<section[^>]*aria-labelledby="next-h"[\s\S]*?<\/section>/i, (band) => {
+    if (!band.includes('href="/proyectos/top-note')) return band;
+    return band.replace(`<p class="tag">${tag}</p>`, ' ');
+  });
+}
+
 function visibleText(html) {
-  return withoutNextBand(html)
+  return withoutTopNoteTag(html)
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<[^>]+>/g, ' ');
@@ -131,6 +137,16 @@ test('(d) autocomprobacion: la regla detecta la IA y admite «datos e IA» solo 
   assert.deepEqual(aiMentions('Servicios de datos e IA.', true), []);
   assert.deepEqual(aiMentions('Servicios de datos e IA.'), ['IA']);
   assert.deepEqual(aiMentions('Pedidos y cocina, sin más.'), []);
+});
+
+test('(d) autocomprobacion: la etiqueta de Top Note se admite solo en la banda siguiente', () => {
+  const band = (inner, href = '/proyectos/top-note') =>
+    `<main>${inner}</main><section aria-labelledby="next-h"><p class="tag">Con inteligencia artificial</p><h2 id="next-h"><a href="${href}">Top Note</a></h2></section>`;
+  const mentions = (h) => aiMentions(visibleText(h));
+  assert.deepEqual(mentions(band('<p>Hola</p>')), []);
+  assert.deepEqual(mentions('<p>Con inteligencia artificial</p>' + band('')), ['inteligencia artificial']);
+  assert.deepEqual(mentions(band('') .replace('Top Note</a>', 'Top Note con IA</a>')), ['IA']);
+  assert.deepEqual(mentions(band('', '/proyectos/otro')), ['inteligencia artificial']);
 });
 
 test('(d) las paginas de proyecto revisadas no nombran la IA (RF-32)', () => {

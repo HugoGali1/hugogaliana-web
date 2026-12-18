@@ -1,23 +1,23 @@
-# Proyecto: Aperture Technologies. Textos de specs/004-rediseno-y-astro/textos.md y, donde no
-# los trae, de la página que había en public/proyectos/ (RF-12, RF-13).
+# Proyecto: Aperture Technologies. Textos de specs/005-lavado-de-cara/textos.md (§2.2) y, donde
+# no los trae, los que ya publicaba la rama (RF-1, RF-2).
 # En los párrafos: **negrita**, [texto](enlace) y `código`.
 name: "Aperture Technologies"
 shortName: "Aperture"
 order: 2
-tag: "En producción · Cliente real"
+tag: "Prácticas en Metalls del Camp · En uso"
 domain: "aperturetechnologies.es"
 color: "paper"
-summary: "La web de una empresa de software para la gestión de residuos. Es un cliente real: la diseñé, la construí y la publiqué durante mis prácticas, y hoy es su cara en internet."
-lead: "La web de una empresa de software para la gestión de residuos. Es un cliente real: la diseñé, la construí y la publiqué durante mis prácticas del grado, y hoy es su cara en internet."
+summary: "La web de Aperture Technologies, una empresa de software para la gestión de residuos que forma parte de Metalls del Camp. La diseñé y la programé durante mis prácticas, y sigue en uso."
+lead: "La web de Aperture Technologies. La diseñé y la programé durante mis tres meses de prácticas en Metalls del Camp, la empresa de la que forma parte."
 facts:
   - term: "Qué es"
     value: "Web corporativa de una empresa de software"
   - term: "Mi papel"
-    value: "Diseño, desarrollo y puesta en producción"
+    value: "Diseño, desarrollo y publicación"
   - term: "Tecnología"
     value: "React · Vite · EmailJS"
   - term: "Estado"
-    value: "En producción"
+    value: "En uso"
 shots:
   main:
     src: "/assets/shot-aperture.jpg?v=2"
@@ -30,9 +30,9 @@ links:
     label: "Visitar la web ↗"
 seo:
   title: "Aperture Technologies · Web corporativa · Hugo Galiana"
-  description: "La web corporativa de Aperture Technologies, empresa de software para la gestión de residuos. Diseñada, construida y publicada por Hugo Galiana. En producción."
+  description: "La web corporativa de Aperture Technologies, empresa de software para la gestión de residuos. Diseñada y programada por Hugo Galiana durante sus prácticas. Sigue en uso."
   ogTitle: "Aperture Technologies · Web corporativa"
-  ogDescription: "Web corporativa para una empresa de software de gestión de residuos. Diseñada, construida y publicada por Hugo Galiana."
+  ogDescription: "Web corporativa de una empresa de software para la gestión de residuos, hecha por Hugo Galiana durante sus prácticas."
   ogImage: "https://hugogaliana.com/assets/shot-aperture.jpg"
   ogImageAlt: "Portada de la web de Aperture Technologies"
 structuredData:
@@ -46,41 +46,38 @@ sections:
     blocks:
       - type: "text"
         paragraphs:
-          - "Aperture desarrolla software a medida para empresas de gestión de residuos, un sector muy regulado donde el cliente no busca fuegos artificiales: busca estabilidad, datos trazables y a alguien que entienda la normativa."
-      - type: "text"
-        paragraphs:
-          - "La web tenía que decir eso en pocos segundos: **qué hace la empresa, para quién y cómo contactar**. Y tenía que transmitir la seriedad de una empresa técnica sin resultar fría."
-  - title: "Lo que construí"
+          - "Aperture hace software para empresas de gestión de residuos. Necesitaba una web que explicara rápido qué hace, para quién y cómo contactar."
+          - "Fue un encargo dentro de mis prácticas. El resto del tiempo lo dediqué a la aplicación interna de Metalls del Camp, en C#."
+  - title: "Qué hace"
     blocks:
       - type: "text"
         paragraphs:
-          - "La web completa: estructura, diseño, textos de interfaz, desarrollo y publicación."
+          - "La web completa, desde la estructura hasta la publicación. Está en [aperturetechnologies.es](https://aperturetechnologies.es) y sigue en uso."
       - type: "columns"
         items:
           - kicker: "Contenido"
-            title: "Qué hacen, y por qué fiarse"
+            title: "Qué hace la empresa"
             items:
               - "Servicios: desarrollo a medida, aplicaciones progresivas, plataformas SaaS, datos e IA y consultoría técnica."
-              - "Misión, visión y la forma de trabajar del equipo."
-              - "Un mensaje escrito para su sector, no genérico."
+              - "Misión, visión y forma de trabajar del equipo."
           - kicker: "Contacto"
-            title: "Un formulario que no pierde clientes"
+            title: "Formulario"
             items:
-              - "Validación campo a campo, con el error junto al campo que falla."
-              - "El mensaje llega directo al correo de la empresa."
-              - "Confirmación clara al enviar, y aviso si algo falla."
-              - "Consentimiento de privacidad antes de enviar."
+              - "Cada campo se valida por separado y el error sale junto al campo que falla."
+              - "El mensaje llega al correo de la empresa."
+              - "Confirmación al enviar y aviso si algo falla."
+              - "Hay que aceptar la política de privacidad antes de enviar."
           - kicker: "Legal"
-            title: "Lista para publicar"
+            title: "Textos legales"
             items:
               - "Aviso legal."
               - "Política de privacidad."
               - "Política de cookies."
-  - title: "Por dentro (para quien quiera el detalle técnico)"
+  - title: "Tecnología"
     blocks:
       - type: "text"
         paragraphs:
-          - "Es una aplicación de una sola página en React, compilada con Vite en unos pocos ficheros estáticos. No necesita servidor propio: se sirve tal cual, así que es rápida, barata de alojar y no tiene nada que mantener."
+          - "Es una aplicación de una sola página en React, compilada con Vite en unos pocos archivos estáticos. Se sirve tal cual, sin servidor propio, así que alojarla cuesta poco y no hay nada que mantener detrás."
       - type: "stack"
         items:
           - term: "Interfaz"
@@ -88,34 +85,26 @@ sections:
             detail: "componentes propios, sin plantilla"
           - term: "Compilación"
             value: "Vite"
-            detail: "salida estática, lista para cualquier alojamiento"
+            detail: "salida estática, vale para cualquier alojamiento"
           - term: "Formulario"
             value: "EmailJS"
-            detail: "envío al correo sin backend propio"
+            detail: "envío al correo sin servidor propio"
           - term: "Tipografía"
             value: "Outfit + JetBrains Mono"
-  - title: "Decisiones que tomé, y por qué"
+  - title: "Decisiones"
     blocks:
       - type: "decisions"
         items:
           - title: "Sin servidor que mantener"
             paragraphs:
-              - "Una web corporativa se actualiza poco. Montarle un backend solo para el formulario sería un servidor más que vigilar y pagar. El envío va por un servicio externo y la web entera es estática."
-            tradeoff: "A cambio: el formulario depende de ese servicio y de su cupo de envíos, más que suficiente para el volumen de una empresa así."
-          - title: "Una marca dibujada con código"
+              - "Una web corporativa cambia poco. Montarle un servidor solo para el formulario sería una máquina más que vigilar y pagar, así que el envío va por un servicio externo y la web entera es estática."
+            tradeoff: "A cambio: el formulario depende de ese servicio y de su cupo de envíos, que da de sobra para los mensajes que recibe una empresa así."
+          - title: "El logo, en CSS"
             paragraphs:
-              - "El símbolo de Aperture no es una imagen: es un cuadrado con degradado y un marco interior hecho en CSS. Pesa cero, se ve nítido en cualquier pantalla y cambiarle el color es tocar una línea."
-          - title: "Tono sobrio para un sector serio"
-            paragraphs:
-              - "Frases cortas, promesas concretas («un interlocutor técnico real, no un ticket perdido en una cola») y nada de palabras de moda. El público son responsables de operaciones, no compradores de tendencias."
-  - title: "El resultado"
-    blocks:
-      - type: "text"
-        paragraphs:
-          - "Es un cliente real y la web sigue en uso. La web está publicada en [aperturetechnologies.es](https://aperturetechnologies.es) y es la que la empresa enseña hoy a sus clientes."
+              - "Dibujé el símbolo de Aperture con un cuadrado de degradado y un marco por dentro. Se ve nítido en cualquier pantalla y, para cambiarle el color, se toca una línea."
 cta:
-  title: "La web, en producción."
-  text: "Sigue publicada y en uso."
+  title: "La web sigue publicada."
+  text: "Es la que usa hoy Aperture Technologies."
   label: "Visitar la web ↗"
   href: "https://aperturetechnologies.es"
-updated: "2026-09-23"
+updated: "2026-12-18"

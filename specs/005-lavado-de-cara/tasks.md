@@ -51,7 +51,7 @@ cotejados con `textos.md`; tarjeta de la portada cotejada; 390 px y
 escritorio; `npm test` en verde.
 
 - [x] T3 · Brasa y Ascuas (§2.1).
-- [ ] T4 · Aperture Technologies (§2.2): etiqueta nueva (RF-38), sin
+- [x] T4 · Aperture Technologies (§2.2): etiqueta nueva (RF-38), sin
       «cliente». Sin dudas que la bloqueen (12 resuelta).
       Además: quitar de `voz` la excepción de la banda «Siguiente proyecto»
       (`withoutNextBand`), que solo existe por la etiqueta «cliente real».

@@ -231,7 +231,8 @@ con los ajustes de `tasks.md`, y las dos specs se cierran y se fusionan en
   portada, salvo en el panel de Top Note y en el paso 4 de «Cómo trabajo».
 - RF-32: EL SISTEMA no nombrará la IA en el texto visible de las páginas de
   Brasa y Ascuas, Aperture y PiezaxPieza, salvo la expresión «datos e IA»
-  de la lista de servicios de Aperture.
+  de la lista de servicios de Aperture y la etiqueta de Top Note en la
+  banda «Siguiente proyecto» (como su panel en la portada, RF-31).
 
 ### Páginas de proyecto
 - RF-33: EL SISTEMA mostrará en cada página de proyecto las secciones con
