@@ -152,9 +152,12 @@ function init(hero) {
   const stage = hero.querySelector('.stage');
   const h1 = hero.querySelector('h1');
   const aside = hero.querySelector('.aside');
+  const portrait = aside && aside.querySelector('.portrait');
+  const sub = aside && aside.querySelector('.sub');
+  const tag = hero.querySelector('.frasco .tag');
   const canvas = hero.querySelector('.frasco-gl');
   const link = hero.querySelector('.frasco');
-  if (!stage || !h1 || !aside || !canvas || !link) return;
+  if (!stage || !h1 || !aside || !canvas || !link || !portrait || !sub || !tag) return;
 
   const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
   const mqSmall = matchMedia('(max-width: 720px)');
@@ -243,30 +246,48 @@ function init(hero) {
   /* ---------- geometria: zona de reposo y deriva ----------
      Todo en coordenadas de .stage. El frasco (su caja inclinada hasta 0,2 rad)
      solo deriva en la esquina baja derecha del H1, a la derecha de la linea
-     mas larga que toque su altura: nunca roza una letra. */
+     mas larga que toque su altura: nunca roza una letra. A 720 px o menos es
+     tan alto como el H1 y su zona es el hueco a la derecha del retrato, entre
+     el H1 y el subtitulo, con la etiqueta dentro (RF-47). */
   function geometry(hb, sr) {
+    const sm = mqSmall.matches;
     const hl = hb.left - sr.left, ht = hb.top - sr.top, hw = hb.width, hh = hb.height;
-    const bh = Math.min(hh * (mqSmall.matches ? .42 : .56), 380);
-    S0 = bh / BH;
-    lw = Math.max(BW * S0, 44); lh = Math.max(BH * S0, 44);
-    const ax = (lw * .98 + lh * .2) / 2, ay = (lh * .98 + lw * .2) / 2;
     const tw = lines.reduce((m, l) => Math.max(m, l.x + l.w), 0);
-    const g = Math.max(4, 14 * S0), J = 4 * S0;
-    const bottom = ht + hh + clamp((aside.getBoundingClientRect().top - hb.bottom) / 2, 0, ay * .15);
-    const xmax = hl + hw - ax;
-    let Ay = 0, xmin = xmax;
-    for (const f of [.07, .035, 0]) {
-      Ay = f * bh;
-      const top = bottom - 2 * (ay + Ay + J);
-      xmin = lines.reduce((m, l) => (ht + l.y + l.h > top ? Math.max(m, hl + l.x + l.w) : m), hl) + g + ax;
-      if (xmax - xmin >= 24) break;
+    let bh, ax, ay, g, J, bottom, xmax, xmin, Ay, ok;
+    /* en pequeno, si a ese alto no cabe junto a las lineas del H1, baja un escalon */
+    for (const q of sm ? [1, .9, .8, .7] : [1]) {
+      bh = Math.min(sm ? Math.min(hh * 1.08, 150 + hh / 2.68 * .75) * q : hh * .56, 380);
+      S0 = bh / BH;
+      lw = Math.max(BW * S0, 44); lh = Math.max(BH * S0, 44);
+      ax = (lw * .98 + lh * .2) / 2; ay = (lh * .98 + lw * .2) / 2;
+      g = Math.max(4, 14 * S0); J = 4 * S0;
+      bottom = ht + hh + clamp((aside.getBoundingClientRect().top - hb.bottom) / 2, 0, ay * .15);
+      let xb = 0;
+      xmax = hl + hw - ax;
+      if (sm) {
+        /* la etiqueta (pegada a la derecha del frasco) cae en el hueco, y todo a la derecha del retrato */
+        bottom = sub.getBoundingClientRect().top - sr.top - 12 - tag.offsetHeight;
+        xb = portrait.getBoundingClientRect().right - sr.left + g + Math.max(ax, tag.offsetWidth - lw / 2 + 10);
+      }
+      xmin = xmax;
+      for (const f of [.07, .035, 0]) {
+        Ay = f * bh;
+        const top = bottom - 2 * (ay + Ay + J);
+        xmin = Math.max(xb, lines.reduce((m, l) => (ht + l.y + l.h > top ? Math.max(m, hl + l.x + l.w) : m), hl) + g + ax);
+        if ((ok = xmax - xmin >= (sm ? 16 : 24))) break;
+      }
+      if (ok) break;
     }
     const Ax = Math.max(0, Math.min(.12 * tw, (xmax - xmin) / 2));
-    restX = clamp(hl + .86 * tw, xmin + Ax, Math.max(xmin + Ax, xmax - Ax));
+    restX = clamp(sm ? (xmin + xmax) / 2 : hl + .86 * tw, xmin + Ax, Math.max(xmin + Ax, xmax - Ax));
     restY = bottom - ay - Ay - J;
     W = { x0: restX - Ax, x1: restX + Ax, y0: restY - Ay - J, y1: restY + Ay + J };
     amp = { Ax, Ay, J };
-    R = {
+    /* zona alcanzable con el dedo; en pequeno, nunca a la izquierda ni debajo de la de reposo (retrato, subtitulo) */
+    R = sm ? {
+      x0: W.x0, x1: Math.max(xmax, W.x1),
+      y0: Math.min(ht + ay, W.y0), y1: W.y1,
+    } : {
       x0: Math.min(hl + lw * .4, W.x0), x1: Math.max(hl + tw - lw * .1, W.x1),
       y0: Math.min(ht + bh * .42, W.y0), y1: Math.max(ht + hh - bh * .42, W.y1),
     };
@@ -422,7 +443,8 @@ function init(hero) {
 
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; wake(); }).observe(hero);
   document.addEventListener('visibilitychange', wake);
-  new ResizeObserver(() => { if (ready) invalidate(); }).observe(h1);
+  const ro = new ResizeObserver(() => { if (ready) invalidate(); });
+  ro.observe(h1); ro.observe(aside);
   addEventListener('resize', () => {
     if (ready && (innerWidth !== lastIW || devicePixelRatio !== lastDpr)) invalidate();
   });

@@ -140,7 +140,6 @@
   position: absolute;
   left: 50%;
   bottom: -6px;
-  translate: -50% 100%;
   padding: 8px 12px;
   background: var(--ink);
   color: var(--bg);
@@ -149,16 +148,21 @@
   text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
-  transform: translateY(-6px);
+  /* solo `transform`: el minificador mezcla mal `translate` y `transform` */
+  --tx: -50%;
+  transform: translate(var(--tx), calc(100% - 6px));
   transition: opacity .2s, transform .2s;
 }
-.frasco:hover .tag, .frasco:focus-visible .tag { opacity: 1; transform: none; }
+.frasco:hover .tag, .frasco:focus-visible .tag { opacity: 1; transform: translate(var(--tx), 100%); }
 .frasco:focus-visible { outline-offset: 6px; }
 .gl-ok .frasco { cursor: pointer; }
-/* Táctil: la etiqueta se ve siempre (RF-45); el escenario le deja hueco */
+/* Táctil: la etiqueta se ve siempre (RF-45) */
 @media (pointer: coarse) {
-  .frasco .tag { opacity: 1; transform: none; left: auto; right: 0; translate: 0 100%; }
-  .hero .stage { row-gap: max(var(--space-m), 44px); }
+  .frasco .tag { --tx: 0%; opacity: 1; transform: translate(var(--tx), 100%); left: auto; right: 0; }
+}
+/* a más de 720 px la etiqueta cae bajo el H1 y el escenario le deja hueco; en móvil cae junto al retrato */
+@media (min-width: 721px) {
+  .hero .stage { row-gap: max(var(--space-m), 48px); }
 }
 
 /* ---------- Habilidades (spec 005, RF-15 a RF-17) ---------- */
@@ -434,9 +438,14 @@
   .hero { --fs-hero: 12.2vw; }
   .hero .aside { grid-template-columns: minmax(0, 1fr); }
   .hero .aside .portrait { grid-row: auto; max-width: 170px; }
-  .frasco { --bh: calc(var(--h1h) * .42); }
-  /* el frasco queda pegado al borde derecho: la etiqueta se alinea a su derecha para no salirse */
-  .frasco .tag { left: auto; right: 0; translate: 0 100%; }
+  /* RF-47: el frasco, tan alto como el H1 (algo más), en el hueco a la derecha del retrato
+     (170 px) y sobre el subtítulo, con su etiqueta debajo (unos 41 px); el script calcula lo mismo */
+  .frasco {
+    --bh: min(calc(var(--h1h) * 1.08), calc(150px + var(--fs-hero) * .75), 380px);
+    top: calc(var(--h1h) + var(--space-m) + var(--space-s) + 129px - var(--bh) * 1.1);
+  }
+  /* la etiqueta se alinea a la derecha del frasco para no salirse */
+  .frasco .tag { --tx: 0%; left: auto; right: 0; }
   .skills-head h2 { font-size: 15vw; }
   .layer h3 { font-size: min(21vw, 110px); }
   .uses li { grid-template-columns: 1fr; }

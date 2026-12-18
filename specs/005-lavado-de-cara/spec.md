@@ -308,9 +308,14 @@ Valores tomados del prototipo pulido de
   carga en el panel Performance (el arranque va después de `load`) y con el
   CLS de «Rendimiento del hero».
 - RF-47: EL SISTEMA dará al frasco un alto del 56 % del alto del H1 en
-  escritorio, con 380 px como máximo, y del 42 % a 720 px o menos, y lo
+  escritorio, con 380 px como máximo, y lo
   dejará en reposo y en deriva en la esquina inferior derecha del H1
-  (hacia el 86 % del ancho del texto), sin tapar las letras. Solo el puntero
+  (hacia el 86 % del ancho del texto), sin tapar las letras. A 720 px o
+  menos (Hugo, 18/12/2026: más grande en móvil), el alto será de al menos
+  el 100 % del alto del H1 (el 90 % entre 700 y 720 px, donde el hueco no da
+  para más) y el reposo y la deriva quedarán en el hueco a la
+  derecha del retrato, entre el H1 y el subtítulo, con la etiqueta dentro
+  de ese hueco. Solo el puntero
   o el dedo pueden llevarlo encima del H1. En ningún momento tapa el
   subtítulo, el retrato ni los botones ni intercepta sus clics. Se verifica
   a 1440 px, 1024 px, 390 px y 360 px midiendo con `getBoundingClientRect`
@@ -430,9 +435,8 @@ Valores tomados del prototipo pulido de
   giro de pantalla), vuelve a copiarlas, sin redibujar más de una vez por
   fotograma (en Safari móvil la barra de direcciones cambia el alto a
   menudo: pendiente de la Estilista).
-- Frasco a 390 px cuando la deriva sube: hoy roza la última letra de
-  «desarrollador». La T7b no se cierra hasta que no la tape en reposo ni en
-  deriva (RF-47).
+- Frasco a 390 y 360 px: ni en reposo ni en deriva toca una letra del H1,
+  el retrato o el subtítulo (RF-47).
 - Frasco con teclado: el foco viaja con el frasco; si está derivando, el
   contorno de 4 px se mueve con él.
 - Navegador con WebGL pero muy lento (bajo consumo, iOS a 30 fps): se

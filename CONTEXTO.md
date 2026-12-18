@@ -50,9 +50,11 @@ construccion...» (peticion de Hugo, 18/12). Detalle menor de la T6: a 1440 px l
 en dos lineas (a 1280 y 390 px, en una). Ya no
 quedan dudas que bloqueen. El README del repo `topnote` contradice la pagina
 (clave de Gemini en el navegador, +30.000 perfumes): sin tocar. El hero «Cristal» (T7b)
-esta hecho y validado (`src/scripts/frasco.js`, 6.635 B con gzip); faltan las
-pruebas en el preview y en moviles (lista de cierre de `tasks.md`). A 390 px el
-frasco mide 50x58 px (42 % del H1, RF-47): Hugo decide si lo quiere mayor. El
+esta hecho y validado (`src/scripts/frasco.js`, 6.838 B con gzip); faltan las
+pruebas en el preview y en moviles (lista de cierre de `tasks.md`). En movil el
+frasco va a la derecha del retrato y mide 78x138 px a 390 (peticion de Hugo,
+18/12). Ojo: el minificador mezcla mal `translate` y `transform` en un mismo
+elemento; usar solo `transform`. El
 prototipo sigue SIN COMMIT en `../hugogaliana-web-prueba-hero-2`: no borrarlo
 sin su permiso. Sigue la T8; Hugo pidio parar tras la T7b (18/12).
  No se vuelve
