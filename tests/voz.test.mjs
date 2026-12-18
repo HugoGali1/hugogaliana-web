@@ -3,8 +3,9 @@
  *
  * (a) Ninguna frase prohibida de la seccion 4 de textos.md en el texto de las
  * paginas fuera de /topnote (texto visible, <title>, metas y datos
- * estructurados) ni en los JS propios de dist/_astro/. (c) queda para la
- * tarea que revisa la portada; (d) se aplica a las paginas de proyecto revisadas. Mientras dura la spec,
+ * estructurados) ni en los JS propios de dist/_astro/. (c) la portada no
+ * nombra la IA salvo en Top Note y en el unico paso marcado de «Como trabajo»;
+ * (d) se aplica a las paginas de proyecto revisadas. Mientras dura la spec,
  * (a), (c) y (d) se aplican solo a las paginas de REVISADAS (crece en cada
  * tarea y desaparece en la T11); (b), las marcas pendientes, se aplica siempre.
  */
@@ -18,9 +19,9 @@ import { join } from 'node:path';
 const REVISADAS = ['index.html', 'proyectos/brasa-y-ascuas.html', 'proyectos/aperture.html', 'proyectos/piezaxpieza.html', 'proyectos/top-note.html'];
 
 /* Bloques de la portada que aun no estan revisados: salen del texto que se
-   comprueba y se incorporan en la T8 (#sobre-mi) y la T10 (#como-trabajo y
-   #contacto). Al revisarlos, se quita su id de esta lista. */
-const SIN_REVISAR = ['sobre-mi', 'como-trabajo', 'contacto'];
+   comprueba y se incorporan en la T10 (#contacto). Al revisarlos, se quita su
+   id de esta lista. */
+const SIN_REVISAR = ['contacto'];
 
 /* Quita de la portada los bloques <section id="..."> indicados. */
 export function sinBloques(html, ids = SIN_REVISAR) {
@@ -170,23 +171,36 @@ test('(d) las paginas de proyecto revisadas no nombran la IA (RF-32)', () => {
   assert.deepEqual(found, []);
 });
 
-/* Regla (c), RF-31: en la portada, quitados los bloques sin revisar y el panel
-   de Top Note, ninguna mencion a la IA. El paso marcado de «Como trabajo» se
-   exigira cuando ese bloque se revise (T10). */
+/* Regla (c), RF-31: en la portada, quitados los bloques sin revisar, el panel
+   de Top Note y el paso marcado con data-ia, ninguna mencion a la IA; y
+   exactamente un paso marcado. */
 export function sinPanelTopNote(html) {
   return html.replace(/<article[^>]*aria-labelledby="pj-top-note"[\s\S]*?<\/article>/i, ' ');
 }
 
-test('(c) autocomprobacion: se excluyen los bloques sin revisar y el panel de Top Note', () => {
-  const page = '<section id="sobre-mi">Usa IA</section><article aria-labelledby="pj-top-note">con Gemini</article><p>Limpio</p>';
-  assert.deepEqual(aiMentions(visibleText(sinPanelTopNote(sinBloques(page)))), []);
-  assert.deepEqual(aiMentions(visibleText(sinPanelTopNote(page))), ['IA']);
-  assert.deepEqual(aiMentions(visibleText(sinBloques(page))), ['Gemini']);
+const PASO_IA = /<li\b[^>]*\sdata-ia\b[^>]*>[\s\S]*?<\/li>/gi;
+export const pasosIA = (html) => html.match(PASO_IA) ?? [];
+export const sinPasoIA = (html) => html.replace(PASO_IA, ' ');
+
+test('(c) autocomprobacion: se excluyen los bloques sin revisar, el panel de Top Note y el paso marcado', () => {
+  const page = '<section id="contacto">Usa IA</section><article aria-labelledby="pj-top-note">con Gemini</article><ol><li data-ia>agentes</li><li>Limpio</li></ol>';
+  const limpia = (h) => aiMentions(visibleText(sinPasoIA(sinPanelTopNote(sinBloques(h)))));
+  assert.deepEqual(limpia(page), []);
+  assert.deepEqual(aiMentions(visibleText(sinPasoIA(sinPanelTopNote(page)))), ['IA']);
+  assert.deepEqual(aiMentions(visibleText(sinPasoIA(sinBloques(page)))), ['Gemini']);
+  assert.deepEqual(aiMentions(visibleText(sinPanelTopNote(sinBloques(page)))), ['agentes']);
+  assert.equal(pasosIA(page).length, 1);
+  assert.equal(pasosIA('<li>uno</li><li>dos</li>').length, 0);
+  assert.equal(pasosIA('<li data-ia>a</li><li data-ia="">b</li>').length, 2);
 });
 
-test('(c) la portada no nombra la IA fuera de Top Note y de los bloques sin revisar (RF-31)', () => {
-  const html = sinPanelTopNote(sinBloques(read('index.html')));
-  assert.ok(!html.includes('id="sobre-mi"') && !html.includes('id="contacto"') && !html.includes('aria-labelledby="pj-top-note"'));
+test('(c) la portada marca exactamente un paso de IA (RF-31)', () => {
+  assert.equal(pasosIA(read('index.html')).length, 1);
+});
+
+test('(c) la portada no nombra la IA fuera de Top Note, del paso marcado y de los bloques sin revisar (RF-31)', () => {
+  const html = sinPasoIA(sinPanelTopNote(sinBloques(read('index.html'))));
+  assert.ok(!html.includes('id="contacto"') && !html.includes('aria-labelledby="pj-top-note"') && !html.includes('data-ia'));
   assert.deepEqual(aiMentions(visibleText(html)), []);
 });
 

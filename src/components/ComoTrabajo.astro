@@ -1,25 +1,26 @@
 ---
-/* Portada, «Cómo trabajo» (RF-27 a RF-29). Textos literales de
-   specs/004-rediseno-y-astro/textos.md. El id lo usa el menú (#como-trabajo).
-   El carril es una lista ordenada con scroll-snap; recibe el foco y se
-   recorre con las flechas gracias a tabindex="0" y su nombre accesible. */
+/* Portada, «Cómo trabajo» (RF-19 y RF-20 de la spec 005, sobre RF-28 y RF-29
+   de la 004). Textos literales de specs/005-lavado-de-cara/textos.md. El id lo
+   usa el menú (#como-trabajo). El carril es una lista ordenada con
+   scroll-snap; recibe el foco y se recorre con las flechas gracias a
+   tabindex="0" y su nombre accesible. El paso con `ia: true` es el único que
+   puede nombrar la IA (RF-31) y lleva data-ia para las pruebas. */
 const steps = [
-  { title: 'Primero, se escribe qué hay que hacer.', text: 'Antes de programar, dejo por escrito qué debe hacer cada cosa y cómo se comprobará que funciona (en el sector, una «spec»). Hasta que está aprobado, no se construye nada.' },
-  { title: 'Asistentes de IA, con papeles separados.', text: 'Trabajo con asistentes de inteligencia artificial: uno hace la tarea y otro distinto la revisa, como un segundo par de ojos.' },
-  { title: 'La última palabra, de una persona.', text: 'La IA ejecuta tareas concretas, nunca decide por su cuenta. Qué se construye, cómo se explica y cuándo se publica lo decido yo.' },
-  { title: 'Cada paso queda registrado.', text: 'Cada tarea se guarda por separado («commit») y se marca como hecha en el plan. Así el historial cuenta qué se hizo y por qué.' },
-  { title: 'Se ve antes de publicarse.', text: 'Cada cambio se publica primero en una copia de prueba (en Vercel) y se revisa ahí. Nada llega a la web real sin haberse visto antes.' },
+  { title: 'Escribo antes de programar.', text: 'Dejo por escrito qué tiene que hacer cada cosa y cómo voy a comprobar que lo hace. En el sector se llama «spec».' },
+  { title: 'Un commit por tarea.', text: 'Cada tarea va en su propio commit, así que el historial de GitHub cuenta qué cambió y cuándo.' },
+  { title: 'Lo miro antes de publicarlo.', text: 'Subo cada cambio a una copia de prueba en Vercel y lo reviso allí, en el móvil y en el ordenador.' },
+  { title: 'La IA, como herramienta.', text: 'Uso asistentes de IA para programar. Reviso y pruebo lo que escriben, y las decisiones las tomo yo.', ia: true },
 ];
-const colors = ['accent', 'bg', 'paper', 'accent', 'bg'];
+const colors = ['accent', 'bg', 'paper', 'accent'];
 ---
 <section id="como-trabajo" class="method on-ink" aria-labelledby="h-metodo">
   <div class="method-head">
-    <h2 id="h-metodo" class="rv">Así trabajo, y puedes comprobarlo.</h2>
-    <p class="rv">Esta web está hecha con este método y su código es público: cualquiera puede ver cada paso.</p>
+    <h2 id="h-metodo" class="rv">Cómo trabajo.</h2>
+    <p class="rv">Esta web sigue este proceso y su código está en GitHub.</p>
   </div>
-  <ol class="rail" role="list" tabindex="0" aria-label="Los cinco pasos del método. Desplázate con las flechas del teclado.">
+  <ol class="rail" role="list" tabindex="0" aria-label="Los cuatro pasos de cómo trabajo. Desplázate con las flechas del teclado.">
     {steps.map((s, i) => (
-      <li class={`step c-${colors[i]}`}>
+      <li class={`step c-${colors[i]}`} data-ia={s.ia ? "" : undefined}>
         <span class="num display" aria-hidden="true">{i + 1}</span>
         <div>
           <h3>{s.title}</h3>

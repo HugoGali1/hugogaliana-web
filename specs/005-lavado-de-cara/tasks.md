@@ -109,7 +109,7 @@ escritorio; `npm test` en verde.
         con su nombre.
       - Hugo lo prueba en un iPhone (ningún aviso de permiso) y un Android.
       - `npm test` en verde.
-- [ ] T8 · **Delicada (datos personales).** «Quién soy» y «Cómo trabajo»
+- [x] T8 · **Delicada (datos personales).** «Quién soy» y «Cómo trabajo»
       (RF-18 a RF-20): prácticas en Metalls del Camp, C#, Aperture;
       cuatro pasos, uno solo con la IA y marcado para la prueba (RF-31).
       Dudas 5 y 6 resueltas.

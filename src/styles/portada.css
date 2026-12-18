@@ -352,6 +352,10 @@
   padding: 28px;
   color: var(--ink);
 }
+/* Siempre asoma la tarjeta siguiente; desde 1360 px caben las cuatro */
+@media (min-width: 721px) { .step { flex-basis: 42vw; } }
+@media (min-width: 1000px) { .step { flex-basis: 30vw; } }
+@media (min-width: 1360px) { .step { flex: 1 0 300px; } }
 .step.c-accent { background: var(--accent); }
 .step.c-bg { background: var(--bg); }
 .step.c-paper { background: var(--paper); }

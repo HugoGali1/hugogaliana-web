@@ -85,6 +85,31 @@ test('RF-15: #habilidades tiene titular, entradilla y cuatro bandas numeradas', 
   assert.doesNotMatch(sec, /<img|<svg|<progress|%/);
 });
 
+test('RF-18: «Quién soy» trae el titular y tres párrafos, el primero destacado', () => {
+  const sec = home.match(/<section id="sobre-mi"[\s\S]*?<\/section>/)[0];
+  assert.equal(textOf(byId(sec, 'h-about')), 'Hugo Galiana Real.');
+  assert.equal((sec.match(/<p\b/g) ?? []).length, 3);
+  assert.equal((sec.match(/<p class="lead\b/g) ?? []).length, 1);
+  assert.match(sec, /class="about-rest[^"]*"[\s\S]*<p>[\s\S]*<\/p>\s*<p>/);
+});
+
+test('RF-19 y RF-20: «Cómo trabajo» tiene cuatro pasos en el carril, con su nombre accesible', () => {
+  const sec = home.match(/<section id="como-trabajo"[\s\S]*?<\/section>/)[0];
+  assert.equal(textOf(byId(sec, 'h-metodo')), 'Cómo trabajo.');
+  const rail = sec.match(/<ol class="rail"([^>]*)>([\s\S]*?)<\/ol>/);
+  assert.ok(rail, 'falta el carril');
+  assert.match(rail[1], /aria-label="Los cuatro pasos de cómo trabajo\. Desplázate con las flechas del teclado\."/);
+  assert.match(rail[1], /tabindex="0"/);
+  const steps = [...rail[2].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+  assert.equal(steps.length, 4);
+  for (const s of steps) {
+    assert.ok(textOf(s.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)[1]).length > 0, 'titulo');
+    assert.ok(textOf(s.match(/<h3[^>]*>[\s\S]*?<\/h3>\s*<p>([\s\S]*?)<\/p>/)[1]).length > 0, 'texto');
+  }
+  assert.match(sec, /Ver el código de esta web ↗/);
+  assert.match(sec, /Leer los planes \(specs\) ↗/);
+});
+
 /* ---------- Frasco de Top Note (T7b, RF-43 a RF-45, RF-49, RF-52) ---------- */
 const hero = home.match(/<header class="hero"[\s\S]*?<\/header>/)[0];
 const frascoLink = hero.match(/<a class="frasco"[^>]*>[\s\S]*?<\/a>/)?.[0];
