@@ -705,5 +705,5 @@ frenan solo las tareas que indican.
 
 El hero «Cristal» (D13, RF-42 a RF-55, «Rendimiento del hero», dudas 14 a
 19, T7b y su apartado de `textos.md`), añadido el 17/12/2026, lo aprobó
-Hugo el 18/12/2026. Queda por confirmar solo el límite de peso del JS del
-frasco (7 KB con gzip), según lo que pese la versión final del prototipo.
+Hugo el 18/12/2026. El JS del frasco final del prototipo pesa 6.352 B con
+gzip, dentro del límite de 7 KB, que se mantiene.
