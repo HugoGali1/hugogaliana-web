@@ -1,15 +1,16 @@
 ---
-/* Portada, contacto (RF-30, RF-32 a RF-39). Formulario delicado: el envío es el
-   de siempre (Web3Forms, misma clave pública, mismos campos y orden de
-   comprobaciones); solo cambian los textos de specs/004-rediseno-y-astro/
-   textos.md. Sin JS el formulario hace un POST normal a Web3Forms (RF-39).
+/* Portada, contacto (spec 005, RF-23 a RF-28, y RF-32 a RF-39 de la 004).
+   Formulario delicado: el envío es el de siempre (Web3Forms, misma clave
+   pública, mismos campos y orden de comprobaciones); en la 005 solo cambian
+   la entradilla y los textos de errores y avisos (specs/005-lavado-de-cara/
+   textos.md). Sin JS el formulario hace un POST normal a Web3Forms (RF-39).
    «Recibido» solo se muestra con 200 y success:true (RF-36): nadie más toca
    .sent ni .form-ok. */
 ---
 <section id="contacto" class="contact on-accent" aria-labelledby="h-contacto">
   <div class="contact-wrap">
     <h2 id="h-contacto" class="rv">Hablemos.</h2>
-    <p class="lede rv">¿Tienes una idea, un problema o una oferta de trabajo? Cuéntamelo con tus palabras, sin tecnicismos. Te contesto yo, en persona.</p>
+    <p class="lede rv">Escríbeme si tienes una oferta de trabajo o un proyecto en mente. Si lo prefieres, también estoy en <a href="https://www.linkedin.com/in/hugo-galiana-real-8a1831329/">LinkedIn</a> y en <a href="https://github.com/HugoGali1">GitHub</a>.</p>
     <form class="cform rv" id="cform" method="POST" action="https://api.web3forms.com/submit" novalidate>
       <input type="hidden" name="access_key" id="w3f-key" value="19029ac9-2e87-4a0d-82e3-4cb66b1ac2ea">
       <div class="cform-grid">
@@ -49,10 +50,10 @@
 </section>
 
 <script>
-  /* Lógica portada tal cual de la portada anterior: mismos tiempos (20 s sin
+  /* Lógica de la 004 sin tocar (spec 005, RF-28): mismos tiempos (20 s sin
      respuesta, 25 s sin resolverse), mismos códigos, mismo orden de
-     comprobaciones y mismo mailto. Cambian solo dos cosas de texto: «envío»
-     con tilde y la frase final «para que lo mandes desde ahí». */
+     comprobaciones y mismo mailto. La 005 cambia solo los textos de RF-24 a
+     RF-27; en RF-27 el motivo técnico va solo a la consola. */
   const EMAIL = 'hgalianareal@gmail.com';
   const W3F_ENDPOINT = 'https://api.web3forms.com/submit';
   const keyInput = document.getElementById('w3f-key') as HTMLInputElement | null;
@@ -111,10 +112,12 @@
     cform.classList.add('sent');
     (cform.querySelector('.form-ok') as HTMLElement).hidden = false;
   }
-  function failGracefully(reason: string, n: string, m: string, t: string) {
+  /* `logged` es lo que se escribe en la consola; si falta, el propio aviso.
+     Así RF-27 registra el motivo técnico sin mostrarlo en la página. */
+  function failGracefully(reason: string, n: string, m: string, t: string, logged?: string) {
     resetBtn();
     noteMsg(reason, true);
-    if (window.console && console.warn) console.warn('[contacto] no entregado:', reason);
+    if (window.console && console.warn) console.warn('[contacto] no entregado:', logged ?? reason);
     setTimeout(() => mailtoFallback(n, m, t), 900);
   }
 
@@ -124,15 +127,15 @@
     const n = fName.value.trim(), m = fMail.value.trim(), t = fMsg.value.trim();
     const tel = fTel ? fTel.value.trim() : '';
     if (botcheck && botcheck.checked) return; /* bot: se traga el envío en silencio */
-    if (!n) return fieldError(fName, 'Dime tu nombre y le doy salida.');
+    if (!n) return fieldError(fName, 'Escribe tu nombre para poder responderte.');
     if (!isMail(m)) return fieldError(fMail, 'Revisa el correo: sin él no puedo responderte.');
-    if (t.length < 10) return fieldError(fMsg, 'Cuéntame un poco más de tu proyecto, aunque sea en dos líneas.');
+    if (t.length < 10) return fieldError(fMsg, 'Cuéntame un poco más, aunque sea en dos líneas.');
     /* el consentimiento es la base legal del envío: sin casilla, no sale nada */
     if (fLegal && !fLegal.checked) return fieldError(fLegal, 'Marca la casilla de la política de privacidad para poder enviarlo.');
 
     if (!KEY_OK) {
       if (window.console && console.error) console.error('[contacto] Falta la access key de Web3Forms en <input id="w3f-key">. Es gratis: https://web3forms.com');
-      return failGracefully('El envío automático no está configurado todavía. Te abro tu correo con el mensaje ya escrito para que lo mandes desde ahí.', n, m, t);
+      return failGracefully('Ahora mismo no puedo enviarlo desde aquí. Te abro tu correo con el mensaje ya escrito para que lo mandes desde ahí.', n, m, t);
     }
 
     sendBtn.disabled = true;
@@ -176,7 +179,8 @@
         if (res.status === 200 && d.success === true) return markDelivered();
         if (res.status === 429) return failGracefully('Se han enviado demasiados mensajes seguidos desde aquí. Te abro tu correo para que lo mandes desde ahí, sin esperar.', n, m, t);
         const why = (d.body && d.body.message) || d.message || ('respuesta ' + res.status);
-        failGracefully('No he podido confirmar la entrega (' + why + '). Te abro tu correo con el mensaje ya escrito para que lo mandes desde ahí.', n, m, t);
+        /* RF-27: el motivo técnico no sale en la página, solo en la consola */
+        failGracefully('No he podido confirmar que el mensaje haya llegado. Te abro tu correo con el mensaje ya escrito para que lo mandes desde ahí.', n, m, t, why);
       })
       .catch(() => {
         clearTimeout(to);

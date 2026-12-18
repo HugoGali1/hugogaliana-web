@@ -3,11 +3,12 @@
  *
  * (a) Ninguna frase prohibida de la seccion 4 de textos.md en el texto de las
  * paginas fuera de /topnote (texto visible, <title>, metas y datos
- * estructurados) ni en los JS propios de dist/_astro/. (c) la portada no
- * nombra la IA salvo en Top Note y en el unico paso marcado de «Como trabajo»;
- * (d) se aplica a las paginas de proyecto revisadas. Mientras dura la spec,
- * (a), (c) y (d) se aplican solo a las paginas de REVISADAS (crece en cada
- * tarea y desaparece en la T11); (b), las marcas pendientes, se aplica siempre.
+ * estructurados) ni en el JS propio (modulos de dist/_astro/ y scripts en
+ * linea de la portada). (c) la portada no nombra la IA salvo en Top Note y en
+ * el unico paso marcado de «Como trabajo»; (d) se aplica a las paginas de
+ * proyecto revisadas. Mientras dura la spec, (a), (c) y (d) se aplican solo a
+ * las paginas de REVISADAS (desaparece en la T11); (b), las marcas
+ * pendientes, se aplica siempre.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,18 +18,6 @@ import { join } from 'node:path';
 
 /* Paginas (archivo en dist/) ya revisadas con las reglas de voz. */
 const REVISADAS = ['index.html', 'proyectos/brasa-y-ascuas.html', 'proyectos/aperture.html', 'proyectos/piezaxpieza.html', 'proyectos/top-note.html'];
-
-/* Bloques de la portada que aun no estan revisados: salen del texto que se
-   comprueba y se incorporan en la T10 (#contacto). Al revisarlos, se quita su
-   id de esta lista. */
-const SIN_REVISAR = ['contacto'];
-
-/* Quita de la portada los bloques <section id="..."> indicados. */
-export function sinBloques(html, ids = SIN_REVISAR) {
-  let out = html;
-  for (const id of ids) out = out.replace(new RegExp(`<section[^>]*\\sid="${id}"[\\s\\S]*?</section>`, 'i'), ' ');
-  return out;
-}
 
 /* Seccion 4 de specs/005-lavado-de-cara/textos.md, copiada. */
 const FORBIDDEN = [
@@ -99,19 +88,34 @@ test('autocomprobacion: la regla rechaza una frase prohibida y acepta un texto l
   assert.deepEqual(forbiddenIn('Hago webs que se entienden a la primera.'), []);
 });
 
+/* JS propio de una pagina: scripts en linea (sin ld+json ni /_vercel/) y todos
+   los modulos de _astro/. */
+export function inlineScripts(html) {
+  const out = [];
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    if (/type="application\/ld\+json"/.test(m[1])) continue;
+    if (/\ssrc="/.test(m[1])) continue; /* los enlazados se leen de _astro/ */
+    out.push(m[2]);
+  }
+  return out;
+}
+
+test('(a) autocomprobacion: el JS en linea se revisa y se excluyen ld+json y scripts enlazados', () => {
+  const page = '<script>let a="le doy salida"</script><script type="application/ld+json">{"x":"le doy salida 2"}</script><script src="/_vercel/insights/script.js"></script>';
+  assert.deepEqual(inlineScripts(page), ['let a="le doy salida"']);
+  assert.deepEqual(forbiddenIn(inlineScripts(page).join('\n')), ['le doy salida']);
+  assert.deepEqual(forbiddenIn(inlineScripts('<script>let a="ok"</script>').join('\n')), []);
+});
+
 test('(a) ninguna frase prohibida en las paginas revisadas ni en el JS propio (RF-29)', () => {
   const found = [];
   for (const f of REVISADAS) {
-    const html = f === 'index.html' ? sinBloques(read(f)) : read(f);
-    for (const p of forbiddenIn(pageText(html))) found.push(`${f}: «${p}»`);
+    for (const p of forbiddenIn(pageText(read(f)))) found.push(`${f}: «${p}»`);
   }
-  /* Los JS propios llevan los textos del formulario (T10): solo se exigen
-     cuando la portada este revisada entera (SIN_REVISAR vacia). */
-  if (REVISADAS.includes('index.html') && SIN_REVISAR.length === 0) {
-    for (const f of listFiles(DIST).filter((x) => x.startsWith('_astro/') && x.endsWith('.js'))) {
-      for (const p of forbiddenIn(readFileSync(join(DIST, f), 'utf8'))) found.push(`${f}: «${p}»`);
-    }
+  for (const f of listFiles(DIST).filter((x) => x.startsWith('_astro/') && x.endsWith('.js'))) {
+    for (const p of forbiddenIn(readFileSync(join(DIST, f), 'utf8'))) found.push(`${f}: «${p}»`);
   }
+  for (const p of forbiddenIn(inlineScripts(read('index.html')).join('\n'))) found.push(`index.html (script en linea): «${p}»`);
   assert.deepEqual(found, []);
 });
 
@@ -171,7 +175,7 @@ test('(d) las paginas de proyecto revisadas no nombran la IA (RF-32)', () => {
   assert.deepEqual(found, []);
 });
 
-/* Regla (c), RF-31: en la portada, quitados los bloques sin revisar, el panel
+/* Regla (c), RF-31: en la portada, quitado el panel
    de Top Note y el paso marcado con data-ia, ninguna mencion a la IA; y
    exactamente un paso marcado. */
 export function sinPanelTopNote(html) {
@@ -182,13 +186,13 @@ const PASO_IA = /<li\b[^>]*\sdata-ia\b[^>]*>[\s\S]*?<\/li>/gi;
 export const pasosIA = (html) => html.match(PASO_IA) ?? [];
 export const sinPasoIA = (html) => html.replace(PASO_IA, ' ');
 
-test('(c) autocomprobacion: se excluyen los bloques sin revisar, el panel de Top Note y el paso marcado', () => {
-  const page = '<section id="contacto">Usa IA</section><article aria-labelledby="pj-top-note">con Gemini</article><ol><li data-ia>agentes</li><li>Limpio</li></ol>';
-  const limpia = (h) => aiMentions(visibleText(sinPasoIA(sinPanelTopNote(sinBloques(h)))));
-  assert.deepEqual(limpia(page), []);
-  assert.deepEqual(aiMentions(visibleText(sinPasoIA(sinPanelTopNote(page)))), ['IA']);
-  assert.deepEqual(aiMentions(visibleText(sinPasoIA(sinBloques(page)))), ['Gemini']);
-  assert.deepEqual(aiMentions(visibleText(sinPanelTopNote(sinBloques(page)))), ['agentes']);
+test('(c) autocomprobacion: se excluyen el panel de Top Note y el paso marcado', () => {
+  const page = '<p>Usa IA</p><article aria-labelledby="pj-top-note">con Gemini</article><ol><li data-ia>agentes</li><li>Limpio</li></ol>';
+  const limpia = (h) => aiMentions(visibleText(sinPasoIA(sinPanelTopNote(h)))).join();
+  assert.equal(limpia(page), 'IA');
+  assert.equal(limpia(page.replace('Usa IA', 'Hola')), '');
+  assert.deepEqual(aiMentions(visibleText(sinPasoIA(page))), ['IA', 'Gemini']);
+  assert.deepEqual(aiMentions(visibleText(sinPanelTopNote(page))), ['IA', 'agentes']);
   assert.equal(pasosIA(page).length, 1);
   assert.equal(pasosIA('<li>uno</li><li>dos</li>').length, 0);
   assert.equal(pasosIA('<li data-ia>a</li><li data-ia="">b</li>').length, 2);
@@ -198,9 +202,9 @@ test('(c) la portada marca exactamente un paso de IA (RF-31)', () => {
   assert.equal(pasosIA(read('index.html')).length, 1);
 });
 
-test('(c) la portada no nombra la IA fuera de Top Note, del paso marcado y de los bloques sin revisar (RF-31)', () => {
-  const html = sinPasoIA(sinPanelTopNote(sinBloques(read('index.html'))));
-  assert.ok(!html.includes('id="contacto"') && !html.includes('aria-labelledby="pj-top-note"') && !html.includes('data-ia'));
+test('(c) la portada no nombra la IA fuera de Top Note y del paso marcado (RF-31)', () => {
+  const html = sinPasoIA(sinPanelTopNote(read('index.html')));
+  assert.ok(html.includes('id="contacto"') && !html.includes('aria-labelledby="pj-top-note"') && !html.includes('data-ia'));
   assert.deepEqual(aiMentions(visibleText(html)), []);
 });
 

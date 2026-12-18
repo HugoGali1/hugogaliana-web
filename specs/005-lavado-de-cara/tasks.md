@@ -121,7 +121,7 @@ escritorio; `npm test` en verde.
       Duda 3 resuelta: no se añade nada más.
       Verificación: botón a `#contacto`; colores distintos de los bloques
       vecinos; 390 px; `npm test` en verde.
-- [ ] T10 · **Delicada (formulario).** Contacto: entradilla con LinkedIn y
+- [x] T10 · **Delicada (formulario).** Contacto: entradilla con LinkedIn y
       GitHub (RF-23); errores de RF-24 y RF-25; avisos de RF-26 y RF-27,
       con el motivo técnico solo en la consola; el resto sin tocar (RF-28);
       `formulario.test.mjs` actualizada. `voz` pasa a mirar también los

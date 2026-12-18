@@ -384,6 +384,15 @@
   margin: var(--space-s) 0 var(--space-m);
   letter-spacing: -.015em;
 }
+/* enlaces de la entradilla (RF-23): subrayados, con foco visible y area tactil */
+.contact .lede a {
+  padding-block: 10px; /* area pulsable de 44 px sin mover la linea, como .consent a */
+  text-decoration: underline;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .15em;
+}
+.contact .lede a:hover { text-decoration-thickness: .14em; }
+.contact .lede a:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .cform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 var(--space-m); }
 .fld { margin-bottom: 24px; }
 .fld label { display: block; font-weight: var(--weight-bold); font-size: var(--fs-small); margin-bottom: 2px; }
