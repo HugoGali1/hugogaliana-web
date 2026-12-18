@@ -146,7 +146,7 @@ escritorio; `npm test` en verde.
 Son las T11, T12 y T13 de `specs/004-rediseno-y-astro/tasks.md`, que se
 marcan allí (no aquí) en su propio commit. Ajustes que introduce esta spec:
 
-- [ ] T12 · = T11 de la 004 (limpieza y caché). Además: comprobar que no
+- [x] T12 · = T11 de la 004 (limpieza y caché). Además: comprobar que no
       queda CSS ni JS de la cinta, las capas o el cierre (RF-5 de la 005).
 - [ ] T13 · = T12 de la 004 (`DESIGN.md`). Documenta la banda de
       habilidades, el bloque de encargos y el carril de cuatro pasos, y no

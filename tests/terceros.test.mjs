@@ -9,24 +9,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DIST, listFiles, pagesOutsideTopnote, read, tags } from './lib/dist.mjs';
 
-/* EXCEPCIONES DEL SITIO VIEJO. Las reglas de dominios externos y de paleta
-   solo se aplican a las paginas ya migradas al nuevo diseno (rutas de archivo
-   en dist/, p. ej. '404.html'). Crece en cada tarea de la spec 004 que migra
-   una pagina y desaparece en la T11, cuando las reglas pasan a valer para
-   todas las paginas salvo topnote/. */
-const MIGRADAS = [
-  'index.html',
-  '404.html',
-  'privacidad.html',
-  'proyectos/brasa-y-ascuas.html',
-  'proyectos/piezaxpieza.html',
-  'proyectos/aperture.html',
-  'proyectos/top-note.html',
-];
-
 const PALETTE = ['#e9e6df', '#cb6f4e', '#171a22', '#f6f4ef'];
-const pending = 'pendiente: ninguna pagina migrada todavia (lista MIGRADAS)';
-const skipIfNone = MIGRADAS.length === 0 ? pending : false;
 
 const ANALYTICS = ['/_vercel/insights/script.js', '/_vercel/speed-insights/script.js'];
 
@@ -55,9 +38,9 @@ test('la regla de dominios externos acepta el propio dominio y rechaza el resto'
   assert.equal(isExternal('https://hugogaliana.com.evil.example/x'), true);
 });
 
-test('las paginas migradas no referencian dominios externos (RF-4, RF-70)', { skip: skipIfNone }, () => {
+test('las paginas no referencian dominios externos (RF-4, RF-70)', () => {
   const external = [];
-  for (const page of MIGRADAS) {
+  for (const page of pagesOutsideTopnote()) {
     const html = read(page);
     for (const [name, attr] of [['script', 'src'], ['link', 'href'], ['img', 'src']]) {
       for (const t of tags(html, name)) {
@@ -133,17 +116,17 @@ function badColors(text) {
   return bad;
 }
 
-test('las paginas migradas solo usan colores de la paleta (RF-1)', { skip: skipIfNone }, () => {
+test('las paginas solo usan colores de la paleta (RF-1)', () => {
   const bad = [];
-  for (const page of MIGRADAS) {
+  for (const page of pagesOutsideTopnote()) {
     for (const [where, css] of cssOf(page)) for (const c of badColors(css)) bad.push(`${where}: ${c}`);
   }
   assert.deepEqual(bad, [], `colores fuera de la paleta: ${bad}`);
 });
 
-test('la regla de colores ve el CSS que genera Astro y rechaza lo ajeno', { skip: skipIfNone }, () => {
+test('la regla de colores ve el CSS que genera Astro y rechaza lo ajeno', () => {
   /* La revision no es hueca: lee CSS de verdad (enlazado o en linea)... */
-  for (const page of MIGRADAS) {
+  for (const page of pagesOutsideTopnote()) {
     const css = cssOf(page).map(([, t]) => t).join('\n');
     assert.match(css, /--ink\s*:\s*#171a22/i, `${page}: la revision de colores no llega a los tokens`);
   }

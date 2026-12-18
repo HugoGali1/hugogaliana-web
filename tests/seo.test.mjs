@@ -10,10 +10,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { INDEXABLE, NOT_FOUND, SITE, read, tags, meta } from './lib/dist.mjs';
 
-/* Sin excepciones pendientes: la T6 dio a /privacidad og:image y twitter:card.
-   Si una pagina nueva llega sin ellos, anadirla aqui solo mientras se migra. */
-const SOCIAL_PENDING = [];
-
 /* EXCEPCION FIJA: /topnote no lleva H1 estatico porque lo pinta React en el
    cliente y RF-61 obliga a servir topnote/ byte a byte igual (RF-70: la demo
    sigue como esta). Solo afecta a la regla del H1. */
@@ -45,24 +41,15 @@ for (const { route, file } of INDEXABLE) {
     assert.equal(canonicals[0].href, canonicalOf(route), `${at}: la canonica no coincide con su ruta`);
     assert.ok(route === '/' || !canonicals[0].href.endsWith('/'), `${at}: la canonica lleva barra final`);
 
-    const social = SOCIAL_PENDING.includes(route);
-    const missingOg = OG.filter((k) => !(social && k === 'og:image') && !meta(html, k)?.trim());
+    const missingOg = OG.filter((k) => !meta(html, k)?.trim());
     assert.deepEqual(missingOg, [], `${at}: faltan metas Open Graph: ${missingOg}`);
     assert.equal(meta(html, 'og:url'), canonicalOf(route), `${at}: og:url no coincide con la canonica`);
-    if (!social) assert.ok(meta(html, 'og:image').startsWith(`${SITE}/`), `${at}: og:image no es absoluta en ${SITE}`);
+    assert.ok(meta(html, 'og:image').startsWith(`${SITE}/`), `${at}: og:image no es absoluta en ${SITE}`);
     assert.equal(meta(html, 'og:locale'), 'es_ES', `${at}: og:locale debe ser es_ES`);
-    if (!social) assert.ok(meta(html, 'twitter:card'), `${at}: falta la tarjeta de Twitter`);
+    assert.ok(meta(html, 'twitter:card'), `${at}: falta la tarjeta de Twitter`);
     if (!NO_STATIC_H1.includes(route)) assert.equal(h1Count(html), 1, `${at}: debe tener un solo H1`);
   });
 }
-
-test('las paginas de SOCIAL_PENDING siguen sin metas sociales (si ya las tienen, sacarlas de la lista)', () => {
-  for (const route of SOCIAL_PENDING) {
-    const html = read(INDEXABLE.find((p) => p.route === route).file);
-    assert.ok(!meta(html, 'og:image') || !meta(html, 'twitter:card'),
-      `${route}: ya tiene og:image y twitter:card; quitala de SOCIAL_PENDING`);
-  }
-});
 
 test('la 404 es noindex,follow y tiene un solo H1 (RF-68)', () => {
   const html = read(NOT_FOUND.file);

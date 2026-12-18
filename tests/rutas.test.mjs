@@ -10,12 +10,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, ROOT, INDEXABLE, NOT_FOUND, listFiles } from './lib/dist.mjs';
-
-/* Activa la comprobacion de RF-73 (sin hero-scrub.mp4 ni hero-*.jpg en dist/).
-   Pasa a true en la T11, que borra esos recursos; hasta entonces el sitio
-   viejo aun los usa. Desaparece junto con la lista de excepciones. */
-const CHECK_HERO_ASSETS = false;
+import { DIST, ROOT, INDEXABLE, NOT_FOUND, listFiles, pagesOutsideTopnote } from './lib/dist.mjs';
 
 test('existen los HTML de cada ruta y la 404 (RF-57)', () => {
   const missing = [...INDEXABLE, NOT_FOUND].filter((p) => !existsSync(join(DIST, p.file)));
@@ -45,12 +40,10 @@ test('dist/ no publica nada de lo que RF-72 excluye', () => {
   assert.deepEqual(leaked, [], `archivos que no deben publicarse en dist/: ${leaked}`);
 });
 
-test('dist/ no sirve el video ni las imagenes del hero (RF-73)',
-  { skip: CHECK_HERO_ASSETS ? false : 'pendiente: el sitio viejo aun usa hero-*; se activa en la T11' },
-  () => {
-    const hero = listFiles(DIST).filter((f) => /(^|\/)hero-[^/]*\.(mp4|jpg)$/.test(f));
-    assert.deepEqual(hero, [], `recursos hero-* en dist/: ${hero}`);
-  });
+test('dist/ no sirve el video ni las imagenes del hero ni caso.css (RF-73)', () => {
+  const old = listFiles(DIST).filter((f) => /(^|\/)hero-[^/]*\.(mp4|jpg)$/.test(f) || /(^|\/)caso\.css$/.test(f));
+  assert.deepEqual(old, [], `recursos retirados en dist/: ${old}`);
+});
 
 test('.vercelignore excluye lo que no se publica (RF-72)', () => {
   const lines = readFileSync(join(ROOT, '.vercelignore'), 'utf8').split('\n').map((l) => l.trim());
@@ -67,4 +60,29 @@ test('vercel.json conserva las redirecciones de RF-58 y RF-59', () => {
     '/buffet ya no redirige a buffet.hugogaliana.com');
   assert.equal(find('/buffet/:path*')?.destination, 'https://buffet.hugogaliana.com/:path*',
     '/buffet/<ruta> ya no conserva la ruta');
+});
+
+test('vercel.json: /_astro/* inmutable y el patron de recursos no lo toca ni sirve mp4', () => {
+  const { headers } = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
+  const cache = (h) => h.headers.find((x) => x.key === 'Cache-Control')?.value;
+  const astro = headers.find((h) => h.source === '/_astro/(.*)');
+  assert.equal(cache(astro), 'public, max-age=31536000, immutable', '/_astro/* no es inmutable');
+  const assets = headers.find((h) => /\\\.\(js\|css/.test(h.source));
+  assert.ok(assets, 'falta el patron de recursos estaticos');
+  const re = new RegExp(`^${assets.source}$`);
+  assert.ok(!/mp4/.test(assets.source), 'el patron de recursos aun incluye mp4');
+  assert.ok(!re.test('/_astro/index.abc123.css'), 'el patron de recursos tambien coincide con /_astro/');
+  assert.ok(re.test('/assets/og.jpg') && re.test('/fonts/hanken-grotesk.woff2'), 'el patron ya no cubre assets ni fuentes');
+});
+
+test('ningun archivo de dist/ queda sin referencia desde una pagina', () => {
+  /* Corpus: paginas (HTML con srcset, estilos y metas), CSS, JS de _astro y mapa del sitio. */
+  const files = listFiles(DIST);
+  const corpus = [...pagesOutsideTopnote(), 'sitemap.xml', ...files.filter((f) => /^_astro\/.*\.(css|js)$/.test(f))]
+    .map((f) => readFileSync(join(DIST, f), 'utf8')).join('\n');
+  const EXEMPT = [/^topnote\//, /^favicon/, /^assets\/favicon/, /^assets\/apple-touch-icon/, /^robots\.txt$/,
+    /^sitemap/, /^fonts\/OFL-.*\.txt$/, /^assets\/og\.jpg$/];
+  const orphans = files.filter((f) => !EXEMPT.some((re) => re.test(f)) && !f.endsWith('.html'))
+    .filter((f) => !corpus.includes(f.startsWith('_astro/') ? f.slice(7) : `/${f}`));
+  assert.deepEqual(orphans, [], `archivos sin referencia: ${orphans}`);
 });

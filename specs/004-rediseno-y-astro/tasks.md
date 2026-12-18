@@ -131,7 +131,7 @@ mostrar la portada a medias.
 
 ## Cierre técnico
 
-- [ ] T11 · Limpieza y caché: borrar `hero-scrub.mp4` y las `hero-*.jpg`
+- [x] T11 · Limpieza y caché: borrar `hero-scrub.mp4` y las `hero-*.jpg`
       (D1, RF-73), `caso.css` y los HTML viejos que queden en `public/`;
       cabecera de caché inmutable para `/_astro/*` y patrón de `vercel.json`
       sin `mp4`; las reglas de `terceros` pasan a aplicarse a todas las
