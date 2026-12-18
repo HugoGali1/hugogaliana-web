@@ -44,10 +44,10 @@ Envio real desde el preview confirmado por Hugo el 16/12 (llego el correo). En l
 portada de `textos.md`) debe salir de una fuente comun con la portada.
 Errata en `textos.md:235`: cita RF-61 por RF-66 (sin tocar; `specs/` solo
 con peticion). Siguiente: spec 005 (lavado de cara de textos y estructura, a partir de `docs/estudio-portfolio.md` y las respuestas de Hugo de su apartado 9). El cierre tecnico de la 004 (T11-T13) queda en pausa para publicar todo junto.
-**Spec 005 (18/12/2026):** aprobada; T1 a T6 hechas y validadas en
+**Spec 005 (18/12/2026):** aprobada; T1 a T7 hechas y validadas en
 `nueva-base`, sin subir. «Estado» de Top Note y PiezaxPieza: «En
 construccion...» (peticion de Hugo, 18/12). Detalle menor de la T6: a 1440 px la cifra «Más de 300» se parte
-en dos lineas (a 1280 y 390 px, en una). Sigue la T7; ya no
+en dos lineas (a 1280 y 390 px, en una). Sigue la T7b; ya no
 quedan dudas que bloqueen. El README del repo `topnote` contradice la pagina
 (clave de Gemini en el navegador, +30.000 perfumes): sin tocar. El hero «Cristal» (T7b, sin
 dudas) tiene su prototipo final SIN COMMIT en la copia

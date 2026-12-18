@@ -1,10 +1,11 @@
 ---
-/* Portada, primera mitad (RF-14 a RF-21, RF-63, RF-65). Los textos son los de
-   specs/004-rediseno-y-astro/textos.md, literales. Las demás secciones
-   (quién soy y método: componentes QuienSoy y ComoTrabajo; contacto: componente Contacto; proyectos es el componente Proyectos; los
-   botones «Escríbeme» ya apuntan a #contacto. */
+/* Portada (spec 005, RF-4 a RF-10): hero, proyectos, habilidades, quién soy,
+   cómo trabajo y contacto; el bloque de encargos entra en la T9. Los textos
+   son los de specs/005-lavado-de-cara/textos.md, literales. El frasco del hero
+   es la T7b. Cada sección es su componente. */
 import Base from '../layouts/Base.astro';
 import Proyectos from '../components/Proyectos.astro';
+import Habilidades from '../components/Habilidades.astro';
 import QuienSoy from '../components/QuienSoy.astro';
 import ComoTrabajo from '../components/ComoTrabajo.astro';
 import Contacto from '../components/Contacto.astro';
@@ -12,18 +13,10 @@ import '../styles/portada.css';
 
 const title = 'Hugo Galiana · Desarrollador full-stack en Valencia';
 const description =
-  'Hugo Galiana, desarrollador full-stack en Valencia. Hago webs y aplicaciones completas, de principio a fin. Mira lo que he construido y escríbeme: te contesto yo.';
-const ogImageAlt = 'Hugo Galiana, desarrollador full-stack en Valencia. Webs y aplicaciones completas.';
+  'Hugo Galiana, desarrollador full-stack en Valencia. Proyectos publicados, entre ellos un sistema de pedidos por QR para un restaurante y un buscador de perfumes. Pruébalos y escríbeme.';
+const ogImageAlt = 'Hugo Galiana, desarrollador full-stack en Valencia.';
 
-const techs = ['Angular', 'Ionic', 'React', 'NestJS', 'Socket.io', 'Stripe', 'MongoDB', 'PostgreSQL'];
-
-const layers = [
-  { n: '01', title: 'Lo que ves', head: 'Lo que ves y utilizas.', text: 'Pantallas claras y cómodas, para ordenador y para móvil.', tools: 'Angular, Ionic y React.', k: 'l1' },
-  { n: '02', title: 'Lo que funciona', head: 'Lo que hace que todo funcione.', text: 'Los avisos al instante, los cobros online seguros y todo lo que ocurre detrás de la pantalla.', tools: 'NestJS, Socket.io y Stripe.', k: 'l2' },
-  { n: '03', title: 'Lo que se guarda', head: 'Donde vive la información.', text: 'Tus datos, ordenados y bajo control, para que nada se pierda.', tools: 'MongoDB y PostgreSQL.', k: 'l3' },
-];
-
-/* RF-65: Person y WebSite; la descripción de Person es la nueva meta description */
+/* RF-65: Person y WebSite; la descripción de Person es la meta description */
 const ld = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
@@ -46,7 +39,7 @@ const ld = JSON.stringify({
       },
       knowsAbout: [
         'Desarrollo web full-stack', 'Angular', 'Ionic', 'React', 'NestJS',
-        'TypeScript', 'Spring Boot', 'SQL', 'PostgreSQL', 'MongoDB',
+        'TypeScript', 'C#', 'Java', 'Spring Boot', 'SQL', 'MongoDB',
       ],
     },
     {
@@ -67,15 +60,17 @@ const ld = JSON.stringify({
     <p class="strip">Hugo Galiana · Full-stack · Valencia</p>
     <!-- Una sola frase en caja normal; las mayúsculas y los cuatro saltos son CSS -->
     <h1>
-      <span class="ln"><span>Soy Hugo.</span></span>{' '}
-      <span class="ln"><span>Hago webs</span></span>{' '}
-      <span class="ln"><span>y apps de</span></span>{' '}
-      <span class="ln"><span>principio a fin.</span></span>
+      <span class="ln"><span>Soy Hugo Galiana,</span></span>{' '}
+      <span class="ln"><span>desarrollador</span></span>{' '}
+      <span class="ln"><span>full-stack.</span></span>
     </h1>
     <div class="hero-grid">
       <div>
-        <p class="sub"><b>Desarrollador en Valencia.</b>Me ocupo de todo: entender qué necesitas, construirlo y dejarlo publicado. Hablas conmigo directamente, sin intermediarios.</p>
-        <a class="btn" href="#contacto">Escríbeme</a>
+        <p class="sub">Estudié Desarrollo de Aplicaciones Multiplataforma e hice tres meses de prácticas programando en C#. Todo lo que enseño aquí está publicado y se puede probar. Busco trabajo como desarrollador y también hago webs y aplicaciones por encargo.</p>
+        <div class="actions">
+          <a class="btn" href="#proyectos">Ver proyectos</a>
+          <a class="btn line" href="#contacto">Escríbeme</a>
+        </div>
       </div>
       <figure class="portrait">
         <img
@@ -90,46 +85,8 @@ const ld = JSON.stringify({
     </div>
   </header>
 
-  <div class="band">
-    <div class="track">
-      <div class="grp">
-        <p class="lbl">Con lo que trabajo</p>
-        <ul>{techs.map((t) => <li>{t}</li>)}</ul>
-      </div>
-      <div class="grp" aria-hidden="true">
-        <p class="lbl">Con lo que trabajo</p>
-        <ul>{techs.map((t) => <li>{t}</li>)}</ul>
-      </div>
-    </div>
-  </div>
-
-  <section aria-label="Las tres capas">
-    {layers.map((l) => (
-      <div class={`layer ${l.k} rv`}>
-        <div>
-          <p class="n">Capa {l.n}</p>
-          <h2>{l.title}</h2>
-        </div>
-        <div>
-          <h3>{l.head}</h3>
-          <p>{l.text}</p>
-          <p class="tools">{l.tools}</p>
-        </div>
-      </div>
-    ))}
-    <div class="closing rv">
-      <h2>Todo conectado, de los datos a la pantalla.</h2>
-      <div>
-        <p>De la idea a la web o la aplicación publicada y funcionando.</p>
-        <div class="actions">
-          <a class="btn" href="#proyectos">Ver proyectos</a>
-          <a class="btn line" href="#contacto">Escríbeme</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <Proyectos />
+  <Habilidades />
   <QuienSoy />
   <ComoTrabajo />
   <Contacto />

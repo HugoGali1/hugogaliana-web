@@ -68,13 +68,16 @@ escritorio; `npm test` en verde.
 
 ## Portada
 
-- [ ] T7 · Hero, habilidades y barra: metadatos y datos estructurados
+- [x] T7 · Hero, habilidades y barra: metadatos y datos estructurados
       (RF-39); hero (RF-8 a RF-10); fuera cinta, capas y cierre, con su CSS
       (RF-5); cabecera de proyectos (RF-12); `Habilidades.astro` (RF-15 a
       RF-17); menú de cinco enlaces en `Bar.astro` (RF-6, RF-7); orden de
       bloques (RF-4) con los que ya existen. Prueba `portada` (lo que ya
-      se puede comprobar) y la portada entra en `REVISADAS`.
-      Bloqueada por la duda 1 (4 resuelta; 9, con valor por defecto).
+      se puede comprobar). La portada entra en `REVISADAS` sin los bloques
+      que aún llevan textos antiguos (`#sobre-mi`, `#como-trabajo` y
+      `#contacto`), que dejan de excluirse en la T8 y la T10; el paso de la
+      IA marcado (RF-31) se exige desde la T8. Dudas 1 y 4 resueltas; 9,
+      valor por defecto. El enlace a `#encargos` no tiene destino hasta la T9.
       Verificación: H1 leído como «Soy Hugo Galiana, desarrollador
       full-stack.» en el árbol de accesibilidad; «desarrollador» sin
       desbordar a 360 px; menú en una

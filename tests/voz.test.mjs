@@ -15,7 +15,19 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /* Paginas (archivo en dist/) ya revisadas con las reglas de voz. */
-const REVISADAS = ['proyectos/brasa-y-ascuas.html', 'proyectos/aperture.html', 'proyectos/piezaxpieza.html', 'proyectos/top-note.html'];
+const REVISADAS = ['index.html', 'proyectos/brasa-y-ascuas.html', 'proyectos/aperture.html', 'proyectos/piezaxpieza.html', 'proyectos/top-note.html'];
+
+/* Bloques de la portada que aun no estan revisados: salen del texto que se
+   comprueba y se incorporan en la T8 (#sobre-mi) y la T10 (#como-trabajo y
+   #contacto). Al revisarlos, se quita su id de esta lista. */
+const SIN_REVISAR = ['sobre-mi', 'como-trabajo', 'contacto'];
+
+/* Quita de la portada los bloques <section id="..."> indicados. */
+export function sinBloques(html, ids = SIN_REVISAR) {
+  let out = html;
+  for (const id of ids) out = out.replace(new RegExp(`<section[^>]*\\sid="${id}"[\\s\\S]*?</section>`, 'i'), ' ');
+  return out;
+}
 
 /* Seccion 4 de specs/005-lavado-de-cara/textos.md, copiada. */
 const FORBIDDEN = [
@@ -89,11 +101,12 @@ test('autocomprobacion: la regla rechaza una frase prohibida y acepta un texto l
 test('(a) ninguna frase prohibida en las paginas revisadas ni en el JS propio (RF-29)', () => {
   const found = [];
   for (const f of REVISADAS) {
-    for (const p of forbiddenIn(pageText(read(f)))) found.push(`${f}: «${p}»`);
+    const html = f === 'index.html' ? sinBloques(read(f)) : read(f);
+    for (const p of forbiddenIn(pageText(html))) found.push(`${f}: «${p}»`);
   }
   /* Los JS propios llevan los textos del formulario (T10): solo se exigen
-     cuando la portada esta revisada. */
-  if (REVISADAS.includes('index.html')) {
+     cuando la portada este revisada entera (SIN_REVISAR vacia). */
+  if (REVISADAS.includes('index.html') && SIN_REVISAR.length === 0) {
     for (const f of listFiles(DIST).filter((x) => x.startsWith('_astro/') && x.endsWith('.js'))) {
       for (const p of forbiddenIn(readFileSync(join(DIST, f), 'utf8'))) found.push(`${f}: «${p}»`);
     }
@@ -155,6 +168,26 @@ test('(d) las paginas de proyecto revisadas no nombran la IA (RF-32)', () => {
     for (const m of aiMentions(visibleText(read(f)), f.endsWith('aperture.html'))) found.push(`${f}: «${m}»`);
   }
   assert.deepEqual(found, []);
+});
+
+/* Regla (c), RF-31: en la portada, quitados los bloques sin revisar y el panel
+   de Top Note, ninguna mencion a la IA. El paso marcado de «Como trabajo» se
+   exigira cuando ese bloque se revise (T10). */
+export function sinPanelTopNote(html) {
+  return html.replace(/<article[^>]*aria-labelledby="pj-top-note"[\s\S]*?<\/article>/i, ' ');
+}
+
+test('(c) autocomprobacion: se excluyen los bloques sin revisar y el panel de Top Note', () => {
+  const page = '<section id="sobre-mi">Usa IA</section><article aria-labelledby="pj-top-note">con Gemini</article><p>Limpio</p>';
+  assert.deepEqual(aiMentions(visibleText(sinPanelTopNote(sinBloques(page)))), []);
+  assert.deepEqual(aiMentions(visibleText(sinPanelTopNote(page))), ['IA']);
+  assert.deepEqual(aiMentions(visibleText(sinBloques(page))), ['Gemini']);
+});
+
+test('(c) la portada no nombra la IA fuera de Top Note y de los bloques sin revisar (RF-31)', () => {
+  const html = sinPanelTopNote(sinBloques(read('index.html')));
+  assert.ok(!html.includes('id="sobre-mi"') && !html.includes('id="contacto"') && !html.includes('aria-labelledby="pj-top-note"'));
+  assert.deepEqual(aiMentions(visibleText(html)), []);
 });
 
 test('(b) ninguna marca pendiente en dist/ fuera de topnote/ (RF-30)', () => {

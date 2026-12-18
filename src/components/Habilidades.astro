@@ -1,0 +1,50 @@
+---
+/* Portada, habilidades (spec 005, RF-15 a RF-17). Cuatro bandas numeradas con
+   las líneas «herramienta — dónde» de specs/005-lavado-de-cara/textos.md,
+   literales. Sin niveles, barras, años ni logotipos. Colores (RF-17): cabecera
+   tinta tras PiezaxPieza (fondo); bandas acento, papel, tinta y acento, de modo
+   que ninguna repite a la anterior y la última difiere de Quién soy (papel). */
+const areas = [
+  { n: '01', area: 'Interfaz', k: 'sk1', lines: [
+    ['Angular e Ionic', 'la carta del cliente y las pantallas de cocina y administración de Brasa y Ascuas.'],
+    ['React', 'Top Note y la web de Aperture.'],
+    ['Astro y TypeScript', 'esta web.'],
+    ['HTML, CSS y JavaScript sin frameworks', 'PiezaxPieza.'],
+  ] },
+  { n: '02', area: 'Servidor', k: 'sk2', lines: [
+    ['NestJS', 'la API de Brasa y Ascuas, con avisos en tiempo real (Socket.io) y pagos con tarjeta (Stripe).'],
+    ['C#', 'la aplicación interna de Metalls del Camp, en mis prácticas.'],
+    ['Java y Spring Boot', 'en el Grado Superior de DAM.'],
+    ['Funciones serverless en Vercel', 'el servidor de Top Note, que guarda la clave de la API y limita las búsquedas.'],
+  ] },
+  { n: '03', area: 'Datos', k: 'sk3', lines: [
+    ['MongoDB', 'Brasa y Ascuas.'],
+    ['SQL', 'en el Grado Superior de DAM.'],
+    ['Python', 'el generador de PiezaxPieza, que monta la web desde un catálogo en JSON.'],
+  ] },
+  { n: '04', area: 'Pruebas', k: 'sk4', lines: [
+    ['Jest', 'las reglas de cobro de Brasa y Ascuas.'],
+    ['pytest y Playwright', 'PiezaxPieza, con un navegador real.'],
+    ['Vercel', 'donde publico esta web, Top Note y PiezaxPieza.'],
+  ] },
+];
+---
+<section id="habilidades" class="skills" aria-labelledby="h-habilidades">
+  <div class="skills-head">
+    <h2 id="h-habilidades" class="rv">Con lo que trabajo.</h2>
+    <p class="rv">Cada herramienta, con el sitio donde la he usado.</p>
+  </div>
+  {areas.map((a) => (
+    <div class={`layer ${a.k} rv`}>
+      <div>
+        <p class="n">{a.n}</p>
+        <h3 class="display">{a.area}</h3>
+      </div>
+      <ul class="uses">
+        {a.lines.map(([tool, where]) => (
+          <li><b>{tool}</b> <span class="vh">—</span> <span>{where}</span></li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>

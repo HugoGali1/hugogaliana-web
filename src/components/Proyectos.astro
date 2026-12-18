@@ -1,9 +1,9 @@
 ---
-/* Portada, sección de proyectos (RF-22 a RF-25). Todo sale de la colección
+/* Portada, sección de proyectos (RF-22 a RF-25; cabecera de la spec 005, RF-12). Todo sale de la colección
    (RF-40, RF-42): añadir una entrada válida añade su panel aquí sin tocar
    este archivo. Los paneles siguen el orden de la colección (RF-44) y llevan
    el color de su campo (RF-43). Los textos de la cabecera son los de
-   specs/004-rediseno-y-astro/textos.md, literales. */
+   specs/005-lavado-de-cara/textos.md, literales. */
 import { getProjects } from '../lib/projects';
 
 const projects = await getProjects();
@@ -17,8 +17,8 @@ const ext = (href: string) =>
 ---
 <section id="proyectos" class="projects" aria-labelledby="h-proyectos">
   <div class="proj-head">
-    <h2 id="h-proyectos" class="rv">Construido, publicado, funcionando.</h2>
-    <p class="rv">Proyectos reales, en línea y abiertos para que los pruebes. En la página de cada uno cuento qué problema resuelve y cómo lo hice, y al final, para quien quiera verlo, qué hay por dentro.</p>
+    <h2 id="h-proyectos" class="rv">Proyectos.</h2>
+    <p class="rv">Todos están en línea. En la página de cada uno cuento el problema y las decisiones que tomé.</p>
   </div>
   <div class="stack">
     {projects.map((p) => {

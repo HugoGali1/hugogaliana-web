@@ -545,10 +545,8 @@ Numeradas. Las marcadas **bloquea** impiden cerrar la tarea indicada con
 el texto definitivo. Las demás tienen un valor por defecto que se aplica si
 Hugo no dice otra cosa.
 
-1. **Bloquea T7.** ¿Las «dos llamadas a la acción» son «Ver proyectos» y
-   «Escríbeme» en el hero, como propone D1? ¿O quieres dos botones
-   separados por público, por ejemplo «Tengo una oferta» y «Tengo un
-   proyecto»? Esa segunda opción cambiaría el formulario, que es delicado.
+1. **Resuelta el 18/12/2026 (Hugo):** los botones del hero son «Ver
+   proyectos» y «Escríbeme» (D1).
 2. **Resuelta el 17/12/2026.** H1 «Soy Hugo Galiana, / desarrollador /
    full-stack.» (ver D12).
 3. **Resuelta el 18/12/2026 (Hugo):** en Encargos no se añade nada más.
@@ -703,8 +701,8 @@ objetivo por proyecto, cotejo con `textos.md`) lo comprueba el Inspector en
 el navegador.
 
 ## Estado
-Aprobada por Hugo el 17/12/2026. De las dudas que bloquean, solo sigue
-abierta la 1 (botones del hero), que frena la T7.
+Aprobada por Hugo el 17/12/2026. Ya no quedan dudas que
+bloqueen tareas.
 
 El hero «Cristal» (D13, RF-42 a RF-55, «Rendimiento del hero», dudas 14 a
 19, T7b y su apartado de `textos.md`), añadido el 17/12/2026, lo aprobó
