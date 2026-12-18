@@ -2,7 +2,7 @@
 /* Portada (spec 005, RF-4 a RF-10): hero, proyectos, habilidades, quién soy,
    cómo trabajo y contacto; el bloque de encargos entra en la T9. Los textos
    son los de specs/005-lavado-de-cara/textos.md, literales. El frasco del hero
-   es la T7b. Cada sección es su componente. */
+   (T7b) vive en src/scripts/frasco.js. Cada sección es su componente. */
 import Base from '../layouts/Base.astro';
 import Proyectos from '../components/Proyectos.astro';
 import Habilidades from '../components/Habilidades.astro';
@@ -58,30 +58,48 @@ const ld = JSON.stringify({
 
   <header class="hero" id="top" aria-label="Presentación">
     <p class="strip">Hugo Galiana · Full-stack · Valencia</p>
-    <!-- Una sola frase en caja normal; las mayúsculas y los cuatro saltos son CSS -->
-    <h1>
-      <span class="ln"><span>Soy Hugo Galiana,</span></span>{' '}
-      <span class="ln"><span>desarrollador</span></span>{' '}
-      <span class="ln"><span>full-stack.</span></span>
-    </h1>
-    <div class="hero-grid">
-      <div>
+    <div class="stage">
+      <!-- Una sola frase en caja normal; las mayúsculas y los cuatro saltos son CSS -->
+      <h1>
+        <span class="ln"><span>Soy Hugo Galiana,</span></span>{' '}
+        <span class="ln"><span>desarrollador</span></span>{' '}
+        <span class="ln"><span>full-stack.</span></span>
+      </h1>
+      <div class="aside">
+        <figure class="portrait">
+          <img
+            src="/assets/hugo-retrato-500.jpg"
+            srcset="/assets/hugo-retrato-500.jpg 500w, /assets/hugo-retrato.jpg 1000w"
+            sizes="(max-width: 1000px) 220px, 18vw"
+            width="1000" height="1000"
+            alt="Retrato de Hugo Galiana Real"
+            fetchpriority="high"
+          >
+        </figure>
         <p class="sub">Estudié Desarrollo de Aplicaciones Multiplataforma e hice tres meses de prácticas programando en C#. Todo lo que enseño aquí está publicado y se puede probar. Busco trabajo como desarrollador y también hago webs y aplicaciones por encargo.</p>
         <div class="actions">
           <a class="btn" href="#proyectos">Ver proyectos</a>
           <a class="btn line" href="#contacto">Escríbeme</a>
         </div>
       </div>
-      <figure class="portrait">
-        <img
-          src="/assets/hugo-retrato-500.jpg"
-          srcset="/assets/hugo-retrato-500.jpg 500w, /assets/hugo-retrato.jpg 1000w"
-          sizes="(max-width: 1000px) 300px, 24vw"
-          width="1000" height="1000"
-          alt="Retrato de Hugo Galiana Real"
-          fetchpriority="high"
-        >
-      </figure>
+
+      <!-- Frasco de Top Note (RF-42 a RF-55): el lienzo WebGL lo pinta el script;
+           sin él, sin WebGL o con el contexto perdido queda este SVG, que es el mismo enlace -->
+      <canvas class="frasco-gl" aria-hidden="true"></canvas>
+      <a class="frasco" href="/topnote" aria-label="Probar Top Note, el buscador de perfumes">
+        <svg viewBox="0 0 220 400" aria-hidden="true" focusable="false">
+          <rect class="k" x="58" y="2" width="104" height="100" rx="5"/>
+          <path class="bv" d="M58 6l8 8M162 6l-8 8M58 98l8-8M162 98l-8-8"/>
+          <rect class="p" x="76" y="100" width="68" height="64"/>
+          <path class="p" d="M80 150h60l12 18h44v206l-10 12H34l-10-12V168h44z"/>
+          <rect class="a" x="42" y="190" width="136" height="168"/>
+          <rect class="p t4" x="52" y="240" width="116" height="92"/>
+          <rect class="a" x="56" y="244" width="108" height="14"/>
+          <text class="k" x="110" y="296">TOP</text>
+          <text class="k" x="110" y="326">NOTE</text>
+        </svg>
+        <span class="tag">Top Note <b aria-hidden="true">→</b></span>
+      </a>
     </div>
   </header>
 
@@ -90,6 +108,11 @@ const ld = JSON.stringify({
   <QuienSoy />
   <ComoTrabajo />
   <Contacto />
+
+  <script>
+    /* RF-46: el frasco arranca tras `load` y con el navegador libre */
+    import '../scripts/frasco.js';
+  </script>
 
   <script>
     /* RF-54 a RF-56: la clase .pre (oculto) solo la pone este script, a los

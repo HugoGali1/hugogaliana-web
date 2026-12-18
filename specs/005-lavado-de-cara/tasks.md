@@ -83,7 +83,7 @@ escritorio; `npm test` en verde.
       desbordar a 360 px; menú en una
       línea a 721 px y desplegable a 720 px; sin cinta con movimiento normal
       y reducido; 390 px; `npm test` en verde.
-- [ ] T7b · Hero «Cristal» (D13, RF-42 a RF-55, «Rendimiento del hero»),
+- [x] T7b · Hero «Cristal» (D13, RF-42 a RF-55, «Rendimiento del hero»),
       sobre el hero de la T7. Pendiente de aprobar con la spec. Se lleva
       solo el hero del prototipo pulido (plan técnico, «Hero Cristal»), sin
       `/prueba/*`, `Resto.astro` ni la fuente Caveat Brush. Comprobaciones
@@ -171,6 +171,9 @@ las dos specs.
 - [ ] Lighthouse móvil ≥ 90 en rendimiento y 100 en accesibilidad, y pesos
       dentro de D3 de la 004, con el límite de JS de «Rendimiento del
       hero» de la 005.
+- [ ] Pendiente de la T7b, que solo se puede probar en el preview: Lighthouse
+      móvil, CPU a 4×, emulación táctil real (dedo, desplazamiento vertical y
+      etiqueta) y un iPhone y un Android de Hugo.
 - [ ] Envío real del formulario recibido y `mailto` de respaldo comprobado.
 - [ ] `/topnote` y la API funcionando en el preview.
 - [ ] Aprobación de Hugo en el preview. Solo entonces, fusión en `main` y

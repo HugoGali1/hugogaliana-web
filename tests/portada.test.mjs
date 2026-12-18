@@ -3,12 +3,14 @@
  *
  * Bloques en su orden, sin cinta ni cierre, barra con sus cinco enlaces en
  * todas las paginas, H1 leido como una frase, los dos botones del hero y las
- * cuatro bandas de habilidades. Sin dependencias: HTML analizado con
- * expresiones regulares. Los pasos, los encargos y el frasco llegan con sus
- * tareas (T8 a T10, T7b) y se anaden aqui entonces.
+ * cuatro bandas de habilidades. El frasco del hero (RF-43 a RF-45, RF-49,
+ * RF-52 y el presupuesto de JS) se comprueba al final. Sin dependencias: HTML
+ * analizado con expresiones regulares. Los pasos y los encargos llegan con
+ * sus tareas (T8 a T10) y se anaden aqui entonces.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { gzipSync } from 'node:zlib';
 import { pagesOutsideTopnote, read } from './lib/dist.mjs';
 
 const home = read('index.html');
@@ -81,4 +83,105 @@ test('RF-15: #habilidades tiene titular, entradilla y cuatro bandas numeradas', 
   assert.deepEqual(areas, ['Interfaz', 'Servidor', 'Datos', 'Pruebas']);
   for (const b of bands) assert.ok((b.match(/<li>/g) ?? []).length >= 3, 'lineas «herramienta — dónde»');
   assert.doesNotMatch(sec, /<img|<svg|<progress|%/);
+});
+
+/* ---------- Frasco de Top Note (T7b, RF-43 a RF-45, RF-49, RF-52) ---------- */
+const hero = home.match(/<header class="hero"[\s\S]*?<\/header>/)[0];
+const frascoLink = hero.match(/<a class="frasco"[^>]*>[\s\S]*?<\/a>/)?.[0];
+
+test('RF-43: el H1 esta en el HTML como texto y el lienzo va despues, sin texto', () => {
+  const h1 = hero.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
+  assert.equal(textOf(h1), 'Soy Hugo Galiana, desarrollador full-stack.');
+  assert.ok(hero.indexOf('<h1') < hero.indexOf('<canvas'), 'el lienzo no precede al H1');
+});
+
+test('RF-44: un unico lienzo, oculto a la accesibilidad', () => {
+  const canvases = hero.match(/<canvas[^>]*>[\s\S]*?<\/canvas>/g) ?? [];
+  assert.equal(canvases.length, 1);
+  assert.match(canvases[0], /aria-hidden="true"/);
+  assert.equal(textOf(canvases[0]), '');
+  assert.doesNotMatch(canvases[0], /tabindex|href/);
+});
+
+test('RF-45: un unico enlace a /topnote tras los botones, con su nombre y misma pestana', () => {
+  const links = [...hero.matchAll(/<a\s[^>]*href="\/topnote"[^>]*>/g)];
+  assert.equal(links.length, 1);
+  assert.match(links[0][0], /aria-label="Probar Top Note, el buscador de perfumes"/);
+  assert.doesNotMatch(links[0][0], /target=|tabindex/);
+  const order = [...hero.matchAll(/<a\s[^>]*href="([^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(order, ['#proyectos', '#contacto', '/topnote'], 'orden de tabulacion');
+  assert.match(frascoLink, /<span class="tag">Top Note <b aria-hidden="true">/);
+});
+
+test('RF-52: el SVG de reserva es decorativo, esta dentro del enlace y pesa 2 KB o menos', () => {
+  const svg = frascoLink.match(/<svg[\s\S]*?<\/svg>/)?.[0];
+  assert.ok(svg, 'sin SVG de reserva');
+  assert.match(svg, /aria-hidden="true"/);
+  assert.match(svg, /focusable="false"/);
+  assert.doesNotMatch(svg, /<title|<desc|aria-label/);
+  const bytes = Buffer.byteLength(svg);
+  assert.ok(bytes <= 2048, `SVG de ${bytes} B (maximo 2048)`);
+});
+
+/* Presupuesto de JS propio (spec 005, «Rendimiento del hero»): gzip por script
+   (zlib, nivel por defecto), scripts en linea y modulos de dist/_astro/ que
+   carga la pagina (con sus importaciones), sin ld+json ni /_vercel/. */
+const KB = 1024;
+function ownScripts(html, readFile) {
+  const out = [];
+  const seen = new Set();
+  const addFile = (src) => {
+    if (seen.has(src)) return;
+    seen.add(src);
+    const code = readFile(src);
+    out.push({ name: src, code });
+    for (const m of code.matchAll(/(?:import|from)\s*["'](\.[^"']+|\/_astro\/[^"']+)["']/g)) {
+      addFile(m[1].startsWith('.') ? '/_astro/' + m[1].replace(/^\.\//, '') : m[1]);
+    }
+  };
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    const attrs = m[1];
+    if (/type="application\/ld\+json"/.test(attrs)) continue;
+    const src = attrs.match(/\ssrc="([^"]*)"/)?.[1];
+    if (src?.startsWith('/_vercel/')) continue;
+    if (src) addFile(src);
+    else out.push({ name: 'en linea', code: m[2] });
+  }
+  return out.map((s) => ({ name: s.name, gz: gzipSync(s.code).length }));
+}
+const budget = (html, readFile) => {
+  const list = ownScripts(html, readFile);
+  return { list, total: list.reduce((n, s) => n + s.gz, 0) };
+};
+
+test('presupuesto de JS: el metodo de medida suma, excluye lo ajeno y sigue los imports', () => {
+  const big = 'x'.repeat(5000);
+  const fake = {
+    '/_astro/a.js': 'import"./b.js";' + big,
+    '/_astro/b.js': big + 'y',
+  };
+  const html = `<script>${big}</script>
+    <script type="application/ld+json">${big}</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script type="module" src="/_astro/a.js"></script>`;
+  const { list, total } = budget(html, (f) => fake[f]);
+  assert.equal(list.length, 3, 'en linea + a.js + b.js; ni ld+json ni /_vercel/');
+  assert.equal(total, list.reduce((n, s) => n + s.gz, 0));
+  assert.equal(total, gzipSync(big).length + gzipSync(fake['/_astro/a.js']).length + gzipSync(fake['/_astro/b.js']).length);
+});
+
+test('presupuesto de JS: total 12 KB y modulo del frasco 7 KB, con gzip', () => {
+  const { list, total } = budget(home, (f) => read(f.replace(/^\//, '')));
+  const frasco = list.find((s) => s.name !== 'en linea' && read(s.name.slice(1)).includes('webglcontextlost'));
+  assert.ok(frasco, 'no se encuentra el modulo del frasco');
+  assert.ok(frasco.gz <= 7 * KB, `modulo del frasco: ${frasco.gz} B gzip (maximo ${7 * KB})`);
+  assert.ok(total <= 12 * KB, `JS propio de la portada: ${total} B gzip (maximo ${12 * KB})`);
+});
+
+test('RF-49: el modulo del frasco no pide permiso de orientacion ni bloquea el scroll', () => {
+  const { list } = budget(home, (f) => read(f.replace(/^\//, '')));
+  const mod = list.find((s) => s.name !== 'en linea' && read(s.name.slice(1)).includes('webglcontextlost'));
+  const code = read(mod.name.slice(1));
+  assert.doesNotMatch(code, /requestPermission\s*\(/);
+  assert.doesNotMatch(code, /preventDefault/);
 });
