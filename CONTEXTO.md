@@ -43,7 +43,15 @@ correo para que lo mandes desde ahi, sin esperar.» (anotado en `textos.md`).
 Envio real desde el preview confirmado por Hugo el 16/12 (llego el correo). En la T13, el `og:image:alt` de privacidad (hoy escrito a mano, el de la
 portada de `textos.md`) debe salir de una fuente comun con la portada.
 Errata en `textos.md:235`: cita RF-61 por RF-66 (sin tocar; `specs/` solo
-con peticion). Siguiente: spec 005 (lavado de cara de textos y estructura, a partir de `docs/estudio-portfolio.md` y las respuestas de Hugo de su apartado 9). El cierre tecnico de la 004 (T11-T13) queda en pausa para publicar todo junto. No se vuelve
+con peticion). Siguiente: spec 005 (lavado de cara de textos y estructura, a partir de `docs/estudio-portfolio.md` y las respuestas de Hugo de su apartado 9). El cierre tecnico de la 004 (T11-T13) queda en pausa para publicar todo junto.
+**Spec 005 (18/12/2026):** aprobada; T1 a T4 hechas y validadas en
+`nueva-base`, sin subir. T5 (Top Note) espera la duda 8; T6 (PiezaxPieza) puede
+empezar; T7 espera las dudas 1 y 4; T8, las 5 y 6. El hero «Cristal» (T7b, sin
+dudas) tiene su prototipo final SIN COMMIT en la copia
+`../hugogaliana-web-prueba-hero-2` (`/prueba/cristal`, `npx astro dev --port
+4323`): no borrarla hasta cerrar la T7b. Al pasarlo, cambiar el tinte verdoso
+del bisel por uno de la paleta (RF-55), salvo que Hugo diga que le gusta.
+ No se vuelve
 a fusionar en `main` hasta el cierre de la spec (D5). Excepciones vigentes en
 las pruebas: `NO_STATIC_H1`
 (`/topnote`, fija), `MIGRADAS` (404, proyectos, privacidad y portada; crece en cada tarea) y
