@@ -52,7 +52,7 @@ escritorio; `npm test` en verde.
 
 - [x] T3 · Brasa y Ascuas (§2.1).
 - [ ] T4 · Aperture Technologies (§2.2): etiqueta nueva (RF-38), sin
-      «cliente». Bloqueada por la duda 12 (tiene valor por defecto).
+      «cliente». Sin dudas que la bloqueen (12 resuelta).
       Además: quitar de `voz` la excepción de la banda «Siguiente proyecto»
       (`withoutNextBand`), que solo existe por la etiqueta «cliente real».
 - [ ] T5 · Top Note (§2.3): fuera «+30.000», «136 KB» y «−2,8 MB».

@@ -570,8 +570,9 @@ Hugo no dice otra cosa.
 11. Pila de Brasa y Ascuas (Ionic, Angular, NestJS, Socket.io, Stripe,
     MongoDB, Jest, JWT) y de Aperture (React, Vite, EmailJS): no hay copia
     local de esos repositorios. Por defecto se mantiene la publicada.
-12. Aperture: por defecto se mantiene «La diseñé y la programé» y «empresa
-    de software para la gestión de residuos», como hoy. ¿Es correcto?
+12. **Resuelta el 18/12/2026 (Hugo): correcto.** Aperture: «La diseñé y la
+    programé», «empresa de software para la gestión de residuos» y el resto
+    de las prácticas dedicado a la aplicación interna en C#.
 13. Colores: Top Note pasa a tinta y PiezaxPieza a fondo (D2). Por defecto
     se aplica; la Estilista lo comprueba en el preview.
 14. **Resuelta el 17/12/2026 (Hugo): opción (c).** La deriva del frasco
