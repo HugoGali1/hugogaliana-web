@@ -152,7 +152,7 @@ marcan allí (no aquí) en su propio commit. Ajustes que introduce esta spec:
       habilidades, el bloque de encargos y el carril de cuatro pasos, y no
       la cinta, las capas ni el cierre. Incluye las reglas de voz de la
       sección 0 de `textos.md` de la 005, o un enlace a ellas.
-- [ ] T14 · = T13 de la 004 (`og.jpg`). Con el H1 de RF-8 de la 005 y el
+- [x] T14 · = T13 de la 004 (`og.jpg`). Con el H1 de RF-8 de la 005 y el
       `og:image:alt` de su `textos.md` (RF-41). El `og:image:alt` de
       privacidad sale de la misma fuente que el de la portada (nota de
       `CONTEXTO.md`).

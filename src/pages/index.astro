@@ -15,7 +15,6 @@ import '../styles/portada.css';
 const title = 'Hugo Galiana · Desarrollador full-stack en Valencia';
 const description =
   'Hugo Galiana, desarrollador full-stack en Valencia. Proyectos publicados, entre ellos un sistema de pedidos por QR para un restaurante y un buscador de perfumes. Pruébalos y escríbeme.';
-const ogImageAlt = 'Hugo Galiana, desarrollador full-stack en Valencia.';
 
 /* RF-65: Person y WebSite; la descripción de Person es la meta description */
 const ld = JSON.stringify({
@@ -54,7 +53,7 @@ const ld = JSON.stringify({
   ],
 });
 ---
-<Base title={title} description={description} path="/" ogImageAlt={ogImageAlt}>
+<Base title={title} description={description} path="/">
   <script slot="head" type="application/ld+json" set:html={ld} is:inline />
 
   <header class="hero" id="top" aria-label="Presentación">

@@ -32,7 +32,8 @@ const {
   ogDescription = description,
   ogType = 'website',
   ogImage = `${SITE}/assets/og.jpg`,
-  ogImageAlt = '',
+  /* Texto de og.jpg, la imagen por defecto (portada y privacidad) */
+  ogImageAlt = 'Hugo Galiana, desarrollador full-stack en Valencia.',
 } = Astro.props;
 const canonical = path === '/' ? `${SITE}/` : `${SITE}${path}`;
 ---

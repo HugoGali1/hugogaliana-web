@@ -8,7 +8,9 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { INDEXABLE, NOT_FOUND, SITE, read, tags, meta } from './lib/dist.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { DIST, INDEXABLE, NOT_FOUND, SITE, read, tags, meta } from './lib/dist.mjs';
 
 /* EXCEPCION FIJA: /topnote no lleva H1 estatico porque lo pinta React en el
    cliente y RF-61 obliga a servir topnote/ byte a byte igual (RF-70: la demo
@@ -50,6 +52,18 @@ for (const { route, file } of INDEXABLE) {
     if (!NO_STATIC_H1.includes(route)) assert.equal(h1Count(html), 1, `${at}: debe tener un solo H1`);
   });
 }
+
+test('og.jpg mide 1200 x 630 y su texto es el mismo en portada y privacidad (RF-64, RF-41)', () => {
+  const jpg = readFileSync(join(DIST, 'assets/og.jpg'));
+  let i = 2; /* salta los segmentos JPEG hasta el SOF, que lleva alto y ancho */
+  while (![0xc0, 0xc1, 0xc2].includes(jpg[i + 1])) i += 2 + jpg.readUInt16BE(i + 2);
+  assert.deepEqual([jpg.readUInt16BE(i + 7), jpg.readUInt16BE(i + 5)], [1200, 630]);
+  for (const route of ['/', '/privacidad']) {
+    const html = read(INDEXABLE.find((p) => p.route === route).file);
+    assert.equal(meta(html, 'og:image'), `${SITE}/assets/og.jpg`);
+    assert.equal(meta(html, 'og:image:alt'), 'Hugo Galiana, desarrollador full-stack en Valencia.');
+  }
+});
 
 test('la 404 es noindex,follow y tiene un solo H1 (RF-68)', () => {
   const html = read(NOT_FOUND.file);

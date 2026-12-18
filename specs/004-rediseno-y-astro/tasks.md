@@ -147,7 +147,7 @@ mostrar la portada a medias.
       390 px, y cómo añadir un proyecto. Excluido en `.vercelignore`.
       Verificación: cada token de `DESIGN.md` existe en `src/styles/` con el
       mismo valor; `npm test` en verde.
-- [ ] T13 · Imagen para redes (D2, RF-64): `og.jpg` nueva de 1200 × 630 con
+- [x] T13 · Imagen para redes (D2, RF-64): `og.jpg` nueva de 1200 × 630 con
       la identidad de la spec y sin chips de tecnologías, con su peso en el
       commit y el `og:image:alt` de `textos.md`.
       Verificación: la imagen se ve en un validador de Open Graph sobre el
