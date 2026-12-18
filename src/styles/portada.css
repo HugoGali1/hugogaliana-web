@@ -423,6 +423,34 @@
 .form-ok svg { width: 44px; height: 44px; flex: none; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* ---------- Encargos (spec 005, RF-21) ---------- */
+.jobs { background: var(--paper); color: var(--ink); padding: var(--space-xl) var(--gutter) var(--space-l); }
+.jobs-head {
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: var(--space-m);
+  align-items: end;
+  margin-bottom: var(--space-l);
+}
+.jobs h2 { font-size: clamp(34px, 6vw, 110px); line-height: .88; }
+.jobs-head p { font-weight: var(--weight-bold); max-width: 40ch; }
+.jobs-steps {
+  list-style: none;
+  counter-reset: job;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-m) var(--gutter);
+}
+.jobs-steps li { counter-increment: job; padding-top: var(--space-s); border-top: 3px solid var(--ink); max-width: 36ch; }
+.jobs-steps li::before {
+  content: counter(job);
+  display: block;
+  font: var(--weight-display) 56px / .84 var(--font-display);
+  margin-bottom: var(--space-s);
+}
+.jobs-cta { margin-top: var(--space-l); }
+
 /* ---------- Aparición de bloques (RF-54 a RF-56) ---------- */
 .rv.pre { opacity: 0; transform: translateY(40px); }
 .rv.pre.in {
@@ -432,7 +460,7 @@
 }
 
 @media (max-width: 1000px) {
-  .skills-head, .layer, .proj-head, .method-head { grid-template-columns: 1fr; }
+  .skills-head, .layer, .proj-head, .method-head, .jobs-head, .jobs-steps { grid-template-columns: 1fr; }
   .hero .aside { grid-template-columns: auto minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
@@ -456,6 +484,7 @@
   .about-cols { grid-template-columns: 1fr; }
   .about-rest { columns: 1; }
   .method h2 { font-size: 13vw; }
+  .jobs h2 { font-size: 13vw; }
   .contact h2 { font-size: 19vw; }
   .cform-grid { grid-template-columns: 1fr; }
 }

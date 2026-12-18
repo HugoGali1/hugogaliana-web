@@ -5,8 +5,7 @@
  * todas las paginas, H1 leido como una frase, los dos botones del hero y las
  * cuatro bandas de habilidades. El frasco del hero (RF-43 a RF-45, RF-49,
  * RF-52 y el presupuesto de JS) se comprueba al final. Sin dependencias: HTML
- * analizado con expresiones regulares. Los pasos y los encargos llegan con
- * sus tareas (T8 a T10) y se anaden aqui entonces.
+ * analizado con expresiones regulares.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,8 +24,7 @@ function byId(html, id) {
 }
 
 test('RF-4: los bloques de la portada, en su orden', () => {
-  /* #encargos entra en la T9 (entre #como-trabajo y #contacto). */
-  const ids = ['proyectos', 'habilidades', 'sobre-mi', 'como-trabajo', 'contacto'];
+  const ids = ['proyectos', 'habilidades', 'sobre-mi', 'como-trabajo', 'encargos', 'contacto'];
   const pos = ids.map((id) => home.indexOf(`id="${id}"`));
   for (const [i, p] of pos.entries()) assert.ok(p > 0, `falta #${ids[i]}`);
   assert.deepEqual([...pos].sort((a, b) => a - b), pos, 'orden de los bloques');
@@ -108,6 +106,22 @@ test('RF-19 y RF-20: «Cómo trabajo» tiene cuatro pasos en el carril, con su n
   }
   assert.match(sec, /Ver el código de esta web ↗/);
   assert.match(sec, /Leer los planes \(specs\) ↗/);
+});
+
+test('RF-21: #encargos tiene titular, tres pasos y el boton a #contacto', () => {
+  const sec = home.match(/<section id="encargos"[\s\S]*?<\/section>/)[0];
+  assert.equal(textOf(byId(sec, 'h-encargos')), 'Si tienes un proyecto.');
+  const ol = sec.match(/<ol class="jobs-steps"[^>]*>([\s\S]*?)<\/ol>/)[1];
+  assert.equal((ol.match(/<li>/g) ?? []).length, 3);
+  assert.match(sec, /<a class="btn" href="#contacto">Cuéntame tu proyecto<\/a>/);
+  assert.doesNotMatch(textOf(sec), /€|euros|autónomo|plazo|precio/i);
+});
+
+test('RF-6: todos los enlaces /#… de la barra tienen destino en la portada', () => {
+  const nav = home.match(/<nav[^>]*class="bar[^"]*"[\s\S]*?<\/nav>/)[0];
+  for (const m of nav.matchAll(/href="\/#([^"]+)"/g)) {
+    assert.ok(home.includes(`id="${m[1]}"`), `sin destino #${m[1]}`);
+  }
 });
 
 /* ---------- Frasco de Top Note (T7b, RF-43 a RF-45, RF-49, RF-52) ---------- */

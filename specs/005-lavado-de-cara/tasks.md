@@ -116,7 +116,7 @@ escritorio; `npm test` en verde.
       Verificación: textos cotejados; el carril se recorre con las flechas
       y ajusta a cada paso; ningún dato que no esté en `textos.md`;
       `npm test` en verde.
-- [ ] T9 · Encargos: `Encargos.astro` (RF-21, RF-22) entre «Cómo trabajo»
+- [x] T9 · Encargos: `Encargos.astro` (RF-21, RF-22) entre «Cómo trabajo»
       y el contacto; prueba `portada` completa (RF-4, RF-21).
       Duda 3 resuelta: no se añade nada más.
       Verificación: botón a `#contacto`; colores distintos de los bloques

@@ -1,0 +1,21 @@
+---
+/* Portada, «Encargos» (RF-4, RF-21 y RF-22 de la spec 005). Textos literales
+   de specs/005-lavado-de-cara/textos.md. El id lo usa el menú (#encargos).
+   Banda sencilla sobre papel, entre «Cómo trabajo» (tinta) y «Contacto»
+   (acento). Sin precios, plazos ni zona (RF-22). */
+const steps = [
+  'Me escribes y me cuentas qué necesitas.',
+  'Te mando por escrito qué voy a hacer, cómo comprobaremos que funciona y el presupuesto.',
+  'Lo construyo, y no se publica hasta que le das el visto bueno.',
+];
+---
+<section id="encargos" class="jobs" aria-labelledby="h-encargos">
+  <div class="jobs-head">
+    <h2 id="h-encargos" class="rv">Si tienes un proyecto.</h2>
+    <p class="rv">También hago webs y aplicaciones por encargo. Por ejemplo, la web de una empresa, como la de Aperture, o un sistema con pedidos, pagos y un panel de gestión, como Brasa y Ascuas.</p>
+  </div>
+  <ol class="jobs-steps" role="list">
+    {steps.map((s) => <li>{s}</li>)}
+  </ol>
+  <p class="jobs-cta"><a class="btn" href="#contacto">Cuéntame tu proyecto</a></p>
+</section>
