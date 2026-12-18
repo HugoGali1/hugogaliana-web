@@ -90,7 +90,7 @@ full-stack.
 - Botones: Ver proyectos (a `#proyectos`) / Escríbeme (a `#contacto`).
 - Retrato y su texto alternativo: sin cambios.
 
-### Hero: frasco de Top Note (D13 de la spec; pendiente de aprobación)
+### Hero: frasco de Top Note (D13 de la spec)
 
 - Enlace: a `/topnote`, en la misma pestaña.
 - Nombre accesible del enlace (`aria-label`): Probar Top Note, el buscador

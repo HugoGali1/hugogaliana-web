@@ -265,7 +265,7 @@ con los ajustes de `tasks.md`, y las dos specs se cierran y se fusionan en
   de la T13 de la 004, con el H1 de RF-8 en lugar del de la 004 y el
   `og:image:alt` de `textos.md`.
 
-### Hero: el frasco «Cristal» (D13; propuesto, pendiente de aprobación)
+### Hero: el frasco «Cristal» (D13)
 Valores tomados del prototipo pulido de
 `hugogaliana-web-prueba-hero-2` (17/12/2026). «Escritorio» es puntero fino
 (`pointer: fine`) y más de 720 px; «táctil» es `pointer: coarse`.
@@ -375,7 +375,7 @@ Valores tomados del prototipo pulido de
   hero Cristal añade JS propio y un SVG en línea, dentro del presupuesto de
   abajo. Si el JS propio de la portada cambia de tamaño, el commit lo
   declara (constitución, principios 1 y 7).
-- **Rendimiento del hero (D13; propuesto, duda 16).** Sustituye en la
+- **Rendimiento del hero (D13, duda 16).** Sustituye en la
   portada al límite de JS de D3 de la 004 («JS propio ≤ 10 KB comprimido»,
   limitado a menú, apariciones y formulario). El resto de D3 sigue.
   - JS propio de la portada ≤ 12 KB con gzip en total, y el módulo del
@@ -703,7 +703,7 @@ el navegador.
 Aprobada por Hugo el 17/12/2026. Las dudas que bloquean siguen abiertas y
 frenan solo las tareas que indican.
 
-Añadido el 17/12/2026 y **pendiente de aprobación**: el hero «Cristal»
-(D13, RF-42 a RF-55, «Rendimiento del hero», dudas 14 a 18, T7b y su
-apartado de `textos.md`). La elección del prototipo es de Hugo; lo que
-falta aprobar es cómo queda escrito.
+El hero «Cristal» (D13, RF-42 a RF-55, «Rendimiento del hero», dudas 14 a
+19, T7b y su apartado de `textos.md`), añadido el 17/12/2026, lo aprobó
+Hugo el 18/12/2026. Queda por confirmar solo el límite de peso del JS del
+frasco (7 KB con gzip), según lo que pese la versión final del prototipo.
