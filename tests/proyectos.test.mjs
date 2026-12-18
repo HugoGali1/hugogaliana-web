@@ -43,9 +43,7 @@ test('cada proyecto tiene su pagina y no sobra ninguna (RF-42)', () => {
 });
 
 test('el pie de todas las paginas nuevas enlaza a cada proyecto (RF-42)', () => {
-  /* Las paginas del sitio viejo (portada, privacidad) aun llevan su propio pie;
-     pasan a este en las tareas T6 y T7 y el filtro desaparece en la T11. */
-  const withFooter = pagesOutsideTopnote().filter((p) => footerOf(read(p)).includes('site-footer'));
+  const withFooter = pagesOutsideTopnote();
   for (const f of ['404.html', ...entries.map((e) => pageOf(e.slug))]) {
     assert.ok(withFooter.includes(f), `${f}: no lleva el pie del sistema nuevo`);
   }
@@ -153,10 +151,6 @@ test('cada pagina de proyecto tiene su nombre como H1 y su ruta en el mapa del s
   }
 });
 
-/* Paginas de proyecto ya revisadas con los textos de la spec 005 (RF-33, RF-34,
-   RF-37). Cada tarea T3 a T6 anade su slug aqui; desaparece en la T11. */
-const REVISADAS = ['brasa-y-ascuas', 'aperture', 'piezaxpieza', 'top-note'];
-
 /* Rotulos fijos y orden de las secciones (RF-33): «El problema» (en Aperture,
    «El encargo»), «Qué hace», «Pruébalo tú» (solo Brasa y Ascuas),
    «Tecnología» y «Decisiones». Sin rotulos opcionales. */
@@ -188,23 +182,23 @@ test('autocomprobacion: el recuento de palabras ignora etiquetas, ruta y siguien
   assert.equal(bodyWords(html), 3);
 });
 
-test('las paginas revisadas llevan sus secciones con los rotulos y el orden de textos.md (RF-33)', () => {
-  for (const slug of REVISADAS) {
+test('las paginas de proyecto llevan sus secciones con los rotulos y el orden de textos.md (RF-33)', () => {
+  for (const { slug } of entries) {
     const html = read(pageOf(slug));
     const titles = [...html.matchAll(/<section class="sec [^"]*" aria-labelledby="s\d+">[\s\S]*?<h2 id="s\d+">([^<]*)<\/h2>/g)].map((m) => decode(m[1]));
     assert.deepEqual(titles, expectedSections(slug), `${slug}: rotulos u orden de las secciones`);
   }
 });
 
-test('las paginas revisadas tienen como mucho tres decisiones (RF-34)', () => {
-  for (const slug of REVISADAS) {
+test('las paginas de proyecto tienen como mucho tres decisiones (RF-34)', () => {
+  for (const { slug } of entries) {
     const n = (read(pageOf(slug)).match(/<div class="decision">/g) ?? []).length;
     assert.ok(n >= 1 && n <= 3, `${slug}: ${n} decisiones (de una a tres)`);
   }
 });
 
-test('el cuerpo de las paginas revisadas tiene entre 300 y 750 palabras (RF-37)', () => {
-  for (const slug of REVISADAS) {
+test('el cuerpo de las paginas de proyecto tiene entre 300 y 750 palabras (RF-37)', () => {
+  for (const { slug } of entries) {
     const n = bodyWords(read(pageOf(slug)));
     assert.ok(n >= 300 && n <= 750, `${slug}: ${n} palabras (de 300 a 750)`);
   }

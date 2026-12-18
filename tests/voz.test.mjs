@@ -4,20 +4,15 @@
  * (a) Ninguna frase prohibida de la seccion 4 de textos.md en el texto de las
  * paginas fuera de /topnote (texto visible, <title>, metas y datos
  * estructurados) ni en el JS propio (modulos de dist/_astro/ y scripts en
- * linea de la portada). (c) la portada no nombra la IA salvo en Top Note y en
- * el unico paso marcado de «Como trabajo»; (d) se aplica a las paginas de
- * proyecto revisadas. Mientras dura la spec, (a), (c) y (d) se aplican solo a
- * las paginas de REVISADAS (desaparece en la T11); (b), las marcas
- * pendientes, se aplica siempre.
+ * linea de la portada). (b) ninguna marca pendiente. (c) la portada no nombra
+ * la IA salvo en Top Note y en el unico paso marcado de «Como trabajo»; (d) las
+ * paginas de Brasa, Aperture y PiezaxPieza no nombran la IA.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { listFiles, pagesOutsideTopnote, read, DIST } from './lib/dist.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-
-/* Paginas (archivo en dist/) ya revisadas con las reglas de voz. */
-const REVISADAS = ['index.html', 'proyectos/brasa-y-ascuas.html', 'proyectos/aperture.html', 'proyectos/piezaxpieza.html', 'proyectos/top-note.html'];
 
 /* Seccion 4 de specs/005-lavado-de-cara/textos.md, copiada. */
 const FORBIDDEN = [
@@ -107,9 +102,9 @@ test('(a) autocomprobacion: el JS en linea se revisa y se excluyen ld+json y scr
   assert.deepEqual(forbiddenIn(inlineScripts('<script>let a="ok"</script>').join('\n')), []);
 });
 
-test('(a) ninguna frase prohibida en las paginas revisadas ni en el JS propio (RF-29)', () => {
+test('(a) ninguna frase prohibida en las paginas fuera de topnote/ ni en el JS propio (RF-29)', () => {
   const found = [];
-  for (const f of REVISADAS) {
+  for (const f of pagesOutsideTopnote()) {
     for (const p of forbiddenIn(pageText(read(f)))) found.push(`${f}: «${p}»`);
   }
   for (const f of listFiles(DIST).filter((x) => x.startsWith('_astro/') && x.endsWith('.js'))) {
@@ -167,9 +162,9 @@ test('(d) autocomprobacion: la etiqueta de Top Note se admite solo en la banda s
   assert.deepEqual(mentions(band('', '/proyectos/otro')), ['inteligencia artificial']);
 });
 
-test('(d) las paginas de proyecto revisadas no nombran la IA (RF-32)', () => {
+test('(d) las paginas de Brasa, Aperture y PiezaxPieza no nombran la IA (RF-32)', () => {
   const found = [];
-  for (const f of REVISADAS.filter((x) => AI_PAGES.includes(x))) {
+  for (const f of AI_PAGES) {
     for (const m of aiMentions(visibleText(read(f)), f.endsWith('aperture.html'))) found.push(`${f}: «${m}»`);
   }
   assert.deepEqual(found, []);
@@ -222,9 +217,4 @@ test('(b) autocomprobacion: la regla de marcas detecta una marca', () => {
   const hit = (t) => MARKS.filter((m) => t.includes(m));
   assert.deepEqual(hit('texto [PENDIENTE: dato]'), ['[PENDIENTE']);
   assert.deepEqual(hit('texto limpio'), []);
-});
-
-test('hay paginas que revisar (la lista REVISADAS son paginas existentes)', () => {
-  const all = pagesOutsideTopnote();
-  for (const f of REVISADAS) assert.ok(all.includes(f), `${f} no existe en dist/`);
 });

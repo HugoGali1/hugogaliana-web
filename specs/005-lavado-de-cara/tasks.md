@@ -136,7 +136,7 @@ escritorio; `npm test` en verde.
 
 ## 404 y voz en todo el sitio
 
-- [ ] T11 · 404 (RF-40) y fin de `REVISADAS`: la prueba `voz` se aplica a
+- [x] T11 · 404 (RF-40) y fin de `REVISADAS`: la prueba `voz` se aplica a
       todas las páginas fuera de `topnote/` (RF-29 a RF-32).
       Verificación: ruta inventada con el texto nuevo; `npm test` en verde
       sin listas de excepción en `voz`.
