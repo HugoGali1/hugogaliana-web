@@ -52,7 +52,7 @@ Antes de la T4, guardar capturas del frasco actual en reposo (frente, tres
 cuartos y perfil, con el líquido al mínimo y al máximo) y el p95 con la CPU a
 4×. Son la referencia de RF-32 y de la fluidez en móvil.
 
-- [ ] T4 · 4D, pausa y reanudación (RF-51 a RF-55; de RF-59, frasco quieto y
+- [x] T4 · 4D, pausa y reanudación (RF-51 a RF-55; de RF-59, frasco quieto y
       sin bucle). Sin cambio visible.
       Verificación: contador de dibujos parado 5 s fuera de pantalla, con la
       pestaña oculta y con movimiento reducido; vuelve sin saltos; cambio de

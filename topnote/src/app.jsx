@@ -4019,15 +4019,15 @@ function HeroBottle3D() {
     const LIQ_MIN = Y_BASE + BR + 0.25;
     const LIQ_MAX = Y_BODY_TOP - 0.10;
     const LOOP_S  = 9.0;
-    const clock = new T.Clock();
-    let raf = 0, alive = true;
+    // Reloj propio: suma solo el tiempo en que se dibuja. THREE.Clock sigue
+    // contando en pausa y, al volver, el frasco daría un salto.
+    let acc = 0, lastNow = 0;
+    let raf = 0, running = false, inView = true;
     let prevRotY = 0;
     let tiltX = 0, tiltZ = 0;       // inclinación del menisco (chapoteo)
 
-    function step() {
-      if (!alive) return;
-      raf = requestAnimationFrame(step);
-      const e = clock.getElapsedTime();
+    function render() {
+      const e = acc;
       if (!reducedMotion) {
         btl.position.y = Math.sin(e * 0.5) * 0.06;
         btl.rotation.y = e * 0.18;
@@ -4085,7 +4085,44 @@ function HeroBottle3D() {
 
       renderer.render(scene, camera);
     }
-    step();
+
+    function step() {
+      if (!running) return;
+      raf = requestAnimationFrame(step);
+      const now = performance.now();
+      acc += (now - lastNow) / 1000;
+      lastNow = now;
+      render();
+    }
+
+    // El bucle solo corre con el frasco a la vista, la pestaña visible y sin
+    // movimiento reducido (en ese caso, un dibujo y sin bucle).
+    function sync() {
+      const want = !reducedMotion && inView && !document.hidden;
+      if (want && !running) {
+        running = true;
+        lastNow = performance.now();   // no cuenta el tiempo en pausa
+        raf = requestAnimationFrame(step);
+      } else if (!want && running) {
+        running = false;
+        cancelAnimationFrame(raf);
+      }
+    }
+
+    render();
+    sync();
+
+    const io = window.IntersectionObserver
+      ? new IntersectionObserver((entries) => {
+          inView = entries[entries.length - 1].isIntersecting;
+          sync();
+        })
+      : null;
+    if (io) io.observe(mount);
+    document.addEventListener('visibilitychange', sync);
+    // Si el navegador restaura el contexto WebGL con el bucle parado, un dibujo.
+    const onRestored = () => { if (!running) render(); };
+    renderer.domElement.addEventListener('webglcontextrestored', onRestored);
 
     const onResize = () => {
       const w = mount.clientWidth, h = mount.clientHeight;
@@ -4093,13 +4130,17 @@ function HeroBottle3D() {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      if (!running) render();   // en pausa, un dibujo para no quedar en blanco
     };
     const ro = window.ResizeObserver ? new ResizeObserver(onResize) : null;
     if (ro) ro.observe(mount); else window.addEventListener('resize', onResize);
 
     return () => {
-      alive = false;
+      running = false;
       cancelAnimationFrame(raf);
+      if (io) io.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      renderer.domElement.removeEventListener('webglcontextrestored', onRestored);
       if (ro) ro.disconnect(); else window.removeEventListener('resize', onResize);
       try { mount.removeChild(renderer.domElement); } catch (_e) {}
       toDispose.forEach(o => { try { o.dispose(); } catch (_e) {} });
