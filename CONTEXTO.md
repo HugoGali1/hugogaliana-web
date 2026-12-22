@@ -1,6 +1,22 @@
 # Contexto de trabajo — hugogaliana.com
 
-Ultima sesion: **16 de diciembre de 2026**.
+Ultima sesion: **22 de diciembre de 2026**. Rama `nueva-base` subida (22/12);
+preview listo en https://hugogaliana-dmdr19tjc-hugo-gali1-s-projects.vercel.app
+(el primer build fallo porque `.vercelignore` excluia `src/scripts/`; arreglado
+con `/scripts`). Sigue el cierre conjunto de la 004 y la 005
+(`specs/005-lavado-de-cara/tasks.md`).
+**Pendiente (Hugo, 22/12):** lo siguiente seran cambios en la web de Top Note
+(`/topnote`); falta que Hugo diga cuales. Ojo: el repo aparte
+`HugoGali1/topnote` (enlazado como codigo desde la pagina del proyecto, ultimo
+push 24/09/2026) es el proyecto original con backend NestJS y su README
+contradice la web: clave de Gemini en el navegador y +30.000 perfumes (la
+descripcion del repo dice +14k; la demo trae 5.000).
+Decision de Hugo (22/12): unificar Top Note en el repo `topnote` como unica
+fuente; la demo publica pasa a ser un modo de ese repo (sin cuentas, catalogo
+reducido, API serverless), desplegado como proyecto propio de Vercel, y
+`hugogaliana.com/topnote` lo sirve con un rewrite. Este repo dejaria
+`topnote/src`, `public/topnote` y `api/recommendations`. Va con spec previa
+(Arquitecto), despues del cierre de la 004 y la 005.
 Estado: **spec 004 en curso (rediseño completo + migracion a Astro).** T1 a T3
 (andamiaje de Astro, pruebas `rutas`/`seo`/`terceros` sobre `dist/` y
 documentacion del cambio de base) hechas y validadas por el Inspector.
