@@ -83,7 +83,7 @@ h2 { font-size: var(--fs-h2); }
   font-size: 16px;
   white-space: nowrap;
 }
-.bar .brand img { width: 26px; height: 26px; }
+.bar .brand img { width: 31px; height: 26px; }
 .bar ul { display: flex; list-style: none; padding: 0; }
 .bar ul a {
   display: inline-flex;

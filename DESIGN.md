@@ -106,12 +106,16 @@ Encargos, Contacto, pie. Los bloques con clase `.rv` aparecen al entrar en
 pantalla (sección 3).
 
 ### Barra — `Bar.astro`, `base.css`
-Tinta, fija (`position: sticky`), 56 px. Marca a la izquierda (logo 26 px +
-«Hugo Galiana»), cinco enlaces a la portada (`/#proyectos`, `/#habilidades`,
+Tinta, fija (`position: sticky`), 56 px. Marca a la izquierda (monograma «HG» en SVG, 31 × 26 px, sin cuadrado, degradado papel a acento: `public/assets/logo-hg.svg`)
++ «Hugo Galiana», cinco enlaces a la portada (`/#proyectos`, `/#habilidades`,
 `/#sobre-mi`, `/#encargos`, `/#contacto`). A ≤ 720 px con JS (`.js`) los
 enlaces pasan a un menú con un botón de tres rayas en acento, sin caja (SVG en línea, `currentColor` = `--accent`, acento sobre tinta 4,91; 44 × 44 px; nombre accesible «Menú», `aria-expanded`); se cierra al pulsar
 un enlace y con Escape (el foco vuelve al botón). Sin JS los enlaces siguen a
 la vista y la barra crece. Clase `.on-ink`.
+
+Iconos de pestaña: el mismo monograma sobre cuadrado redondeado de tinta
+(`favicon.svg`, `favicon.ico` 16 y 32, `favicon-32.png`, `apple-touch-icon.png`
+180 px cuadrado sin esquinas redondeadas), en `public/assets/`.
 
 ### Pie — `Footer.astro`, `base.css`
 Tinta. Nombre gigante en `--fs-footer-name` (decorativo, `aria-hidden`) y tres
