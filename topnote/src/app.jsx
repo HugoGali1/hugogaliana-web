@@ -1,4 +1,4 @@
-const { useState, useEffect, useRef, useMemo } = React;
+const { useState, useEffect, useLayoutEffect, useRef, useMemo } = React;
 
 /* ============================================================
    FRAMER MOTION — helpers de animación on-scroll
@@ -229,6 +229,50 @@ const Clock = (p) => __ic(<><circle cx="12" cy="12" r="10"/><polyline points="12
    ============================================================ */
 let CATALOG = [];   /* poblado en runtime desde data/catalog.json */
 const CATALOG_PATH = '/topnote/data/catalog.json';
+/* Tamaño sin comprimir de data/catalog.json (el servidor lo manda comprimido y
+   sin Content-Length). Mide el avance de la carga; tests/topnote.test.mjs falla
+   si no coincide con el archivo. */
+const CATALOG_BYTES = 3386892;
+
+/* Lee el catálogo por partes y avisa del avance a la pantalla de carga del
+   HTML (window.__bootSet, sin pasar por React). Sin lectura por partes, carga
+   igual y sin cifra. Nunca pasa del 99 % hasta que el catálogo está listo. */
+async function fetchCatalog() {
+  const res = await fetch(CATALOG_PATH, { cache: 'default' });
+  if (!res.ok) throw new Error(`HTTP ${res.status} al cargar el catálogo.`);
+  const setBoot = window.__bootSet;
+  if (!res.body || !res.body.getReader) {
+    if (setBoot) setBoot(null);
+    return res.json();
+  }
+  const reader = res.body.getReader();
+  const parts = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value);
+    got += value.length;
+    if (setBoot) setBoot(Math.min(0.99, got / CATALOG_BYTES));
+  }
+  return JSON.parse(await new Blob(parts).text());
+}
+
+/* Pantalla de carga: mismo marcado que el del HTML inicial (index.html). */
+function BootScreen() {
+  useLayoutEffect(() => { if (window.__bootDraw) window.__bootDraw(); }, []);
+  return (
+    <div className="__boot" role="progressbar" aria-label="Cargando el catálogo"
+         aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}>
+      <div className="__bl">
+        <img className="__bg" src="/topnote/assets/logo.png" alt="" aria-hidden="true" />
+        <img className="__bf" src="/topnote/assets/logo.png" alt="" aria-hidden="true" />
+      </div>
+      <div className="__bw">Top <em>Note</em></div>
+      <div className="__bp" aria-hidden="true"><span className="__bv">0</span> %</div>
+    </div>
+  );
+}
 
 /* ============================================================
    CONSTANTES UI
@@ -891,9 +935,7 @@ function TopNote() {
   useEffect(() => {
     (async () => {
       try {
-        const res = await fetch(CATALOG_PATH, { cache: 'default' });
-        if (!res.ok) throw new Error(`HTTP ${res.status} al cargar el catálogo.`);
-        const data = await res.json();
+        const data = await fetchCatalog();
         const arr = Array.isArray(data) ? data : data.perfumes;
         if (!Array.isArray(arr) || arr.length === 0) {
           throw new Error('El catálogo está vacío. Ejecuta scripts/ingest_parfumo.py.');
@@ -1124,11 +1166,7 @@ function TopNote() {
     return (
       <div style={{ background: 'var(--bg)', color: 'var(--ink)', minHeight: '100vh' }}>
         <ThemeStyles />
-        <div className="__boot" style={{ minHeight: '100vh' }}>
-          <img src="/topnote/assets/logo.png" alt="" aria-hidden="true" />
-          <div className="__bw">Top <em>Note</em></div>
-          <span>cargando catálogo</span>
-        </div>
+        <BootScreen />
       </div>
     );
   }

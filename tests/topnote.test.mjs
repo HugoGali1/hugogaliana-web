@@ -1,5 +1,5 @@
 /**
- * Demo de Top Note, spec 006 (T1: rotulos con puntos guia).
+ * Demo de Top Note, spec 006 (T1: rotulos con puntos guia; T2: carga inicial).
  *
  * Lo visual, lo tactil y la accesibilidad no se pueden probar sobre dist/:
  * los comprueba el Inspector en el navegador. Aqui solo lo medible:
@@ -8,7 +8,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { DIST } from './lib/dist.mjs';
 
 const read = (f) => readFileSync(`${DIST}/topnote/${f}`);
@@ -27,7 +27,7 @@ const SCRIPTS = [
   'https://unpkg.com/react-dom@18/umd/react-dom.production.min.js',
   'https://unpkg.com/three@0.147.0/build/three.min.js',
   'https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js',
-  '/topnote/app.js',
+  '/topnote/app.js?v=006',
   '/_vercel/insights/script.js',
   '/_vercel/speed-insights/script.js',
 ];
@@ -69,4 +69,24 @@ test('recursos: los script de /topnote son los de hoy', () => {
   const srcs = [...html.toString('utf8').matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)]
     .map((m) => m[1]);
   assert.deepEqual(srcs, SCRIPTS);
+});
+
+test('RF-13: el tamano del catalogo fijado en el codigo es el del archivo', () => {
+  const m = js.toString('utf8').match(/CATALOG_BYTES\s*=\s*(\d+)/);
+  assert.ok(m, 'app.js no fija CATALOG_BYTES');
+  assert.equal(Number(m[1]), statSync(`${DIST}/topnote/data/catalog.json`).size);
+});
+
+test('RF-11 a RF-22: sin la animacion antigua de la carga ni el texto viejo', () => {
+  for (const [name, buf] of [['index.html', html], ['app.js', js]]) {
+    const text = buf.toString('utf8');
+    for (const banned of ['__bootping', '__bootbreathe', 'cargando catálogo']) {
+      assert.ok(!text.includes(banned), `${name} aun contiene «${banned}»`);
+    }
+  }
+});
+
+test('RF-22: la carga es una barra de progreso con nombre, en HTML y en app.js', () => {
+  assert.ok(html.toString('utf8').includes('role="progressbar" aria-label="Cargando el catálogo"'));
+  assert.ok(js.toString('utf8').includes('Cargando el catálogo'));
 });

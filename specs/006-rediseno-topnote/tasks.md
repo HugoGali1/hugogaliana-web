@@ -31,7 +31,7 @@ se apoyan la inclinación y la bruma.
       Verificación: cifras iguales a las del pie y «Guardados»; 0, 1 y varios
       frascos; quitar uno desde la colección; lectura en el árbol de
       accesibilidad; una línea a 360 px; insignia y pie sin cambios.
-- [ ] T2 · Carga inicial, HTML y aplicación a la vez (RF-11 a RF-22, RF-57).
+- [x] T2 · Carga inicial, HTML y aplicación a la vez (RF-11 a RF-22, RF-57).
       Toca también `public/topnote/index.html`. Añade a la prueba el tamaño
       del catálogo y la ausencia de `__bootping` y `__bootbreathe`.
       Verificación: con red limitada, avance creciente, sin retroceso y sin
