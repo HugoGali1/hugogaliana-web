@@ -7,7 +7,7 @@ node_modules
 # Vercel construye con Astro (package.json, package-lock.json, src/ y
 # astro.config.mjs deben subirse). topnote/src es la fuente de la demo, que se
 # compila en local, y scripts/ solo sirve para eso.
-scripts
+/scripts
 topnote/src
 
 graphify-out
