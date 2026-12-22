@@ -11,7 +11,7 @@
   <div class="contact-wrap">
     <h2 id="h-contacto" class="rv">Hablemos.</h2>
     <p class="lede rv">Escríbeme si tienes una oferta de trabajo o un proyecto en mente. Si lo prefieres, también estoy en <a href="https://www.linkedin.com/in/hugo-galiana-real-8a1831329/">LinkedIn</a> y en <a href="https://github.com/HugoGali1">GitHub</a>.</p>
-    <form class="cform rv" id="cform" method="POST" action="https://api.web3forms.com/submit" novalidate>
+    <form class="cform rv" id="cform" method="POST" action="https://api.web3forms.com/submit">
       <input type="hidden" name="access_key" id="w3f-key" value="19029ac9-2e87-4a0d-82e3-4cb66b1ac2ea">
       <div class="cform-grid">
         <div class="fld">
@@ -63,6 +63,8 @@
 
   const sendBtn = document.getElementById('send-btn') as HTMLButtonElement;
   const cform = document.getElementById('cform') as HTMLFormElement;
+  /* Sin JS el navegador valida los required; con JS manda la validación propia */
+  cform.noValidate = true;
   const cnote = cform.querySelector('.cnote') as HTMLElement | null;
   const fName = document.getElementById('f-name') as HTMLInputElement;
   const fMail = document.getElementById('f-mail') as HTMLInputElement;

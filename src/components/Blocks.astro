@@ -19,7 +19,7 @@ const ext = (href: string) => (/^https?:/.test(href) || href.startsWith('/topnot
       return (
         <div class="stats">
           {block.items.map((s) => (
-            <p class="stat"><b class="display">{s.value}</b><span set:html={rich(s.label)} /></p>
+            <p class="stat">{s.prefix && <><span class="pre">{s.prefix}</span>{' '}</>}<b class="display">{s.value}</b><span set:html={rich(s.label)} /></p>
           ))}
         </div>
       );

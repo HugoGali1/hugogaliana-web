@@ -7,7 +7,14 @@ con `/scripts`). Sigue el cierre conjunto de la 004 y la 005
 (`specs/005-lavado-de-cara/tasks.md`).
 Hero mas grande en escritorio (> 1000 px) hecho, validado y aprobado por Hugo
 en el preview el 22/12 (https://hugogaliana-fwi93xt9i-hugo-gali1-s-projects.vercel.app).
-Al volver: lanzar el Inspector para el cierre conjunto.
+Cierre conjunto (22/12): el Inspector no encontro bloqueantes; arreglados y
+revalidados (sin commit) los menores: paneles fijos solo con alto >= 700 px;
+`scroll-padding-top` sin JS segun la barra (168/122/60 px); el form sin JS ya
+no lleva `novalidate` (lo pone el JS, con prueba); fecha de `/privacidad`
+22/12/2026; «Más de» como rotulo (`prefix` en `stats`) sobre «300», con las
+tres cifras alineadas en escritorio (subgrid). Falta: commit y push, Lighthouse
+movil (no instalado), CPU 4x y tactil, iPhone/Android y envio real (Hugo),
+aprobacion de Hugo y fusion.
 **Pendiente (Hugo, 22/12):** lo siguiente seran cambios en la web de Top Note
 (`/topnote`); falta que Hugo diga cuales. Ojo: el repo aparte
 `HugoGali1/topnote` (enlazado como codigo desde la pagina del proyecto, ultimo

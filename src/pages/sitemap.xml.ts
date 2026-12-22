@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
     { path: '/', updated: '2026-09-23' },
     ...projects.map((p) => ({ path: `/proyectos/${p.id}`, updated: p.data.updated })),
     { path: '/topnote', updated: '2026-09-15' },
-    { path: '/privacidad', updated: '2026-09-15' },
+    { path: '/privacidad', updated: '2026-12-22' },
   ];
   const body = urls
     .map((u) => `  <url>\n    <loc>${SITE}${u.path === '/' ? '/' : u.path}</loc>\n    <lastmod>${u.updated}</lastmod>\n  </url>`)

@@ -27,7 +27,7 @@ const block = z.discriminatedUnion('type', [
   z.object({ type: z.literal('text'), paragraphs: z.array(text).min(1) }),
   z.object({
     type: z.literal('stats'),
-    items: z.array(z.object({ value: text, label: text })).min(1),
+    items: z.array(z.object({ value: text, label: text, prefix: text.optional() })).min(1),
   }),
   z.object({
     type: z.literal('columns'),

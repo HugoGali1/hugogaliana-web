@@ -102,6 +102,8 @@ h2 { font-size: var(--fs-h2); }
   /* Sin JS los enlaces siguen a la vista, en una fila que se parte */
   .bar { height: auto; min-height: var(--bar); flex-wrap: wrap; padding-block: 6px; }
   .bar ul { flex-wrap: wrap; }
+  /* Sin JS la barra salta de fila (medido: 160 px hasta 475 px, 116 px hasta 666 px, 56 px desde 667 px): el ancla no debe quedar tapada */
+  html:not(.js) { scroll-padding-top: 168px; }
   .js .bar { height: var(--bar); flex-wrap: nowrap; padding-block: 0; }
   .js .bar .menu {
     display: inline-flex;
@@ -129,6 +131,8 @@ h2 { font-size: var(--fs-h2); }
   .js .bar ul.open { display: flex; }
   .js .bar ul a { font-size: 22px; min-height: 52px; padding: 0; }
 }
+@media (min-width: 476px) and (max-width: 720px) { html:not(.js) { scroll-padding-top: 122px; } }
+@media (min-width: 667px) and (max-width: 720px) { html:not(.js) { scroll-padding-top: 60px; } }
 
 /* Botones (RF-3: Hanken Grotesk, pesos 400 y 700) */
 .btn {

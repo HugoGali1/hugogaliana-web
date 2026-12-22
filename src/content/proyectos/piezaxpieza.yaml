@@ -63,7 +63,8 @@ sections:
             label: "componentes en 7 categorías"
           - value: "72"
             label: "páginas generadas desde un solo catálogo"
-          - value: "Más de 300"
+          - prefix: "Más de"
+            value: "300"
             label: "pruebas automáticas"
       - type: "list"
         items:

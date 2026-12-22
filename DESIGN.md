@@ -144,7 +144,7 @@ nombre en `h3.display`, resumen, chips opcionales y enlaces (botón «Ver el
 proyecto →» y los enlaces de la entrada, con `aria-label`). Captura: `.shot`
 con marco de 4 px, más `.phone` superpuesto girado 4°. Colores: `k-bg`,
 `k-accent`, `k-paper` y `k-ink` (en `k-ink` se invierten etiqueta, chips y
-botón). Por encima de 720 px y 600 px de alto, con movimiento permitido, los
+botón). Por encima de 720 px y con 700 px de alto o más, con movimiento permitido, los
 paneles quedan fijos bajo la barra y el siguiente tapa al anterior; si no, se
 apilan.
 
@@ -204,7 +204,7 @@ color. Orden de franjas:
 6. «Siguiente proyecto» `.next`: todo el bloque es un enlace al proyecto siguiente (el primero tras el último), con el color del siguiente.
 
 Bloques del cuerpo (los pinta `Blocks.astro`; los textos admiten `**negrita**`,
-`[enlace](url)` y `` `código` ``): `text` (`.txt`), `stats` (cifras grandes),
+`[enlace](url)` y `` `código` ``): `text` (`.txt`), `stats` (cifras grandes; cada una puede llevar un `prefix` opcional, un rótulo pequeño en mayúsculas encima de la cifra, como «Más de» sobre «300»; el texto se lee seguido, «Más de 300»),
 `columns` (`.cols`, tres columnas), `stack` (lista técnica `dl`), `decisions`
 (`.decision`; de una a tres, con «A cambio» en `.trade`), `note` (`.note`, con
 botón opcional) y `list`.
@@ -236,7 +236,7 @@ frasco usa `--tx` dentro de un único `transform`).
 | ≥ 1360 px | Las cuatro tarjetas del carril caben a la vez |
 | > 1000 px | Dos columnas de cabeceras (8/4), ficha de 4 columnas, tres pasos de encargos en fila |
 | ≤ 1000 px | Cabeceras, ficha (2 columnas), secciones, cifras, columnas y decisiones pasan a una columna; el hero y «Quién soy» se recolocan |
-| 721 px | Por encima: menú en fila, paneles fijos (si hay 600 px de alto) y hueco bajo el H1 para la etiqueta del frasco |
+| 721 px | Por encima: menú en fila, paneles fijos (si hay 700 px de alto) y hueco bajo el H1 para la etiqueta del frasco |
 | ≤ 720 px | Menú «Menú» con botón (con JS); paneles apilados, sin altura mínima ni fijación; retrato de 170 px y el frasco a su derecha, tan alto como el H1, con la etiqueta junto al retrato; titulares con `vw` propios; formulario de una columna; ficha en una columna |
 | 390 px | Referencia de diseño; sin desplazamiento horizontal |
 | 360 px | Mínimo admitido; sin desplazamiento horizontal |

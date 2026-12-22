@@ -311,7 +311,7 @@
    subir. Solo por encima de 720 px y con movimiento permitido (RF-25, RF-55).
    Si la ventana es tan baja que un panel no cabe, se apila: fijarlo dejaría
    parte de su contenido sin poder verse. */
-@media (min-width: 721px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 721px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   .pj { position: sticky; top: var(--bar); }
 }
 

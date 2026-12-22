@@ -37,12 +37,16 @@ function formTag() {
   return { open: m[0].match(/<form\b[^>]*>/i)[0], inner: m[1] };
 }
 
-test('el formulario envia por POST a Web3Forms, sin validacion nativa (RF-32, RF-39)', () => {
+test('el formulario envia por POST a Web3Forms, y sin JS valida el navegador (RF-32, RF-39)', () => {
   const { open } = formTag();
   const [f] = tags(open, 'form');
   assert.equal(f.action, ENDPOINT);
   assert.equal(f.method?.toUpperCase(), 'POST');
-  assert.ok(/\snovalidate[\s>=]/.test(open), 'falta novalidate');
+  assert.ok(!/\snovalidate[\s>=]/.test(open), 'novalidate va desde el script, no en el HTML');
+});
+
+test('el script de la portada pone noValidate al formulario (RF-39)', () => {
+  assert.match(js, /\bnoValidate\s*=\s*(true|!0)/, 'el script no activa noValidate');
 });
 
 test('lleva la clave publica actual y los campos de RF-32 y RF-33', () => {
