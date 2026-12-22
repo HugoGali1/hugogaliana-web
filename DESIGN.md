@@ -109,7 +109,7 @@ pantalla (sección 3).
 Tinta, fija (`position: sticky`), 56 px. Marca a la izquierda (logo 26 px +
 «Hugo Galiana»), cinco enlaces a la portada (`/#proyectos`, `/#habilidades`,
 `/#sobre-mi`, `/#encargos`, `/#contacto`). A ≤ 720 px con JS (`.js`) los
-enlaces pasan a un menú con botón «Menú» (`aria-expanded`); se cierra al pulsar
+enlaces pasan a un menú con un botón de tres rayas en acento, sin caja (SVG en línea, `currentColor` = `--accent`, acento sobre tinta 4,91; 44 × 44 px; nombre accesible «Menú», `aria-expanded`); se cierra al pulsar
 un enlace y con Escape (el foco vuelve al botón). Sin JS los enlaces siguen a
 la vista y la barra crece. Clase `.on-ink`.
 
@@ -237,7 +237,7 @@ frasco usa `--tx` dentro de un único `transform`).
 | > 1000 px | Dos columnas de cabeceras (8/4), ficha de 4 columnas, tres pasos de encargos en fila |
 | ≤ 1000 px | Cabeceras, ficha (2 columnas), secciones, cifras, columnas y decisiones pasan a una columna; el hero y «Quién soy» se recolocan |
 | 721 px | Por encima: menú en fila, paneles fijos (si hay 700 px de alto) y hueco bajo el H1 para la etiqueta del frasco |
-| ≤ 720 px | Menú «Menú» con botón (con JS); paneles apilados, sin altura mínima ni fijación; retrato de 170 px y el frasco a su derecha, tan alto como el H1, con la etiqueta junto al retrato; titulares con `vw` propios; formulario de una columna; ficha en una columna |
+| ≤ 720 px | Menú con botón de tres rayas (con JS); paneles apilados, sin altura mínima ni fijación; retrato de 170 px y el frasco a su derecha, tan alto como el H1, con la etiqueta junto al retrato; titulares con `vw` propios; formulario de una columna; ficha en una columna |
 | 390 px | Referencia de diseño; sin desplazamiento horizontal |
 | 360 px | Mínimo admitido; sin desplazamiento horizontal |
 

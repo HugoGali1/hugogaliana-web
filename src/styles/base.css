@@ -109,13 +109,12 @@ h2 { font-size: var(--fs-h2); }
     display: inline-flex;
     align-items: center;
     min-height: var(--touch);
-    padding: 0 16px;
-    background: var(--bg);
-    color: var(--ink);
+    justify-content: center;
+    min-width: var(--touch);
+    padding: 0;
+    background: transparent;
+    color: var(--accent);
     border: 0;
-    font: var(--weight-bold) 15px / 1 var(--font-body);
-    letter-spacing: .05em;
-    text-transform: uppercase;
     cursor: pointer;
   }
   .js .bar ul {
