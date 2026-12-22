@@ -39,7 +39,7 @@ se apoyan la inclinación y la bruma.
       petición bloqueada y cortada, pantalla de error; sin lectura por
       partes, carga sin cifra; barra de progreso en el árbol de
       accesibilidad; tiempo hasta la demo lista, antes y después (≤ 5 %).
-- [ ] T3 · Carga de la búsqueda, «Anillo de bruma» (RF-23 a RF-31, RF-58).
+- [x] T3 · Carga de la búsqueda, «Anillo de bruma» (RF-23 a RF-31, RF-58).
       Añade a la prueba las frases y la ausencia de la animación antigua.
       Verificación: búsqueda real en el preview, con resultado y con fallo;
       la tapa se hunde antes de la primera gota; sin anillo ni resplandor

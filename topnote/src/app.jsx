@@ -1,4 +1,4 @@
-const { useState, useEffect, useLayoutEffect, useRef, useMemo } = React;
+const { useState, useEffect, useLayoutEffect, useRef, useMemo, useId } = React;
 
 /* ============================================================
    FRAMER MOTION — helpers de animación on-scroll
@@ -2385,6 +2385,7 @@ function ThemeStyles() {
 
       /* ─── Spray search loader ──────────────────────────────── */
       .tn-spray-loader {
+        position: relative;
         margin: 64px auto 88px;
         display: flex; flex-direction: column;
         align-items: center; gap: 28px;
@@ -2392,9 +2393,9 @@ function ThemeStyles() {
       }
       .tn-spray-svg {
         width: 280px; height: 280px;
-        max-width: 70vw;
-        filter: drop-shadow(0 18px 30px rgba(79,181,232,0.18))
-                drop-shadow(0 4px 8px rgba(11,15,25,0.06));
+        max-width: 70vw; max-height: 70vw;
+        overflow: visible;
+        filter: drop-shadow(0 10px 14px rgba(11,15,25,0.07));
       }
       .tn-spray-text {
         font-family: var(--font-serif);
@@ -2402,14 +2403,18 @@ function ThemeStyles() {
         font-size: 16px;
         letter-spacing: -0.005em;
         color: var(--ink-mute);
-        animation: tn-spray-textfade 1.8s ease-in-out infinite;
+        min-height: 24px;
+        text-align: center;
+        opacity: 0.95;
+        transition: opacity 0.35s ease, filter 0.35s ease;
       }
-      @keyframes tn-spray-textfade {
-        0%, 100% { opacity: 0.55; }
-        50%      { opacity: 1; }
+      .tn-spray-text.is-swap { opacity: 0; filter: blur(3px); }
+      .tn-sr-only {
+        position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
       }
       @media (prefers-reduced-motion: reduce) {
-        .tn-spray-text { animation: none; opacity: 1; }
+        .tn-spray-text { transition: none; }
       }
 
       /* Skeleton */
@@ -4371,153 +4376,158 @@ function LoadingGrid() {
 }
 
 /* ============================================================
-   SPRAY SEARCH LOADER v2 — el frasco realmente "rocía":
-   partículas siguen un path circular desde la boquilla y, a la vez,
-   un stroke se va dibujando detrás como rastro de spray.
-   - Path circular tangente a la boquilla (top) del frasco.
-   - 8 partículas con delays escalonados → forman un cluster en cabeza.
-   - Stroke usa stroke-dashoffset para "drawing-effect" sincronizado.
-   - El ciclo completo dura 2.4s con fade al final para reset suave.
+   CARGA DE LA BÚSQUEDA — «Anillo de bruma» (spec 006, 3E).
+   Mismo frasco dibujado de siempre, con trazos más finos. En cada ciclo
+   (2,8 s) la tapa se hunde y vuelve a su sitio; solo después sale el
+   círculo de unas 40 gotas (más 4 guía) que quedan suspendidas y se
+   disipan hacia fuera. Un único requestAnimationFrame escribe atributos
+   por referencia (sin SMIL ni renders de React por fotograma) y se cancela
+   al desmontar. Con movimiento reducido: un fotograma fijo, sin bucle.
+   Un solo anuncio accesible; las frases rotativas son decorativas.
    ============================================================ */
+const SPRAY_PHRASES = [
+  'Destilando matices…',
+  'Cruzando notas olfativas…',
+  'Consultando al perfumista…',
+  'Refinando coincidencias…',
+];
+const SPRAY_BODY = 'M 96 96 Q 96 88 104 88 L 156 88 Q 164 88 164 96 L 164 200 Q 164 208 156 208 L 104 208 Q 96 208 96 200 Z';
+const SPRAY_GUIDES = [[3.6, '#4FB5E8', 1], [3, '#4FB5E8', 0.85], [2.6, '#4FB5E8', 0.75], [2.2, '#7CC9F0', 0.65]];
+const SPRAY_DROPS = 40;
+const SPRAY_CYCLE = 2800;   // ms por ciclo
+const SPRAY_PRESS = 0.14;   // la tapa se hunde y vuelve en el primer 14 %
+const SPRAY_END = 0.76;     // fin del dibujado; fotograma fijo con movimiento reducido
+
 function SpraySearchLoader() {
+  const uid = 'tnsl' + useId().replace(/[^a-zA-Z0-9]/g, '');
   const [phraseIdx, setPhraseIdx] = useState(0);
-  const PHRASES = [
-    'Destilando matices…',
-    'Cruzando notas olfativas…',
-    'Consultando al perfumista…',
-    'Refinando coincidencias…',
-  ];
+  const [swap, setSwap] = useState(false);
+  const capRef = useRef(null);
+  const dotsRef = useRef([]);
+  const guidesRef = useRef([]);
+
   useEffect(() => {
-    const t = setInterval(() => setPhraseIdx((i) => (i + 1) % PHRASES.length), 1800);
-    return () => clearInterval(t);
+    const dots = dotsRef.current, guides = guidesRef.current, cap = capRef.current;
+    const cx = 130, cy = 145, R = 95;
+    const clamp = (x) => Math.min(1, Math.max(0, x));
+    const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    const pt = (u, off) => {
+      const a = -Math.PI / 2 + u * 2 * Math.PI;
+      return [cx + (R + off) * Math.cos(a), cy + (R + off) * Math.sin(a)];
+    };
+    const draw = (p, still) => {
+      // Las gotas empiezan cuando la tapa ya ha vuelto (RF-24).
+      const q = clamp((p - SPRAY_PRESS) / (SPRAY_END - SPRAY_PRESS));
+      const s = 0.5 - 0.5 * Math.cos(Math.PI * q);
+      const fade = p < SPRAY_END ? 1 : clamp(1 - (p - SPRAY_END) / 0.2);
+      const k = still ? 0 : (p < SPRAY_PRESS ? Math.sin(p / SPRAY_PRESS * Math.PI) : 0);
+      cap.setAttribute('transform', `translate(0 ${(k * 2.2).toFixed(2)})`);
+      dots.forEach((c, i) => {
+        if (!c) return; // React anula los refs al desmontar, antes de la limpieza
+        const f = i / SPRAY_DROPS, g = clamp((s - f) / 0.05), r = rnd(i);
+        const fo = clamp((p - 0.70 - f * 0.12) / 0.14);
+        const [x, y] = pt(f, (r - 0.5) * 5 + fo * 6);
+        c.setAttribute('cx', x.toFixed(2));
+        c.setAttribute('cy', y.toFixed(2));
+        c.setAttribute('r', ((0.8 + r * 1.7) * g * (1 - 0.4 * fo)).toFixed(2));
+        c.setAttribute('opacity', (g * (0.3 + 0.5 * r) * (1 - fo)).toFixed(3));
+      });
+      guides.forEach((c, i) => {
+        if (!c) return;
+        const u = s - i * 0.033;
+        if (u <= 0 || s <= 0) { c.setAttribute('opacity', 0); return; }
+        const wob = still ? 0 : Math.sin(p * 15 + i * 1.7) * 1.8 * (1 - q * 0.5);
+        const [x, y] = pt(u, wob);
+        c.setAttribute('cx', x.toFixed(2));
+        c.setAttribute('cy', y.toFixed(2));
+        c.setAttribute('r', (SPRAY_GUIDES[i][0] * (1 - 0.3 * q)).toFixed(2));
+        c.setAttribute('opacity', (SPRAY_GUIDES[i][2] * fade * clamp(u * 12)).toFixed(3));
+      });
+    };
+
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) { draw(SPRAY_END, true); return undefined; }
+
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (now) => {
+      draw(((now - t0) % SPRAY_CYCLE) / SPRAY_CYCLE, false);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    let swapTimer = 0;
+    const iv = setInterval(() => {
+      setSwap(true);
+      swapTimer = setTimeout(() => {
+        setPhraseIdx((i) => (i + 1) % SPRAY_PHRASES.length);
+        setSwap(false);
+      }, 350);
+    }, 1800);
+    return () => { cancelAnimationFrame(raf); clearInterval(iv); clearTimeout(swapTimer); };
   }, []);
 
-  // Particles: 8 con delays escalonados (negativos) para formar cluster en cabeza.
-  // Centro del path circular: (130, 145), r=95 — tangente a la boquilla en (130, 50).
-  const DUR = 2.4;            // segundos por ciclo completo
-  const DRAW = 0.75;          // % del ciclo que dura el "dibujado" (0-DRAW) antes del hold/fade
-  const PARTICLES = [
-    { r: 3.6, fill: '#4FB5E8', delay: 0,    op: 1.0 },
-    { r: 3.0, fill: '#4FB5E8', delay: -0.05, op: 0.85 },
-    { r: 2.6, fill: '#4FB5E8', delay: -0.10, op: 0.75 },
-    { r: 2.2, fill: '#7CC9F0', delay: -0.15, op: 0.65 },
-    { r: 1.9, fill: '#7CC9F0', delay: -0.20, op: 0.55 },
-    { r: 1.6, fill: '#7CC9F0', delay: -0.25, op: 0.45 },
-    { r: 1.3, fill: '#7CC9F0', delay: -0.30, op: 0.38 },
-    { r: 1.0, fill: '#7CC9F0', delay: -0.35, op: 0.30 },
-  ];
-
   return (
-    <div className="tn-spray-loader" role="status" aria-live="polite">
+    <div className="tn-spray-loader" role="status">
+      {/* Único anuncio a lectores de pantalla; no cambia mientras dura la carga. */}
+      <span className="tn-sr-only">Buscando fragancias</span>
       <svg className="tn-spray-svg" viewBox="0 0 260 260" aria-hidden="true">
         <defs>
-          <linearGradient id="capSteel" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={`${uid}cap`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%"   stopColor="#B8C0CB" />
             <stop offset="35%"  stopColor="#E4E8EE" />
             <stop offset="70%"  stopColor="#8E97A4" />
             <stop offset="100%" stopColor="#6B7480" />
           </linearGradient>
-          <linearGradient id="bodyGlass" x1="0" y1="0" x2="1" y2="0">
+          <linearGradient id={`${uid}glass`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%"   stopColor="#FFFFFF" stopOpacity="0.98" />
             <stop offset="55%"  stopColor="#FFFFFF" stopOpacity="0.86" />
             <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.98" />
           </linearGradient>
-          <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={`${uid}liq`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%"   stopColor="#7CC9F0" />
             <stop offset="100%" stopColor="#4FB5E8" />
           </linearGradient>
-          <clipPath id="bodyClip">
-            <path d="M 96 96 Q 96 88 104 88 L 156 88 Q 164 88 164 96 L 164 200 Q 164 208 156 208 L 104 208 Q 96 208 96 200 Z" />
-          </clipPath>
-          <filter id="bottleShadow" x="-50%" y="-50%" width="200%" height="200%">
+          <clipPath id={`${uid}clip`}><path d={SPRAY_BODY} /></clipPath>
+          <filter id={`${uid}shadow`} x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur in="SourceGraphic" stdDeviation="2" />
           </filter>
-          {/* Path circular tangente a la boquilla del frasco. Sentido horario. */}
-          <path id="sprayPath"
-                d="M 130 50 A 95 95 0 0 1 130 240 A 95 95 0 0 1 130 50"
-                fill="none" />
         </defs>
 
-        {/* track de fondo: círculo tenue (referencia visual del loop) */}
-        <circle cx="130" cy="145" r="95" fill="none"
-                stroke="rgba(79,181,232,0.08)" strokeWidth="1.5" />
-
-        {/* trail: stroke que se va dibujando sincronizado con las partículas */}
-        <circle cx="130" cy="145" r="95" fill="none"
-                stroke="#4FB5E8" strokeWidth="2.6"
-                strokeDasharray="100" pathLength="100"
-                strokeDashoffset="100" strokeLinecap="round"
-                transform="rotate(-90 130 145)">
-          <animate attributeName="stroke-dashoffset"
-                   values="100;0;0"
-                   keyTimes={`0;${DRAW};1`}
-                   dur={`${DUR}s`} repeatCount="indefinite" />
-          <animate attributeName="stroke-opacity"
-                   values="0.75;0.75;0"
-                   keyTimes={`0;${DRAW};1`}
-                   dur={`${DUR}s`} repeatCount="indefinite" />
-        </circle>
-
-        {/* partículas: emergen de la boquilla y siguen el path circular.
-            keyPoints sincroniza: completan el path en DRAW del ciclo, luego
-            hold + fade-out junto al stroke. */}
+        {/* gotas: el círculo es una nube, no un trazo */}
         <g>
-          {PARTICLES.map((p, i) => (
-            <circle key={i} r={p.r} fill={p.fill} opacity="0">
-              <animateMotion
-                dur={`${DUR}s`}
-                begin={`${p.delay}s`}
-                repeatCount="indefinite"
-                keyTimes={`0;${DRAW};1`}
-                keyPoints="0;1;1"
-                calcMode="linear">
-                <mpath href="#sprayPath" />
-              </animateMotion>
-              <animate
-                attributeName="opacity"
-                values={`0;${p.op};${p.op};0`}
-                keyTimes={`0;0.04;${DRAW};${(DRAW + (1 - DRAW) * 0.6).toFixed(3)}`}
-                dur={`${DUR}s`}
-                begin={`${p.delay}s`}
-                repeatCount="indefinite" />
-            </circle>
+          {Array.from({ length: SPRAY_DROPS }, (_, i) => (
+            <circle key={i} ref={(el) => { dotsRef.current[i] = el; }}
+                    r="0" opacity="0" fill={i % 3 ? '#4FB5E8' : '#7CC9F0'} />
+          ))}
+          {SPRAY_GUIDES.map(([r, fill], i) => (
+            <circle key={'g' + i} ref={(el) => { guidesRef.current[i] = el; }}
+                    r={r} opacity="0" fill={fill} />
           ))}
         </g>
 
-        {/* sombra elíptica difusa bajo el frasco */}
-        <ellipse cx="130" cy="218" rx="44" ry="5"
-                 fill="rgba(11,15,25,0.18)" filter="url(#bottleShadow)" />
+        {/* sombra gris corta bajo el frasco */}
+        <ellipse cx="130" cy="218" rx="40" ry="4"
+                 fill="rgba(11,15,25,0.14)" filter={`url(#${uid}shadow)`} />
 
-        {/* frasco editorial: tapa plateada + cuello + cuerpo con etiqueta marfil/dorada */}
         <g>
-          {/* boquilla (pequeña protuberancia desde donde sale el spray) */}
-          <rect x="124" y="46" width="12" height="6" rx="1.5" fill="url(#capSteel)" />
-          {/* tapa plateada */}
-          <rect x="106" y="52" width="48" height="22" rx="2.5"
-                fill="url(#capSteel)" stroke="rgba(11,15,25,0.25)" strokeWidth="0.6" />
-          {/* brillo de la tapa */}
-          <rect x="110" y="54.5" width="5" height="2.5" rx="1" fill="rgba(255,255,255,0.7)" />
-          {/* línea inferior de la tapa */}
-          <rect x="106" y="71" width="48" height="1.5" fill="rgba(11,15,25,0.18)" />
-
-          {/* cuello */}
+          <g ref={capRef}>
+            <rect x="124" y="46" width="12" height="6" rx="1.5" fill={`url(#${uid}cap)`} />
+            <rect x="106" y="52" width="48" height="22" rx="2.5"
+                  fill={`url(#${uid}cap)`} stroke="rgba(11,15,25,0.25)" strokeWidth="0.45" />
+            <rect x="110" y="54.5" width="5" height="2.5" rx="1" fill="rgba(255,255,255,0.7)" />
+            <rect x="106" y="71" width="48" height="1.5" fill="rgba(11,15,25,0.18)" />
+          </g>
           <rect x="118" y="74" width="24" height="9" fill="#9DA6B3" />
           <rect x="118" y="74" width="24" height="1.5" fill="rgba(11,15,25,0.20)" />
           <rect x="118" y="81.5" width="24" height="1.5" fill="rgba(11,15,25,0.15)" />
-
-          {/* cuerpo con hombros redondeados */}
-          <path d="M 96 96 Q 96 88 104 88 L 156 88 Q 164 88 164 96 L 164 200 Q 164 208 156 208 L 104 208 Q 96 208 96 200 Z"
-                fill="url(#bodyGlass)" stroke="rgba(11,15,25,0.22)" strokeWidth="0.8" />
-
-          {/* líquido recortado al cuerpo */}
-          <g clipPath="url(#bodyClip)">
-            <rect x="96" y="130" width="68" height="80" fill="url(#liquidGrad)" opacity="0.45" />
-            <rect x="96" y="130" width="68" height="2.5" fill="rgba(124,201,240,0.85)" />
+          <path d={SPRAY_BODY} fill={`url(#${uid}glass)`} stroke="rgba(11,15,25,0.22)" strokeWidth="0.5" />
+          <g clipPath={`url(#${uid}clip)`}>
+            <rect x="96" y="130" width="68" height="80" fill={`url(#${uid}liq)`} opacity="0.5" />
+            <rect x="96" y="130" width="68" height="1.6" fill="rgba(124,201,240,0.85)" />
           </g>
-
-          {/* etiqueta editorial */}
           <rect x="104" y="148" width="52" height="44" rx="1"
-                fill="#FAF6EE" stroke="#A78B5E" strokeWidth="1.3" />
+                fill="#FAF6EE" stroke="#A78B5E" strokeWidth="1" />
           <rect x="107" y="151" width="46" height="38" rx="0.6"
                 fill="none" stroke="#7C633F" strokeWidth="0.5" />
           <text x="130" y="171" textAnchor="middle"
@@ -4530,15 +4540,13 @@ function SpraySearchLoader() {
                 fontSize="3.6" fontWeight="600" letterSpacing="1.6" fill="#7C633F">
             FRAGRANCE  GUIDE
           </text>
-
-          {/* brillos laterales del vidrio */}
-          <rect x="98.5" y="100" width="2.5" height="100" rx="1.25"
-                fill="rgba(255,255,255,0.55)" />
-          <rect x="159.5" y="100" width="1.5" height="100" rx="0.75"
-                fill="rgba(255,255,255,0.28)" />
+          <rect x="98.5" y="100" width="2.5" height="100" rx="1.25" fill="rgba(255,255,255,0.6)" />
+          <rect x="159.5" y="100" width="1.5" height="100" rx="0.75" fill="rgba(255,255,255,0.28)" />
         </g>
       </svg>
-      <div className="tn-spray-text">{PHRASES[phraseIdx]}</div>
+      <div className={'tn-spray-text' + (swap ? ' is-swap' : '')} aria-hidden="true">
+        {SPRAY_PHRASES[phraseIdx]}
+      </div>
     </div>
   );
 }

@@ -90,3 +90,22 @@ test('RF-22: la carga es una barra de progreso con nombre, en HTML y en app.js',
   assert.ok(html.toString('utf8').includes('role="progressbar" aria-label="Cargando el catálogo"'));
   assert.ok(js.toString('utf8').includes('Cargando el catálogo'));
 });
+
+test('RF-28 y RF-29: carga de la busqueda con las cuatro frases y sin la animacion antigua', () => {
+  const text = js.toString('utf8');
+  for (const phrase of [
+    'Destilando matices…',
+    'Cruzando notas olfativas…',
+    'Consultando al perfumista…',
+    'Refinando coincidencias…',
+    'Buscando fragancias',
+  ]) {
+    assert.ok(text.includes(phrase), `app.js no contiene «${phrase}»`);
+  }
+  for (const banned of ['sprayPath', 'animateMotion', 'tn-spray-textfade']) {
+    assert.ok(!text.includes(banned), `app.js aun contiene «${banned}»`);
+  }
+  for (const oldId of ['capSteel', 'bodyGlass', 'liquidGrad', 'bodyClip', 'bottleShadow']) {
+    assert.ok(!text.includes(oldId), `app.js aun usa el id global «${oldId}»`);
+  }
+});
