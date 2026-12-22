@@ -2004,6 +2004,7 @@ function ThemeStyles() {
         position: relative; z-index: 1;
         width: 100%; height: 100%;
         cursor: crosshair;
+        touch-action: pan-y;
       }
       .tn-bottle-3d canvas {
         display: block;
@@ -3662,6 +3663,8 @@ function HeroBottle3D() {
 
     const reducedMotion = window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 4A: máximos de inclinación en radianes: 16° en vertical y 32° en horizontal.
+    const TILT_X_MAX = 16 * Math.PI / 180, TILT_Z_MAX = 32 * Math.PI / 180;
 
     const W = mount.clientWidth  || 420;
     const H = mount.clientHeight || 560;
@@ -3750,8 +3753,11 @@ function HeroBottle3D() {
     rimL.position.set(0, 4, -6); scene.add(rimL);
 
     // Grupo principal
+    // tiltG: inclinación (4A) alrededor del centro del frasco; btl: giro y flotación.
+    const tiltG = new T.Group();
+    scene.add(tiltG);
     const btl = new T.Group();
-    scene.add(btl);
+    tiltG.add(btl);
 
     // ── Silueta del frasco — esquinas inferiores muy redondeadas
     const BW   = 1.08;   // semianchura del cuerpo (X)
@@ -3860,6 +3866,17 @@ function HeroBottle3D() {
       emissive: 0x2A8DD0,
       emissiveIntensity: 0.30,
     });
+    // La superficie se recorta con la caja del líquido para que, ladeada, no salga
+    //  de ella; los planos se llevan al mundo cada fotograma.
+    // Seis planos: arriba, abajo y los cuatro laterales (±liqW/2, ±liqD/2).
+    const boxP0 = [
+      new T.Plane(new T.Vector3(0, -1, 0), LIQ_BOX_BOTTOM + liqHFull),
+      new T.Plane(new T.Vector3(0, 1, 0), -LIQ_BOX_BOTTOM),
+      new T.Plane(new T.Vector3(-1, 0, 0), liqW / 2 + 5e-4), new T.Plane(new T.Vector3(1, 0, 0), liqW / 2 + 5e-4),
+      new T.Plane(new T.Vector3(0, 0, -1), liqD / 2 + 5e-4), new T.Plane(new T.Vector3(0, 0, 1), liqD / 2 + 5e-4),
+    ];
+    const boxP = boxP0.map(() => new T.Plane());
+    surfMat.clippingPlanes = boxP;
     const surfMesh = new T.Mesh(surfGeo, surfMat);
     btl.add(surfMesh);
     toDispose.push(surfGeo, surfMat);
@@ -4060,12 +4077,25 @@ function HeroBottle3D() {
     const LIQ_MIN = Y_BASE + BR + 0.25;
     const LIQ_MAX = Y_BODY_TOP - 0.10;
     const LOOP_S  = 9.0;
+    const SLOSH   = 0.4;   // parte de la inclinación que sigue la superficie del líquido
     // Reloj propio: suma solo el tiempo en que se dibuja. THREE.Clock sigue
     // contando en pausa y, al volver, el frasco daría un salto.
     let acc = 0, lastNow = 0;
     let raf = 0, running = false, inView = true;
     let prevRotY = 0;
     let tiltX = 0, tiltZ = 0;       // inclinación del menisco (chapoteo)
+    // 4A: muelles de la inclinación (r ángulo, v velocidad, g objetivo).
+    const PIV = new T.Vector3(0, 1.8, 0);
+    const sx = { r: 0, v: 0, g: 0 }, sz = { r: 0, v: 0, g: 0 };
+    const tv = new T.Vector3(), tn = new T.Vector3(), qs = new T.Quaternion(),
+          qL = new T.Quaternion(), te = new T.Euler();
+    // Muelle con rebote pequeño (amortiguamiento ~0,6, sobreimpulso < 10 %);
+    //  el ángulo nunca pasa del máximo.
+    const spring = (o, dt, max) => {
+      o.v = (o.v + (o.g - o.r) * 38 * dt) * Math.exp(-7.4 * dt);
+      o.r += o.v * dt;
+      if (Math.abs(o.r) > max) { o.r = Math.sign(o.r) * max; o.v = 0; }
+    };
 
     function render() {
       const e = acc;
@@ -4095,7 +4125,20 @@ function HeroBottle3D() {
       const breath = (t > 0.65 && t < 0.82) ? Math.sin(e * 1.6) * 0.012 : 0;
       const worldLevel = level + breath;
 
-      fillPlane.constant = worldLevel + btl.position.y;
+      // Inclinación del conjunto alrededor de PIV; la superficie sigue una parte
+      //  (SLOSH) de la inclinación (chapoteo) y el plano de corte sale de su misma normal.
+      tiltG.rotation.set(sx.r, 0, sz.r);
+      tiltG.position.copy(PIV).sub(tv.copy(PIV).applyEuler(tiltG.rotation));
+      btl.updateWorldMatrix(true, false);
+      qs.setFromEuler(te.set(sx.r * SLOSH, 0, sz.r * SLOSH));
+      qL.setFromRotationMatrix(btl.matrixWorld).invert().multiply(qs).multiply(btl.quaternion);
+      // Al ladear, la superficie se agranda de sobra (el eje de la inclinación
+      //  gira con el frasco) y los planos laterales la recortan a la sección exacta.
+      const sc = 4 / tn.set(0, 1, 0).applyQuaternion(qL).y - 3;
+      surfMesh.scale.set(sc, 1, sc);
+      fillPlane.setFromNormalAndCoplanarPoint(
+        tn.set(0, -1, 0).applyQuaternion(qs), btl.localToWorld(tv.set(0, worldLevel, 0)));
+      boxP.forEach((pl, i) => pl.copy(boxP0[i]).applyMatrix4(btl.matrixWorld));
       surfMesh.position.y = worldLevel - 0.002;
       surfMesh.visible = worldLevel > Y_BASE + 0.05;
 
@@ -4106,8 +4149,7 @@ function HeroBottle3D() {
       const targetTilt = Math.max(-0.10, Math.min(0.10, dRot * 12));
       tiltZ += (targetTilt - tiltZ) * 0.08;
       tiltX += (Math.sin(e * 0.7) * 0.025 - tiltX) * 0.06;
-      surfMesh.rotation.z = tiltZ;
-      surfMesh.rotation.x = tiltX;
+      surfMesh.quaternion.setFromEuler(te.set(tiltX, 0, tiltZ)).premultiply(qL);
 
       // ── Ondas en la superficie del menisco (deformación de vertices)
       if (!reducedMotion) {
@@ -4131,8 +4173,12 @@ function HeroBottle3D() {
       if (!running) return;
       raf = requestAnimationFrame(step);
       const now = performance.now();
-      acc += (now - lastNow) / 1000;
+      const d = (now - lastNow) / 1000;
+      acc += d;
       lastNow = now;
+      const dt = Math.max(0, Math.min(d, 0.05));
+      spring(sx, dt, TILT_X_MAX);
+      spring(sz, dt, TILT_Z_MAX);
       render();
     }
 
@@ -4163,6 +4209,18 @@ function HeroBottle3D() {
     document.addEventListener('visibilitychange', sync);
     // Si el navegador restaura el contexto WebGL con el bucle parado, un dibujo.
     const onRestored = () => { if (!running) render(); };
+    // 4A: el puntero (ratón o dedo) inclina el frasco hacia él: 32° en horizontal
+    //  y 16° en vertical. Con movimiento reducido no hay inclinación ni escuchadores.
+    //  Al salir, al soltar o si el navegador toma el gesto, vuelta al reposo.
+    const clamp1 = (v) => Math.max(-1, Math.min(1, v));
+    const onPtr = (ev) => {
+      const r = mount.getBoundingClientRect();
+      sz.g = -clamp1(((ev.clientX - r.left) / r.width) * 2 - 1) * TILT_Z_MAX;
+      sx.g = clamp1(((ev.clientY - r.top) / r.height) * 2 - 1) * TILT_X_MAX;
+    };
+    const onEnd = () => { sx.g = sz.g = 0; };
+    const PTR = reducedMotion ? [] : [['pointermove', onPtr], ['pointerleave', onEnd], ['pointercancel', onEnd]];
+    PTR.forEach(([n, f]) => mount.addEventListener(n, f));
     renderer.domElement.addEventListener('webglcontextrestored', onRestored);
 
     const onResize = () => {
@@ -4182,6 +4240,7 @@ function HeroBottle3D() {
       cancelAnimationFrame(raf);
       if (io) io.disconnect();
       document.removeEventListener('visibilitychange', sync);
+      PTR.forEach(([n, f]) => mount.removeEventListener(n, f));
       renderer.domElement.removeEventListener('webglcontextrestored', onRestored);
       if (ro) ro.disconnect(); else window.removeEventListener('resize', onResize);
       try { mount.removeChild(renderer.domElement); } catch (_e) {}

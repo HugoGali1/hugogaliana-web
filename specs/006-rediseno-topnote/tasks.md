@@ -62,7 +62,7 @@ cuartos y perfil, con el líquido al mínimo y al máximo) y el p95 con la CPU a
       RF-42).
       Verificación: capturas comparadas con la referencia; tapa, collarín,
       líquido y etiqueta iguales. Hugo ve la comparación antes de la T6.
-- [ ] T6 · 4A, inclinación y chapoteo (RF-34 a RF-40; de RF-59, sin
+- [x] T6 · 4A, inclinación y chapoteo (RF-34 a RF-40; de RF-59, sin
       inclinación).
       Verificación: extremos de inclinación con el líquido al mínimo y al
       máximo, sin separación ni salida del cristal; en táctil, arrastre
