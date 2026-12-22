@@ -5,6 +5,9 @@ preview listo en https://hugogaliana-dmdr19tjc-hugo-gali1-s-projects.vercel.app
 (el primer build fallo porque `.vercelignore` excluia `src/scripts/`; arreglado
 con `/scripts`). Sigue el cierre conjunto de la 004 y la 005
 (`specs/005-lavado-de-cara/tasks.md`).
+Hero mas grande en escritorio (> 1000 px) hecho, validado y aprobado por Hugo
+en el preview el 22/12 (https://hugogaliana-fwi93xt9i-hugo-gali1-s-projects.vercel.app).
+Al volver: lanzar el Inspector para el cierre conjunto.
 **Pendiente (Hugo, 22/12):** lo siguiente seran cambios en la web de Top Note
 (`/topnote`); falta que Hugo diga cuales. Ojo: el repo aparte
 `HugoGali1/topnote` (enlazado como codigo desde la pagina del proyecto, ultimo
@@ -17,6 +20,11 @@ reducido, API serverless), desplegado como proyecto propio de Vercel, y
 `hugogaliana.com/topnote` lo sirve con un rewrite. Este repo dejaria
 `topnote/src`, `public/topnote` y `api/recommendations`. Va con spec previa
 (Arquitecto), despues del cierre de la 004 y la 005.
+Repo `topnote` (22/12): README al dia, descripcion corregida, licencia MIT
+(`44801d8`), `data/parfumo_data.csv` fuera del arbol; se queda en el historial
+(`6471698`) por decision de Hugo, salvo que lo pidan Parfumo o la autora del
+dataset. Codigo muerto de `index.html` y restos (`App.jsx`, `Top Note.html`,
+`demo.html`) van con la unificacion.
 Estado: **spec 004 en curso (rediseño completo + migracion a Astro).** T1 a T3
 (andamiaje de Astro, pruebas `rutas`/`seo`/`terceros` sobre `dist/` y
 documentacion del cambio de base) hechas y validadas por el Inspector.
