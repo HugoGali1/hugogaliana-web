@@ -12,9 +12,15 @@ revalidados (sin commit) los menores: paneles fijos solo con alto >= 700 px;
 `scroll-padding-top` sin JS segun la barra (168/122/60 px); el form sin JS ya
 no lleva `novalidate` (lo pone el JS, con prueba); fecha de `/privacidad`
 22/12/2026; «Más de» como rotulo (`prefix` en `stats`) sobre «300», con las
-tres cifras alineadas en escritorio (subgrid). Falta: commit y push, Lighthouse
-movil (no instalado), CPU 4x y tactil, iPhone/Android y envio real (Hugo),
-aprobacion de Hugo y fusion.
+tres cifras alineadas en escritorio (subgrid) (`6f18805`). Capturas de la
+portada a 800 px para movil (`40cafda`). Lighthouse movil en el preview
+https://hugogaliana-axlbpdf8m-hugo-gali1-s-projects.vercel.app (22/12):
+portada 95/100/100 (rendimiento), 100 accesibilidad, 260 KiB; proyectos y
+privacidad 100. Envio real del formulario confirmado por Hugo (22/12).
+iPhone y Android probados y cierre aprobado por Hugo (22/12): fusionado en
+`main` el 22/12/2026.
+Lighthouse: `npx lighthouse` con `CHROME_PATH` al Chromium de Playwright y la
+cabecera `x-vercel-trusted-oidc-idp-token` (token de `vercel env pull`).
 **Pendiente (Hugo, 22/12):** lo siguiente seran cambios en la web de Top Note
 (`/topnote`); falta que Hugo diga cuales. Ojo: el repo aparte
 `HugoGali1/topnote` (enlazado como codigo desde la pagina del proyecto, ultimo
