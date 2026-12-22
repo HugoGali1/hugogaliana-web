@@ -1855,26 +1855,33 @@ function ThemeStyles() {
         position: relative; min-width: 0;
       }
 
-      .tn-pill {
-        display: inline-flex; align-items: center; gap: 9px;
-        padding: 5px 13px 5px 9px; border-radius: 999px;
-        background: var(--bg-soft);
-        border: 1px solid var(--hairline);
-        font-size: 11.5px;
-        color: var(--ink-soft);
-        font-weight: 500;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        width: fit-content; align-self: flex-start;
+      .tn-folio {
+        display: flex; align-items: baseline; gap: 10px;
+        width: 100%; max-width: 420px;
       }
-      .tn-pill .dot {
-        width: 7px; height: 7px; border-radius: 50%; background: var(--blue);
-        animation: tn-ping 1.8s infinite;
+      .tn-folio-l {
+        font-family: var(--font-serif); font-style: italic;
+        font-size: 19px; color: var(--blue-deep); white-space: nowrap;
       }
-      @keyframes tn-ping {
-        0% { box-shadow: 0 0 0 0 rgba(79,181,232,0.5); }
-        70% { box-shadow: 0 0 0 9px rgba(79,181,232,0); }
-        100% { box-shadow: 0 0 0 0 rgba(79,181,232,0); }
+      .tn-folio-dots {
+        flex: 1; min-width: 20px; height: 6px;
+        align-self: flex-end; margin-bottom: 5px;
+        background: radial-gradient(circle, var(--ink-faint) 1.1px, transparent 1.6px) 0 50% / 7px 6px repeat-x;
+        clip-path: inset(0 100% 0 0);
+      }
+      .tn-folio.go .tn-folio-dots { animation: tn-folio-in 1s cubic-bezier(.22,1,.36,1) .1s forwards; }
+      @keyframes tn-folio-in { to { clip-path: inset(0 0 0 0); } }
+      .tn-folio-n {
+        font-feature-settings: "tnum"; font-weight: 500;
+        color: var(--ink-soft); white-space: nowrap;
+      }
+      .tn-sr {
+        position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tn-folio-dots { clip-path: none; }
+        .tn-folio.go .tn-folio-dots { animation: none; }
       }
       .tn-title {
         font-family: var(--font-sans);
@@ -4498,6 +4505,63 @@ function SpraySearchLoader() {
   );
 }
 
+/** Rótulo de sección: «Catálogo ····· N fragancias». Los puntos se extienden y la
+ *  cifra cuenta desde cero al entrar en pantalla (una vez); si la cifra cambia
+ *  después, se actualiza sin volver a contar. Con movimiento reducido, todo
+ *  se muestra completo. Los lectores de pantalla reciben solo el texto final. */
+function SectionLabel({ label, count, nouns }) {
+  const rootRef = useRef(null);
+  const numRef = useRef(null);
+  const target = useRef(count);
+  const live = useRef(false);   // true cuando ya terminó la primera entrada
+  const rafId = useRef(0);
+  const noun = count === 1 ? nouns[0] : nouns[1];
+
+  useEffect(() => {
+    const el = rootRef.current, num = numRef.current;
+    if (!el || !num) return;
+    const reduced = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const show = (v) => { num.textContent = fmtInt(Math.round(v)); };
+    if (reduced || !('IntersectionObserver' in window)) {
+      el.classList.add('go'); live.current = true; show(target.current);
+      return;
+    }
+    show(0);
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      el.classList.add('go');
+      const t0 = performance.now(), D = 900;
+      const step = (t) => {
+        const p = Math.min(1, (t - t0) / D);
+        show(target.current * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) rafId.current = requestAnimationFrame(step);
+        else live.current = true;
+      };
+      rafId.current = requestAnimationFrame(step);
+    }, { threshold: 0.35 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(rafId.current); };
+  }, []);
+
+  useEffect(() => {
+    target.current = count;
+    if (live.current && numRef.current) numRef.current.textContent = fmtInt(count);
+  }, [count]);
+
+  return (
+    <div className="tn-folio" ref={rootRef}>
+      <span className="tn-sr">{label}: {fmtInt(count)} {noun}</span>
+      <span className="tn-folio-l" aria-hidden="true">{label}</span>
+      <span className="tn-folio-dots" aria-hidden="true" />
+      <span className="tn-folio-n" aria-hidden="true">
+        <span ref={numRef} /> {noun}
+      </span>
+    </div>
+  );
+}
+
 /* ============================================================
    ARCHIVE VIEW
    ============================================================ */
@@ -4511,10 +4575,7 @@ function ArchiveView({ favorites, history, toggleFavorite, onCardOpen, onRunHist
     <main className="tn-main">
       <Stagger as="section" gap={0.12} duration={1.0} y={48}
                className="tn-hero" style={{ padding: '64px 0 0' }}>
-        <span className="tn-pill">
-          <span className="dot" />
-          Tu colección
-        </span>
+        <SectionLabel label="Tu colección" count={saved.length} nouns={['frasco', 'frascos']} />
         <WordStaggerTitle className="tn-title" delay={0.1}>
           Tu <em>archivo.</em>
         </WordStaggerTitle>
@@ -4689,13 +4750,12 @@ function CatalogView({ favorites, toggleFavorite, onCardOpen, onGoSearch }) {
     <main className="tn-main">
       <Stagger as="section" gap={0.10} duration={1.0} y={48}
                className="tn-hero" style={{ padding: '64px 0 0' }}>
-        <span className="tn-pill"><span className="dot" /> Catálogo</span>
+        <SectionLabel label="Catálogo" count={CATALOG.length} nouns={['fragancia', 'fragancias']} />
         <WordStaggerTitle className="tn-title tn-title-compact" delay={0.1}>
           Explora el <em>archivo.</em>
         </WordStaggerTitle>
         <p className="tn-sub">
-          {fmtInt(CATALOG.length)} fragancias indexadas. Filtra por familia, género o estación;
-          busca por nombre o casa.
+          Filtra por familia, género o estación; busca por nombre o casa.
         </p>
       </Stagger>
 
