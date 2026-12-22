@@ -14,6 +14,16 @@ const ext = (href: string) =>
   /^https?:/.test(href) || href.startsWith('/topnote')
     ? { target: '_blank', rel: 'noopener' }
     : {};
+
+/* Versiones pequeñas de las capturas (spec 004, D3): «-800» (800 px de ancho)
+   para la principal y «-sm» (recompresión) para el móvil, junto a la original
+   y con el mismo ?v= si lo lleva. Todas deben existir en public/assets/. */
+const variant = (src: string, suffix: string) => src.replace(/(\.jpg)(\?.*)?$/, `${suffix}$1$2`);
+/* Ancho declarado de la captura. Real: ~92 vw a ≤ 720 px (apilada) y ~46 vw
+   por encima. A ≤ 720 px se declara 60 vw a propósito: con el real, un móvil
+   DPR 3 (≈1070 px) elegiría la de 1400 px y el peso de la portada pasaría
+   del límite de 400 KB (D3); a 800 px sigue nítida. */
+const mainSizes = '(max-width: 720px) 60vw, 50vw';
 ---
 <section id="proyectos" class="projects" aria-labelledby="h-proyectos">
   <div class="proj-head">
@@ -43,9 +53,9 @@ const ext = (href: string) =>
             </p>
           </div>
           <div class="media">
-            <img class="shot" src={d.shots.main.src} width={d.shots.main.width} height={d.shots.main.height} alt={d.shots.main.alt} loading="lazy" decoding="async">
+            <img class="shot" src={d.shots.main.src} srcset={`${variant(d.shots.main.src, '-800')} 800w, ${d.shots.main.src} ${d.shots.main.width}w`} sizes={mainSizes} width={d.shots.main.width} height={d.shots.main.height} alt={d.shots.main.alt} loading="lazy" decoding="async">
             {d.shots.mobile && (
-              <img class="phone" src={d.shots.mobile.src} width={d.shots.mobile.width} height={d.shots.mobile.height} alt={d.shots.mobile.alt} loading="lazy" decoding="async">
+              <img class="phone" src={variant(d.shots.mobile.src, '-sm')} width={d.shots.mobile.width} height={d.shots.mobile.height} alt={d.shots.mobile.alt} loading="lazy" decoding="async">
             )}
           </div>
         </article>
