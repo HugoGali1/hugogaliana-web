@@ -58,7 +58,7 @@ cuartos y perfil, con el líquido al mínimo y al máximo) y el p95 con la CPU a
       pestaña oculta y con movimiento reducido; vuelve sin saltos; cambio de
       tamaño en pausa sin quedar en blanco; diez idas y vueltas sin bucles
       acumulados.
-- [ ] T5 · 4B, reflejo de ventana solo en el cristal (RF-32, RF-33, RF-41,
+- [x] T5 · 4B, reflejo de ventana solo en el cristal (RF-32, RF-33, RF-41,
       RF-42).
       Verificación: capturas comparadas con la referencia; tapa, collarín,
       líquido y etiqueta iguales. Hugo ve la comparación antes de la T6.

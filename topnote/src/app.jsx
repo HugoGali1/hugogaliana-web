@@ -3675,6 +3675,7 @@ function HeroBottle3D() {
     mount.appendChild(renderer.domElement);
 
     const toDispose = [];
+    let disposed = false;
 
     const scene  = new T.Scene();
     const camera = new T.PerspectiveCamera(28, W / H, 0.1, 100);
@@ -3683,11 +3684,22 @@ function HeroBottle3D() {
 
     // EnvMap: estudio neutro/frío — para que la plata refleje gris-acero
     //  (no cream ni amarillo). Dos softboxes claros lateralmente.
-    const envRT = (() => {
+    const pmrem = new T.PMREMGenerator(renderer);
+    pmrem.compileEquirectangularShader();
+    const makeEnv = (paint) => {
       const W2 = 512, H2 = 256;
       const c = document.createElement('canvas');
       c.width = W2; c.height = H2;
-      const ctx = c.getContext('2d');
+      paint(c.getContext('2d'), W2, H2);
+      const equirect = new T.CanvasTexture(c);
+      equirect.mapping  = T.EquirectangularReflectionMapping;
+      equirect.encoding = T.sRGBEncoding;
+      equirect.needsUpdate = true;
+      const rt = pmrem.fromEquirectangular(equirect);
+      equirect.dispose();
+      return rt;
+    };
+    const envRT = makeEnv((ctx, W2, H2) => {
       // Cielo neutro: blanco frío arriba → gris claro abajo
       const g = ctx.createLinearGradient(0, 0, 0, H2);
       g.addColorStop(0.00, '#e8edf2');
@@ -3703,21 +3715,30 @@ function HeroBottle3D() {
       };
       sun(W2 * 0.25, H2 * 0.30, 140, 'rgba(255, 255, 255, 0.95)');
       sun(W2 * 0.75, H2 * 0.28, 120, 'rgba(245, 248, 252, 0.85)');
-
-      const equirect = new T.CanvasTexture(c);
-      equirect.mapping  = T.EquirectangularReflectionMapping;
-      equirect.encoding = T.sRGBEncoding;
-      equirect.needsUpdate = true;
-
-      const pmrem = new T.PMREMGenerator(renderer);
-      pmrem.compileEquirectangularShader();
-      const rt = pmrem.fromEquirectangular(equirect);
-      pmrem.dispose();
-      equirect.dispose();
-      return rt;
-    })();
+    });
+    // Entorno de ventana, solo para el cristal: fondo oscuro con bandas
+    //  blancas; el envMapIntensity del cristal compensa para que el tono medio
+    //  sea el de antes (medido con máscara del cuerpo, ±3 %). Bandas verticales de distinta anchura que recorren
+    //  el cristal al girar (una cara plana refleja unos 20 grados del entorno,
+    //  así que las bandas son estrechas y se repiten). La plata, la tapa y el
+    //  líquido siguen con el entorno de estudio de arriba.
+    const winRT = makeEnv((ctx, W2, H2) => {
+      const g = ctx.createLinearGradient(0, 0, 0, H2);
+      g.addColorStop(0.0, '#2c333c');
+      g.addColorStop(0.5, '#1e242b');
+      g.addColorStop(1.0, '#0f1317');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W2, H2);
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      const BANDS = [4, 2, 3, 1.5, 2.5], GAPS = [10, 8, 12, 7, 9];
+      for (let x = 2, i = 0; x < W2; i++) {
+        ctx.fillRect(x, 0, BANDS[i % 5], H2);
+        x += BANDS[i % 5] + GAPS[i % 5];
+      }
+    });
+    pmrem.dispose();
     scene.environment = envRT.texture;
     toDispose.push({ dispose: () => envRT.dispose() });
+    toDispose.push({ dispose: () => winRT.dispose() });
 
     // Iluminación 3-point neutra (sin cálida para que la plata salga gris)
     scene.add(new T.AmbientLight(0xFFFFFF, 0.40));
@@ -3776,7 +3797,8 @@ function HeroBottle3D() {
       ior: 1.5,
       clearcoat: 1.0,
       clearcoatRoughness: 0.04,
-      envMapIntensity: 0.5,
+      envMap: winRT.texture,   // solo el cristal ve la ventana
+      envMapIntensity: 1.96,
       transparent: true,
       opacity: 0.78,
       side: T.DoubleSide,
@@ -3907,6 +3929,7 @@ function HeroBottle3D() {
       const GOLD      = '#A78B5E';   // gold sutil (no chillón)
       const GOLD_DEEP = '#7C633F';
 
+      const paint = () => {
       ctx.clearRect(0, 0, cw, ch);
 
       // Fondo paper cálido
@@ -3970,10 +3993,28 @@ function HeroBottle3D() {
       ctx.textAlign = 'center';
       ctx.font = '600 56px "Geist", "Inter", system-ui, sans-serif';
       drawTracked('FRAGRANCE GUIDE', cw / 2, ch - 200, 14);
+      };
+      paint();
 
       const tex = new T.CanvasTexture(c);
       tex.encoding = T.sRGBEncoding;
       tex.anisotropy = 8;
+      // Si las fuentes aún no han cargado, el primer dibujo sale con la de
+      // reserva (Times). El frasco aparece ya; al cargar las fuentes se repinta
+      // la etiqueta y, con el bucle parado, se pide un dibujo.
+      // El texto de muestra importa: las fuentes de Google van por subconjuntos
+      // (unicode-range) y sin él `check` da true aunque no estén cargadas.
+      const FONTS = [['500 180px "Playfair Display"', 'Top'],
+                     ['italic 500 180px "Playfair Display"', 'Note'],
+                     ['600 56px "Geist"', 'FRAGRANCE GUIDE']];
+      if (document.fonts && document.fonts.load && !FONTS.every(([f, t]) => document.fonts.check(f, t))) {
+        Promise.all(FONTS.map(([f, t]) => document.fonts.load(f, t))).then(() => {
+          if (disposed) return;
+          paint();
+          tex.needsUpdate = true;
+          if (!running) render();
+        }).catch(() => {});
+      }
       return tex;
     })();
     toDispose.push({ dispose: () => labelTex.dispose() });
@@ -4136,6 +4177,7 @@ function HeroBottle3D() {
     if (ro) ro.observe(mount); else window.addEventListener('resize', onResize);
 
     return () => {
+      disposed = true;
       running = false;
       cancelAnimationFrame(raf);
       if (io) io.disconnect();
