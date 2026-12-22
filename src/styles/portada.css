@@ -83,6 +83,15 @@
   object-position: 50% 20%;
 }
 
+/* Escritorio: el bloque crece con la ventana para acompañar al H1; a 1000 px o menos no cambia */
+@media (min-width: 1001px) {
+  .hero .aside { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-m); }
+  .hero .aside .portrait { max-width: clamp(240px, 21vw, 340px); }
+  .hero .sub { font-size: clamp(21px, 1.75vw, 28px); max-width: 48ch; }
+  .hero .actions { gap: 18px; }
+  .hero .actions .btn { min-height: 68px; padding: 0 38px; font-size: 18px; }
+}
+
 /* ---------- Frasco de Top Note (RF-42 a RF-55) ----------
    El lienzo WebGL solo pinta el frasco y su sombra; el enlace es el objetivo
    de clic y de teclado. Hasta que el script arranca (y siempre sin él) se ve

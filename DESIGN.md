@@ -121,8 +121,11 @@ orden) más Privacidad. Los enlaces miden 44 px de alto.
 ### Hero con el frasco «Cristal» — `index.astro`, `portada.css`, `src/scripts/frasco.js`
 Fondo `--bg`. Una franja `.strip` en tinta, el H1 de tres líneas (`.ln`, cada
 una recortada y animada con `up`) y `.aside` con el retrato (marco plano de
-acento, máx. 200 px, sin filtro), el subtítulo y dos botones («Ver proyectos»
-sólido, «Escríbeme» `.line`). El hero tiene `touch-action: pan-y pinch-zoom`.
+acento, máx. 200 px hasta 1000 px de ancho, sin filtro), el subtítulo y dos botones («Ver proyectos»
+sólido, «Escríbeme» `.line`). Por encima
+de 1000 px el bloque crece: retrato `clamp(240px, 21vw, 340px)`, subtítulo
+`clamp(21px, 1.75vw, 28px)` en columna de 48ch y botones de 68 px con letra de
+18 px. El hero tiene `touch-action: pan-y pinch-zoom`.
 
 El frasco es un enlace `a.frasco` a `/topnote` con un SVG de reserva dentro y
 una etiqueta `.tag` («Top Note →»). `canvas.frasco-gl` (`aria-hidden`) lo
