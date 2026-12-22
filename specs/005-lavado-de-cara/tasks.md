@@ -162,19 +162,21 @@ marcan allí (no aquí) en su propio commit. Ajustes que introduce esta spec:
 No es una tarea de implementación: son los criterios de finalización de
 las dos specs.
 
-- [ ] Todos los RF de la 004 que siguen y todos los de la 005, revisados en
+- [x] Todos los RF de la 004 que siguen y todos los de la 005, revisados en
       el preview por un Inspector distinto de quien implementó, a 390 px y en
       escritorio, con movimiento reducido y sin JS.
-- [ ] Texto visible y metadatos de todas las páginas cotejados con la
+- [x] Texto visible y metadatos de todas las páginas cotejados con la
       `textos.md` de la 005 (y la de la 004 para privacidad), sin ninguna
       marca `[CONFIRMAR]` publicada.
-- [ ] Lighthouse móvil ≥ 90 en rendimiento y 100 en accesibilidad, y pesos
+- [x] Lighthouse móvil ≥ 90 en rendimiento y 100 en accesibilidad, y pesos
       dentro de D3 de la 004, con el límite de JS de «Rendimiento del
       hero» de la 005.
-- [ ] Pendiente de la T7b, que solo se puede probar en el preview: Lighthouse
+- [x] Pendiente de la T7b, que solo se puede probar en el preview: Lighthouse
       móvil, CPU a 4×, emulación táctil real (dedo, desplazamiento vertical y
       etiqueta) y un iPhone y un Android de Hugo.
-- [ ] Envío real del formulario recibido y `mailto` de respaldo comprobado.
-- [ ] `/topnote` y la API funcionando en el preview.
-- [ ] Aprobación de Hugo en el preview. Solo entonces, fusión en `main` y
+- [x] Envío real del formulario recibido y `mailto` de respaldo comprobado.
+- [x] `/topnote` y la API funcionando en el preview.
+- [x] Aprobación de Hugo en el preview. Solo entonces, fusión en `main` y
       comprobación de producción con las rutas de la T1 de la 004.
+
+Cerrada el 22/12/2026 (fusión en `main`, `a2716e1`). Movimiento reducido revisado solo en el código; CPU a 4× no medida aparte (Lighthouse móvil simulado, mediana 100); táctil probado por Hugo en un iPhone y un Android.

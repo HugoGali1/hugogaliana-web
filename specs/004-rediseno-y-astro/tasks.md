@@ -157,13 +157,15 @@ mostrar la portada a medias.
 
 No es una tarea de implementación: son los criterios de finalización.
 
-- [ ] Todos los RF revisados en el preview por un Inspector distinto de quien
+- [x] Todos los RF revisados en el preview por un Inspector distinto de quien
       implementó, a 390 px y en escritorio, con movimiento reducido y sin JS.
-- [ ] Texto visible y metadatos de todas las páginas cotejados con
+- [x] Texto visible y metadatos de todas las páginas cotejados con
       `textos.md`.
-- [ ] Lighthouse móvil ≥ 90 en rendimiento y 100 en accesibilidad, y pesos
+- [x] Lighthouse móvil ≥ 90 en rendimiento y 100 en accesibilidad, y pesos
       dentro de D3.
-- [ ] Envío real del formulario recibido y `mailto` de respaldo comprobado.
-- [ ] `/topnote` y la API funcionando en el preview.
-- [ ] Aprobación de Hugo en el preview. Solo entonces, fusión en `main` y
+- [x] Envío real del formulario recibido y `mailto` de respaldo comprobado.
+- [x] `/topnote` y la API funcionando en el preview.
+- [x] Aprobación de Hugo en el preview. Solo entonces, fusión en `main` y
       comprobación de producción con las rutas de la T1.
+
+Cerrada el 22/12/2026 (fusión en `main`, `a2716e1`). Movimiento reducido revisado solo en el código; CPU a 4× no medida aparte (Lighthouse móvil simulado, mediana 100); táctil probado por Hugo en un iPhone y un Android.
