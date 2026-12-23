@@ -383,3 +383,16 @@ accesibilidad no se pueden probar sobre `dist/`: los comprueba el Inspector.
 
 ## Estado
 Aprobada por Hugo el 22/12/2026, con los límites de peso y fluidez propuestos.
+
+### Cambios aprobados por Hugo durante la implementación (23/12/2026)
+- **4B descartado (RF-41 y RF-42 retirados).** Tras tres versiones del reflejo
+  de ventana (`329d50f`, `815cf4c`), Hugo vio demasiados reflejos al girar y
+  pidió volver al cristal original (`814a69a`). Se conserva el repintado de la
+  etiqueta al cargar Playfair, que se hizo en la T5.
+- **Ranura del atomizador (relaja RF-33 en lo justo).** La bruma sale de una
+  ranura discreta en la cara frontal de la tapa (la de la etiqueta), que gira con el frasco y no
+  sobresale (`6a178fa`). Nube más grande y en abanico: 120 gotas de tamaño
+  0,35, 1,9 s (`66ba810`).
+- **Inclinación:** se mantienen los máximos de RF-34 (32° y 16°), con un
+  muelle limitado que nunca los supera (`46fdb39`).
+- **Caché:** `app.js?v=010` en `public/topnote/index.html`.

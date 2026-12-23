@@ -1,26 +1,26 @@
 # Contexto de trabajo — hugogaliana.com
 
-Ultima sesion: **22 de diciembre de 2026**. Rama `nueva-base` subida (22/12);
-preview listo en https://hugogaliana-dmdr19tjc-hugo-gali1-s-projects.vercel.app
-(el primer build fallo porque `.vercelignore` excluia `src/scripts/`; arreglado
-con `/scripts`). Sigue el cierre conjunto de la 004 y la 005
-(`specs/005-lavado-de-cara/tasks.md`).
-Hero mas grande en escritorio (> 1000 px) hecho, validado y aprobado por Hugo
-en el preview el 22/12 (https://hugogaliana-fwi93xt9i-hugo-gali1-s-projects.vercel.app).
-Cierre conjunto (22/12): el Inspector no encontro bloqueantes; arreglados y
-revalidados (sin commit) los menores: paneles fijos solo con alto >= 700 px;
-`scroll-padding-top` sin JS segun la barra (168/122/60 px); el form sin JS ya
-no lleva `novalidate` (lo pone el JS, con prueba); fecha de `/privacidad`
-22/12/2026; «Más de» como rotulo (`prefix` en `stats`) sobre «300», con las
-tres cifras alineadas en escritorio (subgrid) (`6f18805`). Capturas de la
-portada a 800 px para movil (`40cafda`). Lighthouse movil en el preview
-https://hugogaliana-axlbpdf8m-hugo-gali1-s-projects.vercel.app (22/12):
-portada 95/100/100 (rendimiento), 100 accesibilidad, 260 KiB; proyectos y
-privacidad 100. Envio real del formulario confirmado por Hugo (22/12).
-iPhone y Android probados y cierre aprobado por Hugo (22/12): fusionado en
-`main` el 22/12/2026.
-Lighthouse: `npx lighthouse` con `CHROME_PATH` al Chromium de Playwright y la
-cabecera `x-vercel-trusted-oidc-idp-token` (token de `vercel env pull`).
+Ultima sesion: **23 de diciembre de 2026**. **Spec 006 (rediseño de Top Note)
+cerrada y fusionada en `main` el 23/12/2026.** Specs 004 y 005 cerradas y en
+produccion desde el 22/12 (historia abajo).
+
+Spec 006, lo que quedo en `/topnote` (commits en `nueva-base`, de `2c05651` a
+la fusion): rotulo con puntos guia en Catalogo y Tu coleccion (T1); carga
+inicial con el logo que se llena (T2); anillo de bruma en la busqueda (T3);
+frasco que se pausa fuera de pantalla (T4); etiqueta que se repinta al cargar
+Playfair (T5; el reflejo de ventana 4B se descarto y el cristal volvio al
+original en `814a69a`); inclinacion con chapoteo, 32°/16° (T6); bruma desde
+una ranura en la tapa con boton «Rociar el frasco» (T7, `6a178fa`,
+`66ba810`). `app.js?v=010`: **subir la version en cada cambio de la demo**,
+porque el navegador guarda `app.js` una hora. Todos esos commits (los que
+tocan `topnote/src/app.jsx`, `public/topnote/`) hay que llevarlos al repo
+`topnote` en la unificacion. Pendiente de 006 sin hacer: con la ranura mirando
+hacia atras la bruma queda oculta tras la tapa (decision de Hugo si se cambia);
+«FRAGRANCE GUIDE» se sale del marco de la etiqueta en el SVG de la carga de la
+busqueda (anterior a la 006).
+Siguiente spec de Top Note: ver «Cambios pendientes de Top Note» en la
+seccion 6 (puntitos y cuentas con backend).
+
 **Pendiente (Hugo, 22/12):** lo siguiente seran cambios en la web de Top Note
 (`/topnote`); falta que Hugo diga cuales. Ojo: el repo aparte
 `HugoGali1/topnote` (enlazado como codigo desde la pagina del proyecto, ultimo

@@ -79,10 +79,12 @@ cuartos y perfil, con el líquido al mínimo y al máximo) y el p95 con la CPU a
 
 No es una tarea de implementación.
 
-- [ ] Todos los RF revisados en el preview por un Inspector distinto de quien
+- [x] Todos los RF revisados en el preview por un Inspector distinto de quien
       implementó, a 390 px y en escritorio, con movimiento normal y reducido.
-- [ ] Pesos y fluidez dentro de los límites de la spec.
-- [ ] Hugo lo prueba en su teléfono y en escritorio, y lo aprueba.
+- [x] Pesos y fluidez dentro de los límites de la spec (fluidez solo con
+      GL por software; sin empeoramiento medible).
+- [x] Hugo lo prueba en su teléfono y en escritorio, y lo aprueba (23/12/2026,
+      «déjemoslo así»).
 - [ ] Fusión en `main` y `/topnote` comprobada en producción.
-- [ ] `CONTEXTO.md` al día, con los commits que hay que llevar al repo
+- [x] `CONTEXTO.md` al día, con los commits que hay que llevar al repo
       `topnote` en la unificación.
