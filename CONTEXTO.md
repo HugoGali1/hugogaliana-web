@@ -286,6 +286,22 @@ izquierda). Lista de cierre completa en
   demo). Seria el dominio de una futura version con afiliacion; al renovarlo
   se decide si se mantiene.
 
+### Cambios pendientes de Top Note (Hugo, 23/12)
+
+- **Quitar el puntito junto a cada enunciado y porcentaje.** En
+  `topnote/src/app.jsx`: el punto azul de 6 px delante del rótulo «Por qué
+  encaja» de la ficha (`span` en línea dentro de `.tn-reason .label`) y el
+  punto `.dot` de las insignias de coincidencia (`{score}% match`,
+  `{score}% · top`; CSS `.tn-badge .dot`). La barrita vertical del borde de
+  la razón (`.tn-reason::before`) y el punto del pie no se han pedido.
+- **Arreglar el sistema de cuentas y el backend.** Hoy `CUENTAS = false`:
+  favoritos e historial solo en `localStorage` del navegador, sin
+  sincronizar entre dispositivos. Las 13 rutas de `/auth/*`, `/favorites*` e
+  `/history*` son del backend NestJS de Top Note, sin desplegar (sección 5).
+  Necesita spec propia: dónde se despliega el backend, base de datos,
+  autenticación y privacidad (`src/pages/privacidad.astro`). Trabajo
+  delicado: datos personales y autenticación.
+
 ### Mejoras
 
 Ordenadas por impacto. Ninguna esta empezada.
