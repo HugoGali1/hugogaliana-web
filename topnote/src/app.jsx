@@ -4095,7 +4095,7 @@ function HeroBottle3D() {
       if (Math.abs(o.r) > max) { o.r = Math.sign(o.r) * max; o.v = 0; }
     };
 
-    // 4C: bruma. Un único Points con 90 gotas que se reutilizan en cada pulsación.
+    // 4C: bruma. Un único Points con 120 gotas que se reutilizan en cada pulsación.
     const NM = 120;
     const mPos = new Float32Array(NM * 3), mVel = new Float32Array(NM * 3);
     const mGeo = new T.BufferGeometry();
@@ -4137,7 +4137,7 @@ function HeroBottle3D() {
       mMat.opacity = 1;
       mPts.visible = true;
       // retroceso contrario al chorro; si ya está inclinado a tope hacia ese lado, al otro
-      sx.v = sx.a < -TILT_X_MAX / 2 ? 1.3 : -1.3;
+      sx.v = sx.r < -TILT_X_MAX / 2 ? 1.3 : -1.3;
     }
 
     function render() {
