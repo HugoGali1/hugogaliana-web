@@ -68,7 +68,7 @@ cuartos y perfil, con el líquido al mínimo y al máximo) y el p95 con la CPU a
       máximo, sin separación ni salida del cristal; en táctil, arrastre
       horizontal inclina y vertical desplaza; vuelve al reposo; en reposo,
       igual que tras la T5; fluidez.
-- [ ] T7 · 4C, bruma y retroceso (RF-43 a RF-50, RF-61; de RF-59, sin bruma ni
+- [x] T7 · 4C, bruma y retroceso (RF-43 a RF-50, RF-61; de RF-59, sin bruma ni
       botón).
       Verificación: gotas sin corte en el borde a 390 px y en escritorio;
       desplazar o arrastrar no rocía; 30 pulsaciones sin crecer recursos;

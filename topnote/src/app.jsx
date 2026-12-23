@@ -2003,8 +2003,16 @@ function ThemeStyles() {
       .tn-bottle-3d {
         position: relative; z-index: 1;
         width: 100%; height: 100%;
-        cursor: crosshair;
         touch-action: pan-y;
+      }
+      .tn-bottle-3d > div { width: 100%; height: 100%; }
+      .tn-mist-btn {
+        position: absolute; inset: 0; z-index: 2;
+        background: none; border: 0; padding: 0; margin: 0;
+        pointer-events: none;
+      }
+      .tn-mist-btn:focus-visible {
+        outline: 2px solid var(--blue-press); outline-offset: -6px;
       }
       .tn-bottle-3d canvas {
         display: block;
@@ -3618,7 +3626,7 @@ function SearchView({ query, setQuery, onSubmit, loading, error, onRetry, filter
 function HeroBottleColumn() {
   if (!motion) {
     return (
-      <div className="tn-hero-right" aria-hidden="true">
+      <div className="tn-hero-right">
         <div className="tn-bottle-stage">
           <HeroBottle3D />
         </div>
@@ -3628,7 +3636,6 @@ function HeroBottleColumn() {
   return (
     <motion.div
       className="tn-hero-right"
-      aria-hidden="true"
       initial={{ opacity: 0, scale: 0.86, x: 40 }}
       animate={{ opacity: 1, scale: 1, x: 0 }}
       transition={{ duration: 1.4, ease: EASE_CINE, delay: 0.25 }}
@@ -3650,6 +3657,8 @@ function HeroBottleColumn() {
    ============================================================ */
 function HeroBottle3D() {
   const mountRef = useRef(null);
+  const mistRef = useRef(null);
+  const [mist, setMist] = useState(false);
 
   useEffect(() => {
     const T = window.THREE;
@@ -3666,6 +3675,7 @@ function HeroBottle3D() {
     // 4A: máximos de inclinación en radianes: 16° en vertical y 32° en horizontal.
     const TILT_X_MAX = 16 * Math.PI / 180, TILT_Z_MAX = 32 * Math.PI / 180;
 
+    if (!reducedMotion) { mount.style.cursor = 'pointer'; setMist(true); }
     const W = mount.clientWidth  || 420;
     const H = mount.clientHeight || 560;
     const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
@@ -4097,6 +4107,48 @@ function HeroBottle3D() {
       if (Math.abs(o.r) > max) { o.r = Math.sign(o.r) * max; o.v = 0; }
     };
 
+    // 4C: bruma. Un único Points con 90 gotas que se reutilizan en cada pulsación.
+    const NM = 90;
+    const mPos = new Float32Array(NM * 3), mVel = new Float32Array(NM * 3);
+    const mGeo = new T.BufferGeometry();
+    mGeo.setAttribute('position', new T.BufferAttribute(mPos, 3));
+    const dc = document.createElement('canvas');
+    dc.width = dc.height = 32;
+    const dx = dc.getContext('2d');
+    const dg = dx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    dg.addColorStop(0, 'rgba(255,255,255,1)');
+    dg.addColorStop(1, 'rgba(255,255,255,0)');
+    dx.fillStyle = dg; dx.fillRect(0, 0, 32, 32);
+    const mMat = new T.PointsMaterial({
+      size: 0.2, color: 0x4fb5e8, map: new T.CanvasTexture(dc),
+      transparent: true, depthWrite: false,
+    });
+    const mPts = new T.Points(mGeo, mMat);
+    mPts.frustumCulled = false;
+    mPts.visible = false;
+    scene.add(mPts);
+    toDispose.push(mGeo, mMat, mMat.map);
+    let mistT = 0;
+    const MIST_S = 1.6;   // duración total de la bruma, en segundos
+    function emitMist() {
+      if (!running) return;
+      btl.updateWorldMatrix(true, false);
+      btl.localToWorld(tv.set(0, capMesh.position.y + CAP_H / 2, 0));
+      for (let i = 0; i < NM; i++) {
+        const sp = 1.5 + Math.random() * 1.8;
+        mPos[i * 3] = tv.x; mPos[i * 3 + 1] = tv.y; mPos[i * 3 + 2] = tv.z;
+        mVel[i * 3] = (Math.random() - 0.3) * sp * 0.8;
+        mVel[i * 3 + 1] = (0.1 + Math.random() * 0.3) * sp;
+        mVel[i * 3 + 2] = (0.3 + Math.random() * 0.7) * sp;
+      }
+      mGeo.attributes.position.needsUpdate = true;
+      mistT = MIST_S;
+      mMat.opacity = 1;
+      mPts.visible = true;
+      // retroceso contrario al chorro; si ya está inclinado a tope hacia ese lado, al otro
+      sx.v = sx.a < -TILT_X_MAX / 2 ? 1.3 : -1.3;
+    }
+
     function render() {
       const e = acc;
       if (!reducedMotion) {
@@ -4179,6 +4231,14 @@ function HeroBottle3D() {
       const dt = Math.max(0, Math.min(d, 0.05));
       spring(sx, dt, TILT_X_MAX);
       spring(sz, dt, TILT_Z_MAX);
+      if (mistT > 0) {
+        mistT -= dt;
+        const k = Math.exp(-3 * dt);
+        for (let i = 0; i < NM * 3; i++) mPos[i] += mVel[i] * dt, mVel[i] *= k;
+        mGeo.attributes.position.needsUpdate = true;
+        mMat.opacity = Math.max(0, Math.min(1, mistT / 0.9));
+        if (mistT <= 0) mPts.visible = false;
+      }
       render();
     }
 
@@ -4219,9 +4279,18 @@ function HeroBottle3D() {
       sx.g = clamp1(((ev.clientY - r.top) / r.height) * 2 - 1) * TILT_X_MAX;
     };
     const onEnd = () => { sx.g = sz.g = 0; };
-    const PTR = reducedMotion ? [] : [['pointermove', onPtr], ['pointerleave', onEnd], ['pointercancel', onEnd]];
+    // 4C: rocía con click; si el puntero se movió más de 10 px desde que bajó
+    //  (arrastre), no rocía. El botón de teclado llama a la misma función.
+    let dX = 0, dY = 0;
+    const onDown = (ev) => { dX = ev.clientX; dY = ev.clientY; };
+    const onClick = (ev) => {
+      if (Math.hypot(ev.clientX - dX, ev.clientY - dY) <= 10) emitMist();
+    };
+    const PTR = reducedMotion ? [] : [['pointermove', onPtr], ['pointerleave', onEnd],
+      ['pointercancel', onEnd], ['pointerdown', onDown], ['click', onClick]];
     PTR.forEach(([n, f]) => mount.addEventListener(n, f));
     renderer.domElement.addEventListener('webglcontextrestored', onRestored);
+    mistRef.current = emitMist;
 
     const onResize = () => {
       const w = mount.clientWidth, h = mount.clientHeight;
@@ -4241,6 +4310,7 @@ function HeroBottle3D() {
       if (io) io.disconnect();
       document.removeEventListener('visibilitychange', sync);
       PTR.forEach(([n, f]) => mount.removeEventListener(n, f));
+      mistRef.current = null;
       renderer.domElement.removeEventListener('webglcontextrestored', onRestored);
       if (ro) ro.disconnect(); else window.removeEventListener('resize', onResize);
       try { mount.removeChild(renderer.domElement); } catch (_e) {}
@@ -4249,7 +4319,12 @@ function HeroBottle3D() {
     };
   }, []);
 
-  return <div ref={mountRef} className="tn-bottle-3d" aria-hidden="true" />;
+  return (
+    <div className="tn-bottle-3d">
+      <div ref={mountRef} aria-hidden="true" />
+      {mist && <button type="button" onClick={() => mistRef.current && mistRef.current()} className="tn-mist-btn" aria-label="Rociar el frasco" />}
+    </div>
+  );
 }
 
 /* ============================================================
