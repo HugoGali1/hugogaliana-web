@@ -3916,7 +3916,16 @@ function HeroBottle3D() {
     const capMesh = new T.Mesh(capGeo, silverMat);
     capMesh.position.y = Y_NECK_TOP + 0.22 + CAP_H / 2;
     capMesh.add(new T.LineSegments(new T.EdgesGeometry(capGeo), silverEdgeMat));
-    btl.add(capMesh);
+    // Ranura del pulverizador (4C): rectángulo oscuro, plano y pegado a la cara
+    //  +z de la tapa, arriba. Gira con el frasco y no sobresale. Hugo la pidió
+    //  expresamente: relaja RF-33 en lo justo (sin boquilla ni volumen).
+    const SLOT_Y = Y_NECK_TOP + 0.22 + CAP_H * 0.72;
+    const slotGeo = new T.PlaneGeometry(0.2, 0.05);
+    const slotMat = new T.MeshBasicMaterial({ color: 0x1b2430 });
+    const slotMesh = new T.Mesh(slotGeo, slotMat);
+    slotMesh.position.set(0, SLOT_Y, CAP_D + 0.004);
+    toDispose.push(slotGeo, slotMat);
+    btl.add(capMesh, slotMesh);
     toDispose.push(capGeo);
 
     // ── Etiqueta editorial: paper claro, marco dorado fino, tipografía
@@ -4112,13 +4121,16 @@ function HeroBottle3D() {
     function emitMist() {
       if (!running) return;
       btl.updateWorldMatrix(true, false);
-      btl.localToWorld(tv.set(0, capMesh.position.y + CAP_H / 2, 0));
+      // Cono estrecho y casi horizontal desde la ranura, hacia donde mira ahora.
+      btl.localToWorld(tv.set(0, SLOT_Y, CAP_D + 0.02));
+      btl.localToWorld(tn.set(0, SLOT_Y + 0.04, CAP_D + 1)).sub(tv).normalize();
+      const sd = Math.hypot(tn.x, tn.z) || 1, qx = tn.z / sd, qz = -tn.x / sd;
       for (let i = 0; i < NM; i++) {
-        const sp = 1.5 + Math.random() * 1.8;
+        const sp = 0.7 + Math.random() * 0.7, w = (Math.random() - 0.5) * sp * 0.45;
         mPos[i * 3] = tv.x; mPos[i * 3 + 1] = tv.y; mPos[i * 3 + 2] = tv.z;
-        mVel[i * 3] = (Math.random() - 0.3) * sp * 0.8;
-        mVel[i * 3 + 1] = (0.1 + Math.random() * 0.3) * sp;
-        mVel[i * 3 + 2] = (0.3 + Math.random() * 0.7) * sp;
+        mVel[i * 3] = tn.x * sp + qx * w;
+        mVel[i * 3 + 1] = tn.y * sp + (Math.random() - 0.5) * sp * 0.3;
+        mVel[i * 3 + 2] = tn.z * sp + qz * w;
       }
       mGeo.attributes.position.needsUpdate = true;
       mistT = MIST_S;
