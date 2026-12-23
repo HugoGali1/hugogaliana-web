@@ -4096,7 +4096,7 @@ function HeroBottle3D() {
     };
 
     // 4C: bruma. Un único Points con 90 gotas que se reutilizan en cada pulsación.
-    const NM = 90;
+    const NM = 120;
     const mPos = new Float32Array(NM * 3), mVel = new Float32Array(NM * 3);
     const mGeo = new T.BufferGeometry();
     mGeo.setAttribute('position', new T.BufferAttribute(mPos, 3));
@@ -4108,7 +4108,7 @@ function HeroBottle3D() {
     dg.addColorStop(1, 'rgba(255,255,255,0)');
     dx.fillStyle = dg; dx.fillRect(0, 0, 32, 32);
     const mMat = new T.PointsMaterial({
-      size: 0.2, color: 0x4fb5e8, map: new T.CanvasTexture(dc),
+      size: 0.35, color: 0x4fb5e8, map: new T.CanvasTexture(dc),
       transparent: true, depthWrite: false,
     });
     const mPts = new T.Points(mGeo, mMat);
@@ -4117,7 +4117,7 @@ function HeroBottle3D() {
     scene.add(mPts);
     toDispose.push(mGeo, mMat, mMat.map);
     let mistT = 0;
-    const MIST_S = 1.6;   // duración total de la bruma, en segundos
+    const MIST_S = 1.9;   // duración total de la bruma, en segundos
     function emitMist() {
       if (!running) return;
       btl.updateWorldMatrix(true, false);
@@ -4126,10 +4126,10 @@ function HeroBottle3D() {
       btl.localToWorld(tn.set(0, SLOT_Y + 0.04, CAP_D + 1)).sub(tv).normalize();
       const sd = Math.hypot(tn.x, tn.z) || 1, qx = tn.z / sd, qz = -tn.x / sd;
       for (let i = 0; i < NM; i++) {
-        const sp = 0.7 + Math.random() * 0.7, w = (Math.random() - 0.5) * sp * 0.45;
+        const sp = 0.7 + Math.random() * 0.7, w = (Math.random() - 0.5) * sp * 0.9;
         mPos[i * 3] = tv.x; mPos[i * 3 + 1] = tv.y; mPos[i * 3 + 2] = tv.z;
         mVel[i * 3] = tn.x * sp + qx * w;
-        mVel[i * 3 + 1] = tn.y * sp + (Math.random() - 0.5) * sp * 0.3;
+        mVel[i * 3 + 1] = tn.y * sp + (Math.random() - 0.5) * sp * 0.6;
         mVel[i * 3 + 2] = tn.z * sp + qz * w;
       }
       mGeo.attributes.position.needsUpdate = true;
@@ -4227,7 +4227,7 @@ function HeroBottle3D() {
         const k = Math.exp(-3 * dt);
         for (let i = 0; i < NM * 3; i++) mPos[i] += mVel[i] * dt, mVel[i] *= k;
         mGeo.attributes.position.needsUpdate = true;
-        mMat.opacity = Math.max(0, Math.min(1, mistT / 0.9));
+        mMat.opacity = Math.max(0, Math.min(1, mistT / 0.8));
         if (mistT <= 0) mPts.visible = false;
       }
       render();
