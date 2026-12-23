@@ -27,7 +27,7 @@ const SCRIPTS = [
   'https://unpkg.com/react-dom@18/umd/react-dom.production.min.js',
   'https://unpkg.com/three@0.147.0/build/three.min.js',
   'https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js',
-  '/topnote/app.js?v=006',
+  '/topnote/app.js?v=007',
   '/_vercel/insights/script.js',
   '/_vercel/speed-insights/script.js',
 ];
