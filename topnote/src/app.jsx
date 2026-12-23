@@ -3736,17 +3736,32 @@ function HeroBottle3D() {
     //  así que las bandas son estrechas y se repiten). La plata, la tapa y el
     //  líquido siguen con el entorno de estudio de arriba.
     const winRT = makeEnv((ctx, W2, H2) => {
-      const g = ctx.createLinearGradient(0, 0, 0, H2);
-      g.addColorStop(0.0, '#2c333c');
-      g.addColorStop(0.5, '#1e242b');
-      g.addColorStop(1.0, '#0f1317');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W2, H2);
-      ctx.fillStyle = 'rgba(255,255,255,0.88)';
-      const BANDS = [4, 2, 3, 1.5, 2.5], GAPS = [10, 8, 12, 7, 9];
-      for (let x = 2, i = 0; x < W2; i++) {
-        ctx.fillRect(x, 0, BANDS[i % 5], H2);
-        x += BANDS[i % 5] + GAPS[i % 5];
+      // Perfil de luz en lineal: tono medio MID, grupos de 2-3 franjas con un
+      // sombreado ancho y suave alrededor que compensa su luz. Así el tono medio
+      // que ve cada cara del cristal no depende de si hay franja o no.
+      const MID = 0.145, BAND = 0.75, SPREAD = 14;
+      const lin = new Float32Array(W2).fill(MID);
+      const GROUPS = [[[0, 4], [8, 2], [13, 3]], [[0, 3], [7, 1.5]]];
+      const POS = [376, 440, 504, 568, 632, 696, 760, 824].map((x) => x % 512);
+      POS.forEach((x0, i) => GROUPS[i % 2].forEach(([dx, w]) => {
+        const half = (w * SPREAD) / 2, c = x0 + dx + w / 2;
+        for (let x = Math.floor(c - half); x <= Math.ceil(c + half); x++) {
+          const xx = (x + W2) % W2;
+          if (x >= c - half && x < c + half) lin[xx] -= (BAND - MID) / SPREAD;
+        }
+        for (let x = x0 + dx; x < x0 + dx + w; x++) lin[x % W2] += BAND - MID;
+      }));
+      const enc = (v) => Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055));
+      for (let x = 0; x < W2; x++) {
+        const v = enc(Math.max(0.004, Math.min(1, lin[x])));
+        ctx.fillStyle = 'rgb(' + Math.round(v * 0.97) + ',' + v + ',' + Math.min(255, Math.round(v * 1.03)) + ')';
+        ctx.fillRect(x, 0, 1, H2);
       }
+      const g = ctx.createLinearGradient(0, 0, 0, H2);
+      g.addColorStop(0.0, 'rgba(255,255,255,0.12)');
+      g.addColorStop(0.5, 'rgba(0,0,0,0)');
+      g.addColorStop(1.0, 'rgba(0,0,0,0.45)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W2, H2);
     });
     pmrem.dispose();
     scene.environment = envRT.texture;
