@@ -3729,44 +3729,9 @@ function HeroBottle3D() {
       sun(W2 * 0.25, H2 * 0.30, 140, 'rgba(255, 255, 255, 0.95)');
       sun(W2 * 0.75, H2 * 0.28, 120, 'rgba(245, 248, 252, 0.85)');
     });
-    // Entorno de ventana, solo para el cristal: fondo oscuro con bandas
-    //  blancas; el envMapIntensity del cristal compensa para que el tono medio
-    //  sea el de antes (medido con máscara del cuerpo, ±3 %). Bandas verticales de distinta anchura que recorren
-    //  el cristal al girar (una cara plana refleja unos 20 grados del entorno,
-    //  así que las bandas son estrechas y se repiten). La plata, la tapa y el
-    //  líquido siguen con el entorno de estudio de arriba.
-    const winRT = makeEnv((ctx, W2, H2) => {
-      // Perfil de luz en lineal: tono medio MID, grupos de 2-3 franjas con un
-      // sombreado ancho y suave alrededor que compensa su luz. Así el tono medio
-      // que ve cada cara del cristal no depende de si hay franja o no.
-      const MID = 0.145, BAND = 0.75, SPREAD = 14;
-      const lin = new Float32Array(W2).fill(MID);
-      const GROUPS = [[[0, 4], [8, 2], [13, 3]], [[0, 3], [7, 1.5]]];
-      const POS = [376, 440, 504, 568, 632, 696, 760, 824].map((x) => x % 512);
-      POS.forEach((x0, i) => GROUPS[i % 2].forEach(([dx, w]) => {
-        const half = (w * SPREAD) / 2, c = x0 + dx + w / 2;
-        for (let x = Math.floor(c - half); x <= Math.ceil(c + half); x++) {
-          const xx = (x + W2) % W2;
-          if (x >= c - half && x < c + half) lin[xx] -= (BAND - MID) / SPREAD;
-        }
-        for (let x = x0 + dx; x < x0 + dx + w; x++) lin[x % W2] += BAND - MID;
-      }));
-      const enc = (v) => Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055));
-      for (let x = 0; x < W2; x++) {
-        const v = enc(Math.max(0.004, Math.min(1, lin[x])));
-        ctx.fillStyle = 'rgb(' + Math.round(v * 0.97) + ',' + v + ',' + Math.min(255, Math.round(v * 1.03)) + ')';
-        ctx.fillRect(x, 0, 1, H2);
-      }
-      const g = ctx.createLinearGradient(0, 0, 0, H2);
-      g.addColorStop(0.0, 'rgba(255,255,255,0.12)');
-      g.addColorStop(0.5, 'rgba(0,0,0,0)');
-      g.addColorStop(1.0, 'rgba(0,0,0,0.45)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W2, H2);
-    });
     pmrem.dispose();
     scene.environment = envRT.texture;
     toDispose.push({ dispose: () => envRT.dispose() });
-    toDispose.push({ dispose: () => winRT.dispose() });
 
     // Iluminación 3-point neutra (sin cálida para que la plata salga gris)
     scene.add(new T.AmbientLight(0xFFFFFF, 0.40));
@@ -3828,8 +3793,7 @@ function HeroBottle3D() {
       ior: 1.5,
       clearcoat: 1.0,
       clearcoatRoughness: 0.04,
-      envMap: winRT.texture,   // solo el cristal ve la ventana
-      envMapIntensity: 1.96,
+      envMapIntensity: 0.5,
       transparent: true,
       opacity: 0.78,
       side: T.DoubleSide,
