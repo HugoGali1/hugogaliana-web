@@ -2311,20 +2311,15 @@ function ThemeStyles() {
         background: rgba(255,255,255,0.94);
         -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
         border: 1px solid rgba(255,255,255,0.6);
-        border-radius: 999px; padding: 5px 11px 5px 7px;
-        display: inline-flex; align-items: center; gap: 7px;
+        border-radius: 999px; padding: 5px 11px;
+        display: inline-flex; align-items: center;
         font-size: 12px; font-weight: 600;
         letter-spacing: 0;
         font-variant-numeric: tabular-nums;
         color: var(--ink);
         box-shadow: var(--shadow-1);
       }
-      .tn-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
       .tn-badge.top { background: var(--ink); color: #fff; border-color: rgba(255,255,255,0.1); }
-      .tn-badge.top .dot {
-        background: var(--blue);
-        box-shadow: 0 0 0 3px var(--blue-glow);
-      }
 
       .tn-heart {
         position: absolute; right: 14px; top: 14px; z-index: 3;
@@ -2650,7 +2645,6 @@ function ThemeStyles() {
         text-transform: uppercase;
         letter-spacing: 0.14em; font-weight: 600;
         margin-bottom: 10px;
-        display: flex; align-items: center; gap: 6px;
       }
       .tn-reason p {
         font-family: var(--font-serif);
@@ -4484,7 +4478,6 @@ function PerfumeCard({ perfume, rank, score, isFavorite, onToggleFavorite, onOpe
       }}>
         {score != null && (
           <span className={'tn-badge' + (isTop ? ' top' : '')}>
-            <span className="dot" />
             {score}% {isTop && '· top'}
           </span>
         )}
@@ -5239,7 +5232,7 @@ function DetailModal({ perfume, score, reasoning, isFavorite, onToggleFavorite, 
             {score != null && (
               <div style={{ marginTop: 24, position: 'relative', zIndex: 2 }}>
                 <span className="tn-badge top" style={{ position: 'static', boxShadow: '0 4px 12px rgba(10,15,31,0.08)' }}>
-                  <span className="dot" /> {score}% match
+                  {score}% match
                 </span>
               </div>
             )}
@@ -5311,10 +5304,6 @@ function DetailModal({ perfume, score, reasoning, isFavorite, onToggleFavorite, 
             {reasoning && (
               <div className="tn-reason">
                 <div className="label">
-                  <span style={{
-                    display: 'inline-block', width: 6, height: 6, borderRadius: '50%',
-                    background: 'var(--blue-press)'
-                  }} />
                   Por qué encaja
                 </div>
                 <p>{reasoning}</p>

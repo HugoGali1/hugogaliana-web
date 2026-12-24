@@ -11,7 +11,7 @@ frasco que se pausa fuera de pantalla (T4); etiqueta que se repinta al cargar
 Playfair (T5; el reflejo de ventana 4B se descarto y el cristal volvio al
 original en `814a69a`); inclinacion con chapoteo, 32°/16° (T6); bruma desde
 una ranura en la tapa con boton «Rociar el frasco» (T7, `6a178fa`,
-`66ba810`). `app.js?v=010`: **subir la version en cada cambio de la demo**,
+`66ba810`). `app.js?v=011`: **subir la version en cada cambio de la demo**,
 porque el navegador guarda `app.js` una hora. Todos esos commits (los que
 tocan `topnote/src/app.jsx`, `public/topnote/`) hay que llevarlos al repo
 `topnote` en la unificacion. Pendiente de 006 sin hacer: con la ranura mirando
@@ -19,7 +19,7 @@ hacia atras la bruma queda oculta tras la tapa (decision de Hugo si se cambia);
 «FRAGRANCE GUIDE» se sale del marco de la etiqueta en el SVG de la carga de la
 busqueda (anterior a la 006).
 Siguiente spec de Top Note: ver «Cambios pendientes de Top Note» en la
-seccion 6 (puntitos y cuentas con backend).
+seccion 6 (cuentas con backend).
 
 **Pendiente (Hugo, 22/12):** lo siguiente seran cambios en la web de Top Note
 (`/topnote`); falta que Hugo diga cuales. Ojo: el repo aparte
@@ -288,12 +288,9 @@ izquierda). Lista de cierre completa en
 
 ### Cambios pendientes de Top Note (Hugo, 23/12)
 
-- **Quitar el puntito junto a cada enunciado y porcentaje.** En
-  `topnote/src/app.jsx`: el punto azul de 6 px delante del rótulo «Por qué
-  encaja» de la ficha (`span` en línea dentro de `.tn-reason .label`) y el
-  punto `.dot` de las insignias de coincidencia (`{score}% match`,
-  `{score}% · top`; CSS `.tn-badge .dot`). La barrita vertical del borde de
-  la razón (`.tn-reason::before`) y el punto del pie no se han pedido.
+- **Puntitos: quitados el 24/12** (rótulo «Por qué encaja» e insignias de
+  porcentaje), en `nueva-base` y sin publicar. La barrita vertical de la razón
+  y el punto del pie se quedan.
 - **Arreglar el sistema de cuentas y el backend.** Hoy `CUENTAS = false`:
   favoritos e historial solo en `localStorage` del navegador, sin
   sincronizar entre dispositivos. Las 13 rutas de `/auth/*`, `/favorites*` e
