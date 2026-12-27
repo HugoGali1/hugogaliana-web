@@ -1,111 +1,95 @@
 /**
- * Demo de Top Note, spec 006 (T1: rotulos con puntos guia; T2: carga inicial).
+ * Top Note servido desde su propio proyecto (spec 007, RF-65).
  *
- * Lo visual, lo tactil y la accesibilidad no se pueden probar sobre dist/:
- * los comprueba el Inspector en el navegador. Aqui solo lo medible:
- * textos retirados, limites de peso y los script externos de la demo.
+ * La aplicacion y sus pruebas viven en el repo topnote. Aqui solo se protege que
+ * la web la siga sirviendo en /topnote: el rewrite, que la copia que aun queda
+ * en el repo no se publique (taparia el rewrite) y que los enlaces sigan.
+ *
+ * Para saber que se publicaria, se copian a una carpeta temporal los archivos
+ * que .vercelignore deja subir y se construye alli.
  */
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { gzipSync } from 'node:zlib';
-import { readFileSync, statSync } from 'node:fs';
-import { DIST } from './lib/dist.mjs';
+import { execFileSync } from 'node:child_process';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { ROOT, listFiles } from './lib/dist.mjs';
 
-const read = (f) => readFileSync(`${DIST}/topnote/${f}`);
-const html = read('index.html');
-const js = read('app.js');
+const config = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
 
-/* Limites de peso de la spec 006 (medidos el 22/12/2026 y con margen). */
-const LIMITS = {
-  appJs: { raw: 153346, gzip: 38007 },
-  indexHtml: { raw: 8504 },
-};
+/* .vercelignore usa la sintaxis de .gitignore: la coincidencia la resuelve Git. */
+const git = (...args) => execFileSync('git', ['ls-files', '-z', ...args], { cwd: ROOT, encoding: 'utf8', maxBuffer: 2 ** 27 })
+  .split('\0').filter(Boolean);
+const ignored = new Set(git('-c', '-o', '-i', '--exclude-from=.vercelignore'));
+const uploaded = git('-c', '-o', '--exclude-standard')
+  .filter((f) => !ignored.has(f) && existsSync(join(ROOT, f)));
 
-/* Script externos de /topnote hoy. */
-const SCRIPTS = [
-  'https://unpkg.com/react@18/umd/react.production.min.js',
-  'https://unpkg.com/react-dom@18/umd/react-dom.production.min.js',
-  'https://unpkg.com/three@0.147.0/build/three.min.js',
-  'https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js',
-  '/topnote/app.js?v=011',
-  '/_vercel/insights/script.js',
-  '/_vercel/speed-insights/script.js',
-];
+const tmp = mkdtempSync(join(tmpdir(), 'web-publicada-'));
+after(() => rmSync(tmp, { recursive: true, force: true }));
+for (const f of uploaded) {
+  mkdirSync(dirname(join(tmp, f)), { recursive: true });
+  copyFileSync(join(ROOT, f), join(tmp, f));
+}
+symlinkSync(join(ROOT, 'node_modules'), join(tmp, 'node_modules'), 'dir');
+execFileSync(process.execPath, [join(ROOT, 'node_modules', 'astro', 'bin', 'astro.mjs'), 'build'],
+  { cwd: tmp, stdio: 'pipe' });
+const published = listFiles(join(tmp, 'dist'));
+const page = (f) => readFileSync(join(tmp, 'dist', f), 'utf8');
 
-test('RF-9 y RF-60: sin la pastilla, la onda ni la frase retirada', () => {
-  for (const [name, buf] of [['index.html', html], ['app.js', js]]) {
-    const text = buf.toString('utf8');
-    for (const banned of ['tn-pill', 'tn-ping', 'fragancias indexadas']) {
-      assert.ok(!text.includes(banned), `${name} aun contiene «${banned}»`);
-    }
+/* Destino del rewrite que se aplicaria a una ruta, o undefined. */
+function rewritten(path) {
+  for (const { source, destination } of config.rewrites ?? []) {
+    const match = path.match(new RegExp(`^${source}$`));
+    if (match) return destination.replace('$1', match[1]);
   }
-});
-
-test('RF-60: el texto bajo el titular del catalogo sigue ahi', () => {
-  assert.ok(js.toString('utf8').includes('Filtra por familia, género o estación; busca por nombre o casa.'));
-});
-
-/* Devuelve los excesos de peso; vacia si todo cabe. */
-function overLimits(jsBuf, htmlBuf) {
-  const out = [];
-  if (jsBuf.length > LIMITS.appJs.raw) out.push(`app.js ${jsBuf.length} B > ${LIMITS.appJs.raw}`);
-  const gz = gzipSync(jsBuf).length;
-  if (gz > LIMITS.appJs.gzip) out.push(`app.js gzip ${gz} B > ${LIMITS.appJs.gzip}`);
-  if (htmlBuf.length > LIMITS.indexHtml.raw) out.push(`index.html ${htmlBuf.length} B > ${LIMITS.indexHtml.raw}`);
-  return out;
+  return undefined;
 }
 
-test('peso: app.js e index.html dentro de los limites de la spec', () => {
-  assert.deepEqual(overLimits(js, html), []);
-});
-
-test('peso: la autocomprobacion detecta un excedente', () => {
-  const big = Buffer.from(Array.from({ length: LIMITS.appJs.raw + 1 }, (_, i) => i % 251));
-  assert.equal(overLimits(js, Buffer.alloc(LIMITS.indexHtml.raw + 1)).length, 1);
-  assert.ok(overLimits(big, html).length >= 1);
-});
-
-test('recursos: los script de /topnote son los de hoy', () => {
-  const srcs = [...html.toString('utf8').matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)]
-    .map((m) => m[1]);
-  assert.deepEqual(srcs, SCRIPTS);
-});
-
-test('RF-13: el tamano del catalogo fijado en el codigo es el del archivo', () => {
-  const m = js.toString('utf8').match(/CATALOG_BYTES\s*=\s*(\d+)/);
-  assert.ok(m, 'app.js no fija CATALOG_BYTES');
-  assert.equal(Number(m[1]), statSync(`${DIST}/topnote/data/catalog.json`).size);
-});
-
-test('RF-11 a RF-22: sin la animacion antigua de la carga ni el texto viejo', () => {
-  for (const [name, buf] of [['index.html', html], ['app.js', js]]) {
-    const text = buf.toString('utf8');
-    for (const banned of ['__bootping', '__bootbreathe', 'cargando catálogo']) {
-      assert.ok(!text.includes(banned), `${name} aun contiene «${banned}»`);
-    }
+test('el rewrite lleva /topnote, sus recursos y la funcion al proyecto de Top Note', () => {
+  const origin = new URL(config.rewrites?.[0]?.destination ?? 'http://sin-rewrite').origin;
+  assert.match(origin, /^https:\/\/[a-z0-9-]+\.vercel\.app$/i);
+  for (const path of ['/topnote', '/topnote/app.js', '/topnote/assets/logo.png',
+    '/topnote/data/catalog.json', '/topnote/no-existe', '/api/recommendations/rank']) {
+    assert.equal(rewritten(path)?.toLowerCase(), `${origin}${path}`.toLowerCase(), path);
   }
 });
 
-test('RF-22: la carga es una barra de progreso con nombre, en HTML y en app.js', () => {
-  assert.ok(html.toString('utf8').includes('role="progressbar" aria-label="Cargando el catálogo"'));
-  assert.ok(js.toString('utf8').includes('Cargando el catálogo'));
+test('el rewrite no se lleva nada mas de la web', () => {
+  for (const path of ['/', '/privacidad', '/proyectos/top-note', '/topnote-otra', '/api/otra',
+    '/_vercel/insights/script.js', '/_vercel/speed-insights/script.js', '/assets/shot-topnote.jpg']) {
+    assert.equal(rewritten(path), undefined, path);
+  }
 });
 
-test('RF-28 y RF-29: carga de la busqueda con las cuatro frases y sin la animacion antigua', () => {
-  const text = js.toString('utf8');
-  for (const phrase of [
-    'Destilando matices…',
-    'Cruzando notas olfativas…',
-    'Consultando al perfumista…',
-    'Refinando coincidencias…',
-    'Buscando fragancias',
-  ]) {
-    assert.ok(text.includes(phrase), `app.js no contiene «${phrase}»`);
+/* El destino definitivo solo se sabe al crear el proyecto. Un dominio de rama o
+   de despliegue no vale: Vercel le anade noindex, que llegaria a la web. */
+test('el destino del rewrite es la direccion definitiva del proyecto', () => {
+  for (const { destination } of config.rewrites) {
+    assert.doesNotMatch(destination, /pendiente/i, 'falta poner la direccion del proyecto de Top Note');
+    assert.doesNotMatch(destination, /-git-/, 'es el dominio de una rama');
   }
-  for (const banned of ['sprayPath', 'animateMotion', 'tn-spray-textfade']) {
-    assert.ok(!text.includes(banned), `app.js aun contiene «${banned}»`);
+});
+
+test('la web no guarda en su CDN lo que llega por el rewrite', () => {
+  const rule = config.headers.find((h) => h.source === config.rewrites[0].source);
+  assert.deepEqual(rule?.headers, [{ key: 'x-vercel-enable-rewrite-caching', value: '0' }]);
+});
+
+test('la web no pide que /topnote quede sin indexar', () => {
+  assert.doesNotMatch(readFileSync(join(ROOT, 'vercel.json'), 'utf8'), /x-robots-tag|noindex/i);
+});
+
+test('lo publicado no lleva la copia ni la funcion de Top Note', () => {
+  assert.ok(published.includes('index.html'), 'la construccion simulada no ha generado la web');
+  assert.deepEqual(published.filter((f) => f === 'topnote' || f === 'topnote.html' || f.startsWith('topnote/')), []);
+  assert.deepEqual(uploaded.filter((f) => /^(public\/topnote|topnote\/src|api)\//.test(f)), []);
+});
+
+test('siguen los enlaces a /topnote, su entrada en el mapa y la imagen para compartir', () => {
+  for (const f of ['index.html', '404.html', 'proyectos/top-note.html']) {
+    assert.match(page(f), /href="\/topnote"/, `${f} ya no enlaza a /topnote`);
   }
-  for (const oldId of ['capSteel', 'bodyGlass', 'liquidGrad', 'bodyClip', 'bottleShadow']) {
-    assert.ok(!text.includes(oldId), `app.js aun usa el id global «${oldId}»`);
-  }
+  assert.match(page('sitemap.xml'), /<loc>https:\/\/hugogaliana\.com\/topnote<\/loc>/);
+  assert.ok(published.includes('assets/shot-topnote.jpg'), 'falta la imagen de /topnote');
 });

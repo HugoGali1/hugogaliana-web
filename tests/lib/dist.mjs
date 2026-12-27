@@ -30,13 +30,17 @@ export function projectSlugs() {
 }
 
 /* Paginas indexables (RF-57, RF-67): ruta publica -> archivo en dist/. Fijas:
-   portada, /topnote y /privacidad; los proyectos salen de la coleccion. */
+   portada, /topnote y /privacidad; los proyectos salen de la coleccion.
+   /topnote es externa: la sirve el proyecto de Top Note (spec 007) y aqui no
+   hay archivo que comprobar. */
 export const INDEXABLE = [
   { route: '/', file: 'index.html' },
   ...projectSlugs().map((slug) => ({ route: `/proyectos/${slug}`, file: `proyectos/${slug}.html` })),
-  { route: '/topnote', file: 'topnote/index.html' },
+  { route: '/topnote', external: true },
   { route: '/privacidad', file: 'privacidad.html' },
 ];
+/* Las indexables que genera este sitio. */
+export const OWN_PAGES = INDEXABLE.filter((p) => !p.external);
 export const NOT_FOUND = { route: '/404', file: '404.html' };
 
 export function read(file) {

@@ -10,12 +10,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, INDEXABLE, NOT_FOUND, SITE, read, tags, meta } from './lib/dist.mjs';
-
-/* EXCEPCION FIJA: /topnote no lleva H1 estatico porque lo pinta React en el
-   cliente y RF-61 obliga a servir topnote/ byte a byte igual (RF-70: la demo
-   sigue como esta). Solo afecta a la regla del H1. */
-const NO_STATIC_H1 = ['/topnote'];
+import { DIST, INDEXABLE, OWN_PAGES, NOT_FOUND, SITE, read, tags, meta } from './lib/dist.mjs';
 
 const OG = ['og:type', 'og:title', 'og:description', 'og:url', 'og:image', 'og:site_name', 'og:locale'];
 
@@ -31,7 +26,8 @@ test('la coleccion tiene al menos 4 proyectos (la lista de paginas no queda vaci
   assert.ok(projects.length >= 4, `solo ${projects.length} proyectos en src/content/proyectos/`);
 });
 
-for (const { route, file } of INDEXABLE) {
+/* /topnote no se comprueba aqui: sus metas viven en el repo de Top Note. */
+for (const { route, file } of OWN_PAGES) {
   test(`SEO de ${route}`, () => {
     const html = read(file);
     const at = `${route} (${file})`;
@@ -49,7 +45,7 @@ for (const { route, file } of INDEXABLE) {
     assert.ok(meta(html, 'og:image').startsWith(`${SITE}/`), `${at}: og:image no es absoluta en ${SITE}`);
     assert.equal(meta(html, 'og:locale'), 'es_ES', `${at}: og:locale debe ser es_ES`);
     assert.ok(meta(html, 'twitter:card'), `${at}: falta la tarjeta de Twitter`);
-    if (!NO_STATIC_H1.includes(route)) assert.equal(h1Count(html), 1, `${at}: debe tener un solo H1`);
+    assert.equal(h1Count(html), 1, `${at}: debe tener un solo H1`);
   });
 }
 

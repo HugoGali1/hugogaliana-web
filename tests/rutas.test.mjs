@@ -1,8 +1,8 @@
 /**
  * Rutas y contenido publicado (RF-57 a RF-61, RF-72, RF-73).
  *
- * Protege que dist/ contenga las paginas que el sitio promete, que la demo de
- * Top Note salga identica byte a byte, que no se cuele nada que no debe
+ * Protege que dist/ contenga las paginas que el sitio promete (las de Top Note
+ * estan en topnote.test.mjs), que no se cuele nada que no debe
  * publicarse (docs, specs, pruebas, fuentes) y que las redirecciones de
  * vercel.json no se pierdan.
  */
@@ -10,22 +10,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, ROOT, INDEXABLE, NOT_FOUND, listFiles, pagesOutsideTopnote } from './lib/dist.mjs';
+import { DIST, ROOT, OWN_PAGES, NOT_FOUND, listFiles, pagesOutsideTopnote } from './lib/dist.mjs';
 
 test('existen los HTML de cada ruta y la 404 (RF-57)', () => {
-  const missing = [...INDEXABLE, NOT_FOUND].filter((p) => !existsSync(join(DIST, p.file)));
+  const missing = [...OWN_PAGES, NOT_FOUND].filter((p) => !existsSync(join(DIST, p.file)));
   assert.deepEqual(missing.map((p) => p.file), [], 'faltan paginas en dist/');
-});
-
-test('dist/topnote es identico byte a byte a public/topnote (RF-61)', () => {
-  const src = join(ROOT, 'public', 'topnote');
-  const out = join(DIST, 'topnote');
-  const a = listFiles(src);
-  const b = listFiles(out);
-  assert.ok(a.length > 0, 'public/topnote esta vacio');
-  assert.deepEqual(b, a, 'dist/topnote y public/topnote no tienen los mismos archivos');
-  const different = a.filter((f) => !readFileSync(join(src, f)).equals(readFileSync(join(out, f))));
-  assert.deepEqual(different, [], `contenido distinto en topnote/: ${different}`);
 });
 
 test('dist/ no publica nada de lo que RF-72 excluye', () => {
@@ -47,7 +36,7 @@ test('dist/ no sirve el video ni las imagenes del hero ni caso.css (RF-73)', () 
 
 test('.vercelignore excluye lo que no se publica (RF-72)', () => {
   const lines = readFileSync(join(ROOT, '.vercelignore'), 'utf8').split('\n').map((l) => l.trim());
-  const missing = ['docs', 'specs', 'tests', 'CONTEXTO.md', 'AGENTS.md', 'CLAUDE.md', 'DESIGN.md', 'topnote/src']
+  const missing = ['docs', 'specs', 'tests', 'CONTEXTO.md', 'AGENTS.md', 'CLAUDE.md', 'DESIGN.md', 'topnote/src', '/public/topnote', '/api']
     .filter((e) => !lines.includes(e));
   assert.deepEqual(missing, [], `faltan en .vercelignore: ${missing}`);
 });

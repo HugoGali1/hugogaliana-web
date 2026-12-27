@@ -10,7 +10,16 @@
     { "source": "/buffet/:path*", "destination": "https://buffet.hugogaliana.com/:path*", "permanent": false },
     { "source": "/proyectos", "destination": "/#proyectos", "permanent": false }
   ],
+  "rewrites": [
+    { "source": "/(topnote(?:/.*)?|api/recommendations/rank)", "destination": "https://PENDIENTE-topnote.vercel.app/$1" }
+  ],
   "headers": [
+    {
+      "source": "/(topnote(?:/.*)?|api/recommendations/rank)",
+      "headers": [
+        { "key": "x-vercel-enable-rewrite-caching", "value": "0" }
+      ]
+    },
     {
       "source": "/_astro/(.*)",
       "headers": [

@@ -10,6 +10,12 @@ node_modules
 /scripts
 topnote/src
 
+# Top Note lo sirve su propio proyecto (spec 007, rewrite de vercel.json). La
+# copia y la funcion siguen en el repo hasta comprobar produccion, pero no se
+# publican: un archivo publicado tiene prioridad sobre el rewrite.
+/public/topnote
+/api
+
 graphify-out
 index-original.html
 index-movil.html
