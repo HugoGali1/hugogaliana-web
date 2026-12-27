@@ -39,7 +39,7 @@ en su propio commit, que marca su casilla `[x]`.
       (RF-46); el bloqueo por contraseñas fallidas se esquiva en paralelo
       (RF-38).
       Verificación: cada fallo se reproduce antes y no aparece después.
-- [ ] T6 · Código muerto, README y guías (RF-4, RF-5, RF-66, RF-67, RF-71).
+- [x] T6 · Código muerto, README y guías (RF-4, RF-5, RF-66, RF-67, RF-71).
       Verificación: arranque desde un clon limpio siguiendo solo el README.
 
 ### Para la spec 008 (antes de abrir las cuentas)
@@ -55,8 +55,10 @@ Vistos al validar la T4 y la T5. No bloquean la 007.
   delatar si la cuenta existe (leído en el código).
 - El límite por IP contesta en inglés; `GET /history?limit=abc` da 500; el
   servidor escucha en todas las interfaces, no solo en local.
-- Los enlaces de correo pasarán por la redirección de `/topnote/`: comprobar
-  que conserva el código.
+- Los enlaces de correo pasarán por la redirección de `/topnote/`: hoy conserva
+  el código (comprobado el 27/12); repetirlo tras el cambio.
+- Nada borra los códigos y sesiones caducados: había una función sin usar que
+  lo hacía y se retiró en la T6.
 - **Privacidad:** las cuentas usan cookies de sesión y `topnote_claim`, que
   lleva el email mientras dura el registro. La web dice que no usa cookies: hay
   que decidirlo y contarlo en la página de privacidad.
