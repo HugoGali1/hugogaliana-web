@@ -27,13 +27,37 @@ en su propio commit, que marca su casilla `[x]`.
       modo público.
 - [x] T3 · Función de recomendaciones (RF-16, RF-17, RF-19; RF-18 se cierra en
       la T7). Pruebas con el modelo simulado, sin gastar cuota.
-- [ ] T4 · Backend en local y sus pruebas (RF-31 a RF-56), contra una base
+- [x] T4 · Backend en local y sus pruebas (RF-31 a RF-56), contra una base
       Postgres local desechable y con datos inventados.
       Verificación: recorrido de cuentas en navegador con dos sesiones.
 - [ ] T5 · Correcciones de cuentas (RF-57 a RF-60) y RF-72 a RF-74.
+      Incluye lo que incumple un RF con peticiones simultáneas, visto al
+      validar la T4: una renovación a la vez que «cerrar todas» sobrevive
+      (RF-43, RF-45); la misma credencial usada a la vez no se detecta (RF-40);
+      registro, favorito e historial repetidos dan 500 o duplican (RF-33,
+      RF-53); el código de un enlace se puede usar varias veces a la vez
+      (RF-46); el bloqueo por contraseñas fallidas se esquiva en paralelo
+      (RF-38).
       Verificación: cada fallo se reproduce antes y no aparece después.
 - [ ] T6 · Código muerto, README y guías (RF-4, RF-5, RF-66, RF-67, RF-71).
       Verificación: arranque desde un clon limpio siguiendo solo el README.
+
+### Para la spec 008 (antes de abrir las cuentas)
+
+Vistos al validar la T4. No incumplen un RF de la 007.
+
+- **Seguridad:** el enlace de restablecer sigue valiendo tras cambiar el email
+  o la contraseña de la cuenta, y con el email cambiado lo da por verificado.
+- **Dependencias del servidor:** `npm audit` da 20 avisos en producción (2
+  críticos y 7 altos).
+- El enlace de restablecer se gasta aunque falle el guardado de la contraseña.
+- Con correo real, el tiempo de respuesta de «He olvidado mi contraseña» puede
+  delatar si la cuenta existe (leído en el código).
+- El límite por IP contesta en inglés; `GET /history?limit=abc` da 500; el
+  servidor escucha en todas las interfaces, no solo en local.
+- Los enlaces de correo pasarán por la redirección de `/topnote/`: comprobar
+  que conserva el código.
+- Desde `127.0.0.1:8000` la sesión no se mantiene; con `localhost:8000`, sí.
 
 ## Publicación
 
