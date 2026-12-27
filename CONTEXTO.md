@@ -289,8 +289,13 @@ izquierda). Lista de cierre completa en
 ### Cambios pendientes de Top Note (Hugo, 23/12)
 
 - **Puntitos: quitados el 24/12** (rótulo «Por qué encaja» e insignias de
-  porcentaje), en `nueva-base` y sin publicar. La barrita vertical de la razón
+  porcentaje) y en produccion (`82dba17`). La barrita vertical de la razón
   y el punto del pie se quedan.
+- **Spec 007 (unificacion en el repo `topnote`), aprobada el 27/12 y en curso**:
+  `specs/007-unificacion-topnote/` (`tasks.md` dice por donde va). Se trabaja en
+  `~/orca/topnote`, rama `unificacion`, sin subir nada hasta el OK de Hugo. Hugo quiere
+  usuarios en `hugogaliana.com/topnote`: la 007 unifica sin cambios visibles y
+  la 008 despliega el backend y los activa.
 - **Arreglar el sistema de cuentas y el backend.** Hoy `CUENTAS = false`:
   favoritos e historial solo en `localStorage` del navegador, sin
   sincronizar entre dispositivos. Las 13 rutas de `/auth/*`, `/favorites*` e
