@@ -25,24 +25,15 @@ en su propio commit, que marca su casilla `[x]`.
       Verificación: navegador a 390 px y escritorio, movimiento normal y
       reducido, comparado con la referencia; sin peticiones de cuentas en el
       modo público.
-- [ ] T3 · Función de recomendaciones (RF-16, RF-17, RF-19; RF-18 se cierra en
+- [x] T3 · Función de recomendaciones (RF-16, RF-17, RF-19; RF-18 se cierra en
       la T7). Pruebas con el modelo simulado, sin gastar cuota.
 - [ ] T4 · Backend en local y sus pruebas (RF-31 a RF-56), contra una base
       Postgres local desechable y con datos inventados.
       Verificación: recorrido de cuentas en navegador con dos sesiones.
-- [ ] T5 · Correcciones de cuentas (RF-57 a RF-60) y RF-72.
+- [ ] T5 · Correcciones de cuentas (RF-57 a RF-60) y RF-72 a RF-74.
       Verificación: cada fallo se reproduce antes y no aparece después.
 - [ ] T6 · Código muerto, README y guías (RF-4, RF-5, RF-66, RF-67, RF-71).
       Verificación: arranque desde un clon limpio siguiendo solo el README.
-
-### Hallazgos anteriores a la spec (modo completo), sin tarea asignada
-
-Vistos al validar la T2; ya estaban en el repo original. Decide Hugo.
-
-- Los modales de registro y de editar perfil se cortan en ventanas bajas (a
-  1280x646, el registro mide 857 px) y no se pueden desplazar: el botón de
-  cerrar queda fuera de la vista.
-- `--ease` y `--muted` se usan en el CSS de cuentas sin estar definidas.
 
 ## Publicación
 
@@ -51,7 +42,8 @@ Vistos al validar la T2; ya estaban en el repo original. Decide Hugo.
       `topnote`, proyecto de Vercel y clave de Gemini.
       Verificación: cabeceras de producción anotadas antes; límite por IP desde
       dos redes; indexación permitida solo en `hugogaliana.com`; pasos de
-      vuelta atrás escritos.
+      vuelta atrás escritos. Añadir prueba de qué IP se toma cuando
+      `x-forwarded-for` trae varias: hoy no la vigila ninguna.
 - [ ] T8 · Producción y retirada de la copia (RF-64, RF-68 a RF-70), con el OK
       de Hugo tras ver el preview.
       Verificación: criterios de vuelta atrás uno a uno, una búsqueda real y

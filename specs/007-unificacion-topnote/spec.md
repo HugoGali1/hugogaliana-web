@@ -29,6 +29,7 @@ hoy es la demo) y *completo* (con cuentas; en esta spec, solo en local).
 | D7 | 27/12 | Dos pasos: la 007 publica la web igual que hoy, con las cuentas funcionando y probadas en local; la 008 despliega backend, base de datos y correo, actualiza la privacidad y activa los usuarios |
 | D8 | 27/12 | Los cuatro fallos de cuentas detectados al leer el código (RF-57 a RF-60) se corrigen en la 007 |
 | D9 | 27/12 | Al iniciar sesión en una cuenta que ya existe, los favoritos y el historial de invitado se descartan, como hoy; solo se copian al registrarse |
+| D10 | 27/12 | Se corrigen en la 007 dos fallos de las pantallas de cuentas que ya traía el repo: ventanas cortadas y estilos sin definir (RF-73 y RF-74). Es una excepción a S5 |
 
 ### Supuestos por confirmar
 **No son decisiones de Hugo.** Son valores por defecto; al aprobar la spec se
@@ -218,6 +219,12 @@ la hace el Inspector; **HTTP** = petición a la dirección indicada;
   mostrará solo los favoritos y el historial de la cuenta, sin añadirle los de
   invitado (navegador).
 
+**Pantallas de cuentas (D10):**
+- RF-73: SI una ventana de cuentas no cabe en el alto de la pantalla, ENTONCES
+  EL SISTEMA permitirá desplazarla hasta ver todo su contenido, incluido el
+  botón de cerrar (navegador: registro y editar perfil a 1280x646 y 390x640).
+- RF-74: EL SISTEMA no usará en sus estilos variables sin definir (prueba).
+
 ### Cambio, retirada y vuelta atrás
 - RF-61: EL SISTEMA servirá la versión nueva en un preview de `hugogaliana-web`
   antes de llegar a producción (HTTP y navegador).
@@ -343,7 +350,7 @@ separado.
    RF-12 a RF-14).
 3. Función de recomendaciones en `topnote` (RF-16 a RF-20).
 4. Pruebas del backend en local (RF-31 a RF-56).
-5. Correcciones de cuentas (RF-57 a RF-60) y RF-72.
+5. Correcciones de cuentas (RF-57 a RF-60) y RF-72 a RF-74.
 6. Retirada del código muerto, README y guías de `topnote` (RF-4, RF-5, RF-66,
    RF-67, RF-71).
 7. Proyecto de Vercel, rewrite y preview (RF-11, RF-15, RF-21 a RF-30, RF-61 a
