@@ -30,7 +30,7 @@ en su propio commit, que marca su casilla `[x]`.
 - [x] T4 · Backend en local y sus pruebas (RF-31 a RF-56), contra una base
       Postgres local desechable y con datos inventados.
       Verificación: recorrido de cuentas en navegador con dos sesiones.
-- [ ] T5 · Correcciones de cuentas (RF-57 a RF-60) y RF-72 a RF-74.
+- [x] T5 · Correcciones de cuentas (RF-57 a RF-60) y RF-72 a RF-74.
       Incluye lo que incumple un RF con peticiones simultáneas, visto al
       validar la T4: una renovación a la vez que «cerrar todas» sobrevive
       (RF-43, RF-45); la misma credencial usada a la vez no se detecta (RF-40);
@@ -44,7 +44,7 @@ en su propio commit, que marca su casilla `[x]`.
 
 ### Para la spec 008 (antes de abrir las cuentas)
 
-Vistos al validar la T4. No incumplen un RF de la 007.
+Vistos al validar la T4 y la T5. No bloquean la 007.
 
 - **Seguridad:** el enlace de restablecer sigue valiendo tras cambiar el email
   o la contraseña de la cuenta, y con el email cambiado lo da por verificado.
@@ -57,6 +57,16 @@ Vistos al validar la T4. No incumplen un RF de la 007.
   servidor escucha en todas las interfaces, no solo en local.
 - Los enlaces de correo pasarán por la redirección de `/topnote/`: comprobar
   que conserva el código.
+- **Privacidad:** las cuentas usan cookies de sesión y `topnote_claim`, que
+  lleva el email mientras dura el registro. La web dice que no usa cookies: hay
+  que decidirlo y contarlo en la página de privacidad.
+- `topnote_claim` dura un año, vale para todo el sitio y no lleva `Secure`:
+  acortarla y limitarla. Si la cuenta que reservó los datos ya no existe, los
+  favoritos de un invitado en ese navegador no se guardan.
+- Sin almacenamiento local y con dos cuentas en dos pestañas, una carga puede
+  mostrar la lista de la otra: enviar `accountId` también al leer.
+- Pruebas que faltan: reservar y soltar los datos en el registro, soltarlos al
+  borrar la cuenta y un favorito que falla con otra cuenta ya abierta.
 - Desde `127.0.0.1:8000` la sesión no se mantiene; con `localhost:8000`, sí.
 
 ## Publicación
