@@ -293,7 +293,12 @@ izquierda). Lista de cierre completa en
   y el punto del pie se quedan.
 - **Spec 007 (unificacion en el repo `topnote`), aprobada el 27/12 y en curso**:
   `specs/007-unificacion-topnote/` (`tasks.md` dice por donde va). Se trabaja en
-  `~/orca/topnote`, rama `unificacion`, sin subir nada hasta el OK de Hugo. Hugo quiere
+  `~/orca/topnote`, rama `unificacion`, sin subir nada hasta el OK de Hugo.
+  T1 a T6 hechas y validadas. T7 preparada en local y sin publicar: la parte de
+  esta web esta en la rama `topnote-externo`, copia de trabajo en
+  `../hugogaliana-web-topnote` (no borrarla); los pasos, en su
+  `specs/007-unificacion-topnote/cambio.md`. Faltan el OK de Hugo para subir
+  `topnote`, el proyecto de Vercel con la clave de Gemini y decidir RF-27. Hugo quiere
   usuarios en `hugogaliana.com/topnote`: la 007 unifica sin cambios visibles y
   la 008 despliega el backend y los activa.
 - **Arreglar el sistema de cuentas y el backend.** Hoy `CUENTAS = false`:
