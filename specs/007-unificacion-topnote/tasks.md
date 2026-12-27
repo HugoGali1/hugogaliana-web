@@ -19,7 +19,7 @@ en su propio commit, que marca su casilla `[x]`.
       que el completo no esté en `public/`). Crea el comando único de pruebas.
       Verificación: idéntico byte a byte a la referencia (`82dba17`); dos
       ejecuciones, mismo resultado; la prueba falla si se altera el producto.
-- [ ] T2 · Fuente única con los modos público y completo (RF-1 a RF-3, RF-6,
+- [x] T2 · Fuente única con los modos público y completo (RF-1 a RF-3, RF-6,
       RF-9, RF-12 a RF-14, RF-20). Traslada las pruebas de la 006 y respeta sus
       límites de peso.
       Verificación: navegador a 390 px y escritorio, movimiento normal y
@@ -34,6 +34,15 @@ en su propio commit, que marca su casilla `[x]`.
       Verificación: cada fallo se reproduce antes y no aparece después.
 - [ ] T6 · Código muerto, README y guías (RF-4, RF-5, RF-66, RF-67, RF-71).
       Verificación: arranque desde un clon limpio siguiendo solo el README.
+
+### Hallazgos anteriores a la spec (modo completo), sin tarea asignada
+
+Vistos al validar la T2; ya estaban en el repo original. Decide Hugo.
+
+- Los modales de registro y de editar perfil se cortan en ventanas bajas (a
+  1280x646, el registro mide 857 px) y no se pueden desplazar: el botón de
+  cerrar queda fuera de la vista.
+- `--ease` y `--muted` se usan en el CSS de cuentas sin estar definidas.
 
 ## Publicación
 
