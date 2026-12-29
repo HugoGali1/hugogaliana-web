@@ -312,8 +312,7 @@ izquierda). Lista de cierre completa en
   redes el 29/12 (iPhone con datos 200, casa 429). El contador es por instancia
   de la funcion, como antes: puede dejar pasar mas de 5. **Publicado en `main` el 29/12** (`123e183`,
   `dpl_9SPcYPQENVqBGJzbymzePAZwx8no`), sin diferencias en produccion. Copia de
-  Top Note retirada de este repo en la rama `retirada-topnote` (29/12), con OK
-  de Hugo para publicarla. Falta borrar la clave de Gemini del proyecto de la
+  Top Note retirada de este repo y publicado en `main` el 29/12 (`16d01ea`). Falta borrar la clave de Gemini del proyecto de la
   web, con OK aparte. Hugo quiere
   usuarios en `hugogaliana.com/topnote`: la 007 unifica sin cambios visibles y
   la 008 despliega el backend y los activa.
@@ -327,10 +326,10 @@ izquierda). Lista de cierre completa en
 
 ### Hallazgos de la validacion de la T8 (29/12), sin tocar
 
-- **Privacidad**: la seccion 04 de `privacidad.astro` dice que los proveedores
-  son «todos ellos» y no nombra unpkg ni jsDelivr, que cargan las librerias de
-  Top Note y reciben la IP. Ya pasaba antes de la 007. Se arregla nombrandolos
-  o autohospedando las librerias.
+- **Privacidad**: corregida el 29/12: la seccion 04 nombra
+  unpkg, jsDelivr y los servidores de fotos (Fragrantica, `fimgs.net`, y
+  Parfumo). Sin verificar: que la garantia de transferencia de la seccion 05
+  valga para esos cuatro. Autohospedar librerias y fotos lo evitaria.
 - `top-note.yaml` dice que la funcion «solo acepta peticiones de la propia
   web»: acepta tambien `*.vercel.app` y localhost, y el origen se puede falsificar.
 - «La IP, unos minutos»: puede seguir en memoria hasta que se recicla la funcion.
