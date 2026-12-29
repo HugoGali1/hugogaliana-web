@@ -11,7 +11,7 @@
     { "source": "/proyectos", "destination": "/#proyectos", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/(topnote(?:/.*)?|api/recommendations/rank)", "destination": "https://PENDIENTE-topnote.vercel.app/$1" }
+    { "source": "/(topnote(?:/.*)?|api/recommendations/rank)", "destination": "https://topnote-chi.vercel.app/$1" }
   ],
   "headers": [
     {
