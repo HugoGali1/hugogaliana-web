@@ -10,14 +10,12 @@ estático generado con Astro: Vercel ejecuta `astro build` en cada despliegue y
 publica `dist/`. Las páginas viven en `src/` (portada, 404, privacidad y
 páginas de proyecto, con sus estilos, componentes y el contenido de los
 proyectos en `src/content/proyectos/`); lo que se sirve tal cual vive en
-`public/` (`assets/`, `fonts/` y la demo de Top Note en `public/topnote/`).
-Hay una sola función serverless, `api/recommendations/rank.js`, que
-re-rankea con Gemini; la clave vive en la variable de entorno
-`GEMINI_API_KEY` de Vercel.
+`public/` (`assets/` y `fonts/`).
 
-La demo sigue precompilada: `topnote/src/app.jsx` es la fuente y
-`public/topnote/app.js` es producto, generado y commiteado porque Vercel no
-ejecuta Babel.
+Top Note vive en el repo `topnote`: esta web lo sirve en `/topnote` por el
+rewrite de `vercel.json` a https://topnote-chi.vercel.app, cada push a su `main`
+se publica directamente y `node scripts/check-topnote.mjs https://hugogaliana.com`
+lo comprueba.
 
 ## Comandos
 Desde la raíz.
@@ -26,9 +24,6 @@ Desde la raíz.
   Ver lo construido: `npm run preview`.
 - Tests: `npm test` construye antes (`astro build`) y pasa `node --test` sobre
   `dist/`.
-- Compilar la demo: `npm run build:topnote` (escribe `public/topnote/app.js`).
-  Solo si cambió `topnote/src/app.jsx`. No se encadena en `build` para que
-  Vercel no necesite Babel.
 - Preview: cada rama subida a GitHub genera un despliegue de preview en
   Vercel. Tiene protección de despliegue: desde la terminal, `vercel curl`
   (no `curl`, que devuelve un 302 al SSO).
@@ -48,10 +43,6 @@ por partes:
 | `DESIGN.md` | — | Tokens, componentes y reglas visuales; leer antes de tocar estilos o interfaz. |
 | `src/styles/portada.css` | 19 KB | Por partes, buscando la sección con `grep -n`. |
 | `src/scripts/frasco.js` | — | Por partes (frasco WebGL del hero); la cabecera explica el diseño. |
-| `topnote/src/app.jsx` | 5.100 líneas | **Nunca entero.** Por partes, localizando con `grep -n`. Leer antes la bandera `CUENTAS` en `CONTEXTO.md`. |
-| `public/topnote/app.js` | 141 KB | Producto generado: no se lee ni se edita. |
-| `public/topnote/data/catalog.json` | 3,4 MB | **Nunca entero.** Consultar con `node -e` o `grep`. |
-| `api/recommendations/rank.js` | — | Entero si la tarea toca la API. |
 | `vercel.json` | 1 KB | Cabeceras de caché y seguridad; leer antes de tocar rutas o recursos estáticos. |
 | `astro.config.mjs` | 0,3 KB | Configuración de Astro; leer antes de tocar la construcción. |
 | `dist/` | — | Salida generada de `astro build`: no se lee ni se edita. |
@@ -67,8 +58,7 @@ por partes:
 - Sin dependencias nuevas en lo que se publica sin actualizar antes la spec.
 
 ## Reglas
-- No edites `public/topnote/app.js` a mano: se cambia `topnote/src/app.jsx` y
-  se recompila.
+- Lo generado no se edita a mano: se cambia la fuente y se vuelve a generar.
 - Todo lo que no se publica (docs, specs, agentes, tests, scripts) debe
   quedar excluido en `.vercelignore`.
 - Ningún secreto en el repositorio: van a variables de entorno de Vercel. La
@@ -81,7 +71,5 @@ por partes:
 
 ## Al terminar cualquier tarea
 - `npm test` en verde, y dilo en la respuesta.
-- Si tocaste `topnote/src/app.jsx`: `npm run build:topnote` y revisa que
-  `git diff --stat public/topnote/app.js` cambia solo por lo esperado.
 - Si el cambio se ve en la web: comprobarlo en el preview de la rama antes de
   fusionar.

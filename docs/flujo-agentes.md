@@ -21,11 +21,9 @@ validación evita que una hipótesis llegue a producción sin comprobar.
    previsibles, riesgos y comprobaciones. Si el comportamiento es nuevo, se
    redacta antes la spec (skill `spec-generator`, con entrevista) y se espera
    aprobación explícita.
-4. Un único implementador ejecuta la tarea aprobada. No amplía alcance ni
-   edita `public/topnote/app.js` a mano. Si el plan no se sostiene, se detiene y
-   devuelve el hallazgo al orquestador.
-5. El implementador pasa `npm test`; si tocó la demo, recompila y revisa el
-   diff de `public/topnote/app.js`.
+4. Un único implementador ejecuta la tarea aprobada. No amplía alcance. Si el
+   plan no se sostiene, se detiene y devuelve el hallazgo al orquestador.
+5. El implementador pasa `npm test`.
 6. El validador, siempre distinto de quien implementó, comprueba el diff
    contra la spec y las pruebas. Si algo falla, informa; no improvisa una
    solución.
@@ -42,7 +40,7 @@ validación evita que una hipótesis llegue a producción sin comprobar.
 | Orquestador | Claude Opus 5.5, medio; conversación principal | Codex `gpt-6-astra`, alto; si no está, `gpt-6.1-sol`, alto | Tarea acotada y verificable |
 | Redactor de spec | Claude Opus 5.5, medio; entrevista con `spec-generator` | Codex `gpt-6-astra`, alto; misma skill en `.agents/skills/spec-generator` | Spec con EARS pendiente de aprobación |
 | Investigador | Codex `gpt-6-luna`, medio, solo lectura | Subagente `investigador` de Claude: Haiku 4.5 (`claude-haiku-4-5-20251001`); Sonnet 5.5 si cruza muchas fuentes | Hechos con rutas, impacto y dudas abiertas |
-| Implementador | Codex `gpt-6.1-sol`, medio; alto si toca la API o la demo | Subagente `implementador` de Claude: Sonnet 5.5 (`claude-sonnet-5-5`); Opus 5.5, medio, si toca la API o la demo | Cambio mínimo, pruebas y diff revisado |
+| Implementador | Codex `gpt-6.1-sol`, medio; alto si toca `vercel.json` | Subagente `implementador` de Claude: Sonnet 5.5 (`claude-sonnet-5-5`); Opus 5.5, medio, si toca `vercel.json` | Cambio mínimo, pruebas y diff revisado |
 | Validador | Subagente `validador` de Claude, Sonnet 5.5 (`claude-sonnet-5-5`) | Codex `gpt-6-luna`, solo lectura; el orquestador pasa las pruebas | Pruebas y revisión contra la spec |
 
 El orquestador y el redactor de spec son la conversación principal de Claude.
@@ -97,9 +95,7 @@ carpeta se pasa con `-C`, no mediante `cd`.
 - Solo se paralelizan labores de lectura: investigación, auditoría de impacto
   y revisión de contenido.
 - Nunca dos agentes editan el mismo árbol de trabajo, ni se cambian a la vez
-  `public/index.html`, `topnote/src/app.jsx`, la API o `vercel.json` de un mismo
-  cambio.
-- No se recompila la demo mientras otro agente modifica `topnote/src/app.jsx`.
+  `public/index.html` o `vercel.json` de un mismo cambio.
 
 ## Worktrees con Orca
 
@@ -115,29 +111,18 @@ porque la portada entera vive en ese archivo.
 - Cada rama subida genera su propio preview en Vercel: es la forma de ver
   una tarea desplegada sin tocar producción.
 
-### Conflictos en `public/topnote/app.js` al fusionar
-
-`public/topnote/app.js` está en git pero es producto. Si dos ramas lo recompilaron,
-chocará siempre. No se resuelve a mano:
-
-1. Se resuelven solo los conflictos de `topnote/src/app.jsx`.
-2. Se recompila con `npm run build:topnote`: rehace `app.js` entero, marcas
-   de conflicto incluidas.
-3. Se añade el resultado (`git add public/topnote/app.js`) y se pasa `npm test`
-   antes de cerrar la fusión.
-
 ## Esfuerzo y gasto de tokens
 
 - Bajo: búsqueda puntual, inventario, comprobación mecánica.
 - Medio: investigación acotada, cambio de contenido, revisión de un diff.
-- Alto: diseño de una spec, cambios en la API o en la demo, caché y
+- Alto: diseño de una spec, caché y
   cabeceras de `vercel.json`, validación, fallos difíciles en navegador.
 
 El esfuerzo se sube por complejidad e impacto, no por el tamaño del archivo.
 El modelo caro se reserva para planificar y decidir; lo mecánico va al
 barato. Cada encargo nombra los archivos y tramos concretos que hay que leer,
-para que el agente no explore a ciegas. `public/index.html`, `app.jsx` y el catálogo
-de perfumes no se abren nunca enteros.
+para que el agente no explore a ciegas. `public/index.html` no se abre nunca
+entero.
 
 ## Plantillas de encargo
 
@@ -151,10 +136,8 @@ de perfumes no se abren nunca enteros.
 ### Implementación
 
 > Implementa únicamente la tarea aprobada: [tarea]. Alcance: [límites].
-> Criterios: [RF o comprobaciones]. Archivos: [rutas y tramos]. No edites
-> `public/topnote/app.js` a mano. Al final, una vez, `npm test` y, si tocaste la
-> demo, `npm run build:topnote` con revisión del diff. No hagas commit.
-> Reporta el diff y cualquier bloqueo.
+> Criterios: [RF o comprobaciones]. Archivos: [rutas y tramos]. Al final, una
+> vez, `npm test`. No hagas commit. Reporta el diff y cualquier bloqueo.
 
 ### Validación
 

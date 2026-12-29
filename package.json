@@ -2,19 +2,15 @@
   "name": "hugo-galiana-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Sitio estatico generado con Astro. La demo de Top Note se compila en local (build:topnote) y se commitea.",
+  "description": "Web personal y portfolio de Hugo Galiana: sitio estatico generado con Astro.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "astro build && node --test tests/*.test.mjs",
-    "build:topnote": "node scripts/build-topnote.mjs"
+    "test": "astro build && node --test tests/*.test.mjs"
   },
   "devDependencies": {
-    "@babel/core": "^8.0.5",
-    "@babel/preset-react": "^8.0.1",
-    "astro": "7.5.1",
-    "terser": "^5.51.2"
+    "astro": "7.5.1"
   },
   "repository": {
     "type": "git",

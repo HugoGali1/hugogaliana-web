@@ -661,7 +661,7 @@ Del Detective, comprobado en disco:
 | Interfaz | Astro | Esta web |
 | Interfaz | Three.js | Top Note |
 | Interfaz | JavaScript sin frameworks | PiezaxPieza |
-| Servidor e integraciones | Función serverless en Vercel (con Gemini) | Top Note, `api/recommendations/rank.js` |
+| Servidor e integraciones | Función serverless en Vercel (con Gemini) | Top Note (función de recomendaciones, en el repo `topnote`) |
 | Servidor e integraciones | Python (solo biblioteca estándar) | PiezaxPieza (generador) |
 | Calidad y entrega | pytest, Playwright | PiezaxPieza |
 | Calidad y entrega | Vercel | Esta web, PiezaxPieza, Top Note |

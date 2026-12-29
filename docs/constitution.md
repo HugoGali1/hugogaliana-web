@@ -10,14 +10,12 @@ Principios innegociables. Toda spec, plan y tarea debe cumplirlos.
    como HTML estático (`astro build`) y Vercel ejecuta esa construcción en
    cada despliegue. Ninguna página se renderiza en servidor. El JS que llega
    al navegador es solo el que una página necesita y se declara en su spec.
-   Excepciones: la demo de Top Note, que se compila en local
-   (`npm run build:topnote`) y se commitea, y la función
-   `api/recommendations/rank.js`. Añadir otro paso de construcción, un
-   adaptador de servidor o una integración exige una spec previa.
+   Añadir otro paso de construcción, una función, un adaptador de servidor o
+   una integración exige una spec previa.
 2. **La spec manda**: ningún comportamiento se implementa si no está en la
    spec activa. Si falta una decisión, se detiene el trabajo y se pregunta.
-3. **Lo generado no se edita a mano**: `public/topnote/app.js` sale siempre de
-   `topnote/src/app.jsx`. Quien cambie uno sin el otro rompe el principio.
+3. **Lo generado no se edita a mano**: toda salida se vuelve a generar desde su
+   fuente. Quien cambie una sin la otra rompe el principio.
 4. **Solo se publica el sitio**: documentación, specs, agentes, pruebas y
    herramientas de construcción quedan fuera del despliegue
    (`.vercelignore`). Verificable: ninguno de esos archivos responde 200 en el

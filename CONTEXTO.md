@@ -252,16 +252,17 @@ a248f63 fix(proyectos): tarjetas al ancho de la columna de texto
 
 ## 5. La bandera CUENTAS — leer antes de tocar Top Note
 
-`topnote/src/app.jsx` habla con **14 rutas** de API. El despliegue publico solo
-tiene **una** funcion serverless: `api/recommendations/rank.js`. Las otras trece
+Top Note vive en el repo `topnote` (`~/orca/topnote`), con sus reglas en su
+`AGENTS.md`; aqui solo queda el rewrite de `vercel.json`. Habla con **14 rutas**
+de API y el despliegue publico solo tiene **una**, la de recomendaciones. Las otras trece
 (`/auth/*`, `/favorites*`, `/history*`...) viven en el backend NestJS de Top
 Note, **que no esta desplegado**. Por eso `const CUENTAS = false`: esconde la UI
 de cuenta; favoritos e historial van contra `localStorage`.
 
 **Cuando levantes el NestJS, `CUENTAS = true` y la UI vuelve entera.**
 
-`topnote/app.js` es **producto**: se edita `topnote/src/app.jsx` y se
-reconstruye con `npm run build:topnote`.
+Cada envio a `main` de `topnote` se publica directamente en `/topnote`. Se
+comprueba con `node scripts/check-topnote.mjs https://hugogaliana.com`.
 
 ---
 
@@ -297,8 +298,23 @@ izquierda). Lista de cierre completa en
   T1 a T6 hechas y validadas. T7 preparada en local y sin publicar: la parte de
   esta web esta en la rama `topnote-externo`, copia de trabajo en
   `../hugogaliana-web-topnote` (no borrarla); los pasos, en su
-  `specs/007-unificacion-topnote/cambio.md`. Faltan el OK de Hugo para subir
-  `topnote`, el proyecto de Vercel con la clave de Gemini y decidir RF-27. Hugo quiere
+  `specs/007-unificacion-topnote/cambio.md`. `topnote` fusionado en su `main` y
+  subido el 29/12 (`26070b5`), con OK de Hugo. RF-27 decidido (29/12): opcion A,
+  solo la canonica. Proyecto de Vercel `topnote` creado y desplegado el
+  29/12 (Node 24, conectado a `main`): `https://topnote-chi.vercel.app`, sin
+  diferencias con `check-topnote.mjs --propia`. Clave de Gemini puesta. Rama
+  `topnote-externo` subida (`123e183`), preview
+  `https://hugogaliana-j61d0ddls-hugo-gali1-s-projects.vercel.app/topnote`:
+  archivos identicos, busqueda real, favoritos tras recargar, 390 px y
+  escritorio, sin segunda cache (el `HIT` es el de `topnote`; al redesplegarlo
+  la web se renueva al momento). RF-18: el limite cuenta la IP real y no se
+  salta con cabeceras (variante 0); probado desde dos
+  redes el 29/12 (iPhone con datos 200, casa 429). El contador es por instancia
+  de la funcion, como antes: puede dejar pasar mas de 5. **Publicado en `main` el 29/12** (`123e183`,
+  `dpl_9SPcYPQENVqBGJzbymzePAZwx8no`), sin diferencias en produccion. Copia de
+  Top Note retirada de este repo en la rama `retirada-topnote` (29/12), con OK
+  de Hugo para publicarla. Falta borrar la clave de Gemini del proyecto de la
+  web, con OK aparte. Hugo quiere
   usuarios en `hugogaliana.com/topnote`: la 007 unifica sin cambios visibles y
   la 008 despliega el backend y los activa.
 - **Arreglar el sistema de cuentas y el backend.** Hoy `CUENTAS = false`:
@@ -308,6 +324,19 @@ izquierda). Lista de cierre completa en
   Necesita spec propia: dónde se despliega el backend, base de datos,
   autenticación y privacidad (`src/pages/privacidad.astro`). Trabajo
   delicado: datos personales y autenticación.
+
+### Hallazgos de la validacion de la T8 (29/12), sin tocar
+
+- **Privacidad**: la seccion 04 de `privacidad.astro` dice que los proveedores
+  son «todos ellos» y no nombra unpkg ni jsDelivr, que cargan las librerias de
+  Top Note y reciben la IP. Ya pasaba antes de la 007. Se arregla nombrandolos
+  o autohospedando las librerias.
+- `top-note.yaml` dice que la funcion «solo acepta peticiones de la propia
+  web»: acepta tambien `*.vercel.app` y localhost, y el origen se puede falsificar.
+- «La IP, unos minutos»: puede seguir en memoria hasta que se recicla la funcion.
+- `public/privacidad.html` se sigue citando en la constitucion (principio 5) y
+  en `implementador`; hoy es `src/pages/privacidad.astro`. El principio 7 habla
+  aun de «la demo».
 
 ### Mejoras
 
@@ -338,9 +367,7 @@ proyectos/*.html        una pagina por proyecto (4, con piezaxpieza.html)
 assets/caso.css         estilos de las paginas de proyecto
 404.html  privacidad.html  robots.txt  sitemap.xml
 vercel.json             cleanUrls, redirects (/buffet, /proyectos), cache y seguridad
-api/recommendations/rank.js   unica funcion serverless: re-rankeo con Gemini
-topnote/src/app.jsx     FUENTE de la demo <- se edita aqui
-topnote/app.js          PRODUCTO, generado, commiteado
+(Top Note y su funcion: repo `topnote`, servido por el rewrite de vercel.json)
 specs/001-*/            spec 001 (cerrada) y sus tareas
 assets/                 hero-scrub.mp4 (6,2 MB, solo escritorio), hero-movil.jpg, capturas
 ```

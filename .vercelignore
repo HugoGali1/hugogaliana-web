@@ -5,16 +5,9 @@ node_modules
 *.winmd
 
 # Vercel construye con Astro (package.json, package-lock.json, src/ y
-# astro.config.mjs deben subirse). topnote/src es la fuente de la demo, que se
-# compila en local, y scripts/ solo sirve para eso.
+# astro.config.mjs deben subirse). scripts/ son herramientas de comprobacion y
+# no forman parte del sitio.
 /scripts
-topnote/src
-
-# Top Note lo sirve su propio proyecto (spec 007, rewrite de vercel.json). La
-# copia y la funcion siguen en el repo hasta comprobar produccion, pero no se
-# publican: un archivo publicado tiene prioridad sobre el rewrite.
-/public/topnote
-/api
 
 graphify-out
 index-original.html

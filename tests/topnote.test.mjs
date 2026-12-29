@@ -1,41 +1,25 @@
 /**
- * Top Note servido desde su propio proyecto (spec 007, RF-65).
+ * Top Note servido desde su propio proyecto (spec 007, RF-64, RF-65 y RF-70).
  *
  * La aplicacion y sus pruebas viven en el repo topnote. Aqui solo se protege que
- * la web la siga sirviendo en /topnote: el rewrite, que la copia que aun queda
- * en el repo no se publique (taparia el rewrite) y que los enlaces sigan.
- *
- * Para saber que se publicaria, se copian a una carpeta temporal los archivos
- * que .vercelignore deja subir y se construye alli.
+ * la web la siga sirviendo en /topnote: el rewrite, que la copia retirada no
+ * reaparezca ni se publique nada que lo tape, que sigan los enlaces y que
+ * ninguna guia mande trabajar en las rutas retiradas.
  */
-import { after, test } from 'node:test';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
-import { ROOT, listFiles } from './lib/dist.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { DIST, ROOT, listFiles, read } from './lib/dist.mjs';
 
 const config = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
 
-/* .vercelignore usa la sintaxis de .gitignore: la coincidencia la resuelve Git. */
+/* Archivos del repo que existen en disco: versionados y, si se pide, tambien los
+   nuevos sin anadir. */
 const git = (...args) => execFileSync('git', ['ls-files', '-z', ...args], { cwd: ROOT, encoding: 'utf8', maxBuffer: 2 ** 27 })
-  .split('\0').filter(Boolean);
-const ignored = new Set(git('-c', '-o', '-i', '--exclude-from=.vercelignore'));
-const uploaded = git('-c', '-o', '--exclude-standard')
-  .filter((f) => !ignored.has(f) && existsSync(join(ROOT, f)));
-
-const tmp = mkdtempSync(join(tmpdir(), 'web-publicada-'));
-after(() => rmSync(tmp, { recursive: true, force: true }));
-for (const f of uploaded) {
-  mkdirSync(dirname(join(tmp, f)), { recursive: true });
-  copyFileSync(join(ROOT, f), join(tmp, f));
-}
-symlinkSync(join(ROOT, 'node_modules'), join(tmp, 'node_modules'), 'dir');
-execFileSync(process.execPath, [join(ROOT, 'node_modules', 'astro', 'bin', 'astro.mjs'), 'build'],
-  { cwd: tmp, stdio: 'pipe' });
-const published = listFiles(join(tmp, 'dist'));
-const page = (f) => readFileSync(join(tmp, 'dist', f), 'utf8');
+  .split('\0').filter((f) => f && existsSync(join(ROOT, f)));
+const published = listFiles(DIST);
 
 /* Destino del rewrite que se aplicaria a una ruta, o undefined. */
 function rewritten(path) {
@@ -80,16 +64,32 @@ test('la web no pide que /topnote quede sin indexar', () => {
   assert.doesNotMatch(readFileSync(join(ROOT, 'vercel.json'), 'utf8'), /x-robots-tag|noindex/i);
 });
 
-test('lo publicado no lleva la copia ni la funcion de Top Note', () => {
-  assert.ok(published.includes('index.html'), 'la construccion simulada no ha generado la web');
-  assert.deepEqual(published.filter((f) => f === 'topnote' || f === 'topnote.html' || f.startsWith('topnote/')), []);
-  assert.deepEqual(uploaded.filter((f) => /^(public\/topnote|topnote\/src|api)\//.test(f)), []);
+test('el repo no vuelve a tener la copia ni la funcion de Top Note (RF-64, RF-65)', () => {
+  assert.deepEqual(git('-c', '-o', '--exclude-standard').filter((f) => /^(topnote|public\/topnote|api)\//.test(f)), []);
+});
+
+/* Un archivo publicado tiene prioridad sobre el rewrite. */
+test('lo publicado no lleva nada que tape el rewrite', () => {
+  assert.ok(published.includes('index.html'), 'la construccion no ha generado la web');
+  assert.deepEqual(published.filter((f) => f === 'topnote.html' || /^(topnote|api)(\/|$)/.test(f)), []);
 });
 
 test('siguen los enlaces a /topnote, su entrada en el mapa y la imagen para compartir', () => {
   for (const f of ['index.html', '404.html', 'proyectos/top-note.html']) {
-    assert.match(page(f), /href="\/topnote"/, `${f} ya no enlaza a /topnote`);
+    assert.match(read(f), /href="\/topnote"/, `${f} ya no enlaza a /topnote`);
   }
-  assert.match(page('sitemap.xml'), /<loc>https:\/\/hugogaliana\.com\/topnote<\/loc>/);
+  assert.match(read('sitemap.xml'), /<loc>https:\/\/hugogaliana\.com\/topnote<\/loc>/);
   assert.ok(published.includes('assets/shot-topnote.jpg'), 'falta la imagen de /topnote');
+});
+
+test('ningun archivo versionado manda a las rutas retiradas (RF-70)', () => {
+  const retired = ['topnote/src', 'public/topnote', 'build:topnote', 'api/recommendations/rank.js'];
+  /* Se excluyen specs/ y CONTEXTO.md (historia), esta prueba y check-topnote.mjs,
+     que nombra dos de esas rutas como direcciones que deben responder 404. */
+  const exempt = /^specs\/|^(CONTEXTO\.md|tests\/topnote\.test\.mjs|scripts\/check-topnote\.mjs)$/;
+  const found = git('-c').filter((f) => !exempt.test(f)).flatMap((f) => {
+    const text = readFileSync(join(ROOT, f), 'utf8');
+    return retired.filter((r) => text.includes(r)).map((r) => `${f}: ${r}`);
+  });
+  assert.deepEqual(found, []);
 });

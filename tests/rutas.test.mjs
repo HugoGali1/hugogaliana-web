@@ -8,6 +8,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIST, ROOT, OWN_PAGES, NOT_FOUND, listFiles, pagesOutsideTopnote } from './lib/dist.mjs';
@@ -36,9 +37,17 @@ test('dist/ no sirve el video ni las imagenes del hero ni caso.css (RF-73)', () 
 
 test('.vercelignore excluye lo que no se publica (RF-72)', () => {
   const lines = readFileSync(join(ROOT, '.vercelignore'), 'utf8').split('\n').map((l) => l.trim());
-  const missing = ['docs', 'specs', 'tests', 'CONTEXTO.md', 'AGENTS.md', 'CLAUDE.md', 'DESIGN.md', 'topnote/src', '/public/topnote', '/api']
+  const missing = ['docs', 'specs', 'tests', 'CONTEXTO.md', 'AGENTS.md', 'CLAUDE.md', 'DESIGN.md', '/scripts']
     .filter((e) => !lines.includes(e));
   assert.deepEqual(missing, [], `faltan en .vercelignore: ${missing}`);
+});
+
+/* .vercelignore usa la sintaxis de .gitignore: la coincidencia la resuelve Git. */
+test('.vercelignore no excluye nada que la construccion necesita', () => {
+  const needed = /^(src|public)\/|^(package(-lock)?\.json|astro\.config\.mjs|vercel\.json|tsconfig\.json)$/;
+  const excluded = execFileSync('git', ['ls-files', '-z', '-c', '-i', '--exclude-from=.vercelignore'], { cwd: ROOT, encoding: 'utf8' })
+    .split('\0').filter((f) => needed.test(f));
+  assert.deepEqual(excluded, [], `.vercelignore excluye archivos necesarios: ${excluded}`);
 });
 
 test('vercel.json conserva las redirecciones de RF-58 y RF-59', () => {
